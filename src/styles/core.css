@@ -248,6 +248,12 @@ body::after {
   .nav-ham { display: flex; flex-direction: column; gap: 5px; }
   .nav-ham span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 1px; transition: all .3s; }
 }
+@media (max-width: 420px) {
+  .nav-logo-text { display: none; }
+  .nav-cta { cursor: pointer; }
+  .btn { cursor: pointer; }
+  .cta-band-link { cursor: pointer; }
+}
 
 /* ── TYPOGRAPHY SCALE ─────────────────────────────── */
 .disp {
@@ -751,3 +757,164 @@ body::after {
 .wrap    { flex-wrap: wrap; }
 .grid-half { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
 @media (max-width:900px) { .grid-half { grid-template-columns:1fr; gap:40px; } }
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE — MOBILE, TABLET & LANDSCAPE
+══════════════════════════════════════════════════════ */
+
+/* ── REUSABLE RESPONSIVE GRID CLASSES ─────────────── */
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 72px;
+  align-items: center;
+}
+@media (max-width: 960px) {
+  .manifesto-grid { grid-template-columns: 1fr; gap: 40px; }
+  .manifesto-cards { display: none; }
+}
+
+.aws-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+@media (max-width: 960px) {
+  .aws-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+.img-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 320px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 600px) {
+  .img-strip { grid-template-columns: 1fr; height: 220px; }
+  .img-strip-right { display: none; }
+}
+
+/* ── TYPOGRAPHY LINE-HEIGHT ON MOBILE ─────────────── */
+@media (max-width: 1024px) {
+  .disp { line-height: 1.1 !important; }
+  .h1   { line-height: 1.15 !important; }
+}
+@media (max-width: 640px) {
+  .disp { line-height: 1.2 !important; letter-spacing: -0.025em !important; }
+  .h1   { line-height: 1.2 !important; }
+}
+
+/* ── SECTION SPACING REDUCTION ────────────────────── */
+@media (max-width: 640px) {
+  :root { --section: clamp(52px, 10vw, 72px); --pad-x: clamp(18px, 5vw, 28px); }
+}
+
+/* ── HERO ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-pt   { padding-top: 100px !important; padding-bottom: 44px !important; }
+  .hero-grad { background: linear-gradient(180deg, rgba(7,10,18,0.9) 0%, rgba(7,10,18,0.5) 100%) !important; }
+  .hero-stats { justify-content: flex-start !important; margin-top: 36px !important; gap: 24px !important; }
+}
+@media (max-width: 480px) {
+  .hero-pt { padding-top: 88px !important; }
+  .hero-stats { gap: 20px !important; }
+  .hero-stat-v { font-size: 1.1rem !important; }
+}
+
+/* ── EVENT BANNER ─────────────────────────────────── */
+@media (max-width: 640px) {
+  .ev-banner { padding: 10px 44px 10px 14px !important; flex-wrap: wrap; justify-content: center !important; gap: 6px !important; }
+  .ev-banner-link { font-size: 0.65rem !important; padding: 4px 10px !important; }
+}
+@media (max-width: 400px) {
+  .ev-banner-text { font-size: 0.72rem !important; }
+}
+
+/* ── EVENT SECTION (schedule + carousel) ─────────── */
+@media (max-width: 640px) {
+  .ev-head   { margin-bottom: 40px !important; }
+  .ev-head h2 { font-size: clamp(1.8rem, 7vw, 2.8rem) !important; }
+  .ev-cta-row { flex-direction: column; align-items: stretch !important; }
+  .ev-cta-row a { text-align: center; justify-content: center; }
+}
+
+/* ── MANIFESTO ─────────────────────────────────────── */
+@media (max-width: 640px) {
+  .manifesto-grid { gap: 28px; }
+}
+
+/* ── SERVICES ACCORDION ───────────────────────────── */
+@media (max-width: 600px) {
+  .svc-row-inner {
+    grid-template-columns: 40px 1fr 36px !important;
+    gap: 10px !important;
+    padding: 16px 0 !important;
+  }
+  .svc-tag { display: none !important; }
+}
+@media (max-width: 400px) {
+  .svc-title { font-size: 1rem !important; }
+}
+
+/* ── PLATFORM SECTION ─────────────────────────────── */
+@media (max-width: 768px) {
+  .term-body { padding: 14px !important; font-size: 0.68rem !important; line-height: 1.75 !important; }
+}
+
+/* ── STATS GRID ───────────────────────────────────── */
+@media (max-width: 480px) {
+  .stat-cell { padding: 28px 16px !important; }
+  .stat-v    { font-size: clamp(2rem, 9vw, 3.2rem) !important; }
+}
+
+/* ── AWS / AZURE SECTION ──────────────────────────── */
+@media (max-width: 640px) {
+  .aws-feat-list { gap: 10px !important; }
+  .aws-feat-list > div { gap: 10px !important; }
+}
+
+/* ── CTA BAND (Footer top) ────────────────────────── */
+@media (max-width: 700px) {
+  .cta-band { flex-direction: column !important; text-align: center !important; padding: 40px var(--pad-x) !important; gap: 20px !important; }
+  .cta-band-title { font-size: clamp(1.5rem, 6vw, 2.4rem) !important; }
+}
+
+/* ── FOOTER ───────────────────────────────────────── */
+@media (max-width: 480px) {
+  .footer-wrap { padding: 44px var(--pad-x) 28px !important; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-grid  { gap: 36px !important; }
+}
+
+/* ── BUTTONS ──────────────────────────────────────── */
+@media (max-width: 400px) {
+  .btn { padding: 12px 18px; font-size: 0.8rem; }
+}
+
+/* ── SERVICES / ABOUT contact columns ────────────── */
+@media (max-width: 900px) {
+  .contact-detail-col { padding-left: 0 !important; border-left: none !important; border-top: 1px solid var(--border); padding-top: 32px !important; }
+  .mvv-padding { padding: 40px 0 40px 16px !important; }
+}
+
+/* ── LEGAL PAGES ─────────────────────────────────── */
+@media (max-width: 640px) {
+  .legal-section { padding-bottom: 72px !important; }
+}
+
+/* ── TABLET OVERRIDES (769–1024px) ────────────────── */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .manifesto-grid { grid-template-columns: 1fr; gap: 40px; }
+  .manifesto-cards { display: none; }
+  .aws-grid { gap: 44px; }
+  .grid-half { gap: 48px; }
+}
+
+/* ── MOBILE LANDSCAPE ─────────────────────────────── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-pt { padding-top: 80px !important; padding-bottom: 32px !important; }
+  :root    { --section: clamp(40px, 8vw, 60px); }
+}

@@ -130,16 +130,17 @@ export default function About() {
               const isH       = hoverMVV === i
               const words     = title.split(' ')
               return (
-                <div key={n} className="reveal"
+                <div key={n}
                   onMouseEnter={() => setHoverMVV(i)}
                   onMouseLeave={() => setHoverMVV(null)}
+                  className="mvv-padding reveal"
                   style={{ position:'relative', overflow:'hidden', padding:'60px 0 60px 28px', borderBottom:'1px solid var(--border)', transitionDelay:`${i*0.1}s`, background: isH ? `linear-gradient(90deg,${accentRgb},0.06) 0%,transparent 55%)` : 'transparent', transition:'background 0.4s var(--ease)' }}
                 >
                   {/* Ghost number */}
                   <div style={{ position:'absolute', right:'-0.02em', top:'50%', transform:'translateY(-50%)', fontSize:'clamp(7rem,14vw,13rem)', fontWeight:900, lineHeight:1, color:`${accentRgb},${isH?0.07:0.028})`, fontFamily:'var(--mono)', letterSpacing:'-0.05em', userSelect:'none', pointerEvents:'none', transition:'color 0.4s' }}>{n}</div>
                   {/* Left accent bar */}
                   <div style={{ position:'absolute', left:0, top:0, bottom:0, width:'2px', background:`linear-gradient(to bottom,${accent},transparent)`, opacity: isH ? 1 : 0.35, transition:'opacity 0.4s' }} />
-                  <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'56px', alignItems:'center', position:'relative', zIndex:1 }}>
+                  <div className="grid-half" style={{ gap:'56px', position:'relative', zIndex:1 }}>
                     <div>
                       {/* Tag chip */}
                       <div style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'5px 12px', borderRadius:'4px', marginBottom:'22px', border:`1px solid ${accentRgb},0.3)`, background:`${accentRgb},0.08)` }}>
@@ -147,7 +148,7 @@ export default function About() {
                         <span style={{ fontSize:'0.55rem', fontFamily:'var(--mono)', letterSpacing:'0.28em', color:accent, textTransform:'uppercase' }}>{tag}</span>
                       </div>
                       {/* Title — last word gradient */}
-                      <div style={{ fontSize:'clamp(2.4rem,4.5vw,4.2rem)', fontWeight:900, letterSpacing:'-0.04em', lineHeight:0.95 }}>
+                      <div style={{ fontSize:'clamp(2.4rem,4.5vw,4.2rem)', fontWeight:900, letterSpacing:'-0.04em', lineHeight:1.05 }}>
                         {words.map((word, wi) => wi < words.length - 1
                           ? <span key={wi} style={{ display:'block', color:'var(--text)' }}>{word}</span>
                           : <span key={wi} style={{ display:'block', background:`linear-gradient(90deg,${accent} 0%,rgba(255,255,255,0.75) 100%)`, WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>{word}</span>
@@ -217,7 +218,7 @@ export default function About() {
       {/* ─── LOCATION + CONTACT ─── */}
       <section style={{ paddingTop: 'var(--section)', paddingBottom: 'var(--section)', background: 'var(--bg)' }}>
         <div className="c">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'start' }}>
+          <div className="grid-half" style={{ alignItems: 'start' }}>
             <div>
               <div className="label" style={{ marginBottom: '24px' }}>UK Based · Globally Delivered</div>
               <h2 className="h1" style={{ marginBottom: '28px' }}>Rooted in the UK. Reaching the World.</h2>

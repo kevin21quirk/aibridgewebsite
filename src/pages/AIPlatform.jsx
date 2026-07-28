@@ -87,7 +87,7 @@ export default function AIPlatform() {
       {/* ─── PRICING ─── */}
       <section id="pricing" style={{ paddingTop: 'var(--section)', paddingBottom: 'var(--section)', background: 'var(--bg-2)' }}>
         <div className="c">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'start' }}>
+          <div className="grid-half" style={{ alignItems: 'start' }}>
 
             {/* Left — pitch */}
             <div>

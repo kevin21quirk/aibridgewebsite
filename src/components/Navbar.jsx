@@ -30,9 +30,9 @@ export default function Navbar() {
             <img
               src={encodeURI('/Asset 2@4000x.png')}
               alt="AI Bridge Solutions"
-              style={{ height: '48px', width: 'auto', objectFit: 'contain', display: 'block', flexShrink: 0, filter: 'invert(1)' }}
+              style={{ height: '40px', width: 'auto', objectFit: 'contain', display: 'block', flexShrink: 0, filter: 'invert(1)' }}
             />
-            AI Bridge Solutions
+            <span className="nav-logo-text">AI Bridge Solutions</span>
           </Link>
 
           <nav className="hidden lg:block">

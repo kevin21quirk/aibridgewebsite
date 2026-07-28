@@ -141,7 +141,207 @@ const EV_SESSIONS = [
   },
 ]
 
+function StarField() {
+  const canvasRef = useRef(null)
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    let W = window.innerWidth, H = 900, raf, t = 0
+
+    // Use ResizeObserver on parent to reliably get section dimensions
+    const setSize = () => {
+      const p = canvas.parentElement
+      const w = p ? p.offsetWidth  : window.innerWidth
+      const h = p ? p.offsetHeight : 900
+      if (w > 10 && h > 10) { W = canvas.width = w; H = canvas.height = h }
+    }
+    canvas.width = W; canvas.height = H
+    setSize()
+    const ro = new ResizeObserver(setSize)
+    ro.observe(canvas.parentElement || document.body)
+    window.addEventListener('resize', setSize)
+
+    // Stars — warm golds, cool blues, whites
+    const stars = Array.from({ length: 280 }, () => {
+      const rnd = Math.random()
+      const col = rnd > 0.88 ? [255,210,120] : rnd > 0.75 ? [160,190,255] : [255,255,255]
+      return { x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + 0.2,
+        a: Math.random() * 0.65 + 0.25, sp: Math.random() * 0.02 + 0.004,
+        ph: Math.random() * Math.PI * 2, col, bright: Math.random() > 0.92 }
+    })
+
+    // Shooting stars — always start OFF-screen left/top edge, travel right-down
+    const shooters = []
+    const SCOLS = [[255,255,255],[255,255,255],[14,165,233],[167,139,250],[0,255,163]]
+    const mkShooter = () => {
+      const col = SCOLS[Math.floor(Math.random() * SCOLS.length)]
+      const speed = Math.random() * 8 + 10        // 10–18 px per frame
+      const angle = (Math.random() * 25 + 15) * Math.PI / 180
+      // start from left edge or top edge
+      const fromLeft = Math.random() > 0.35
+      return {
+        x: fromLeft ? -50 : Math.random() * W,
+        y: fromLeft ? Math.random() * H * 0.7 : -50,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        tailLen: Math.random() * 140 + 120,       // 120–260 px tail
+        width: Math.random() * 2.5 + 2,           // 2–4.5 px
+        col, life: 0, maxLife: Math.random() * 80 + 80,
+      }
+    }
+    const spawnShooter = () => { if (shooters.length < 6) shooters.push(mkShooter()) }
+    // Pre-fill 3 shooters at random progress so screen isn't empty on load
+    for (let i = 0; i < 3; i++) {
+      const s = mkShooter()
+      const skip = Math.floor(Math.random() * s.maxLife * 0.6)
+      s.x += s.vx * skip; s.y += s.vy * skip; s.life = skip
+      shooters.push(s)
+    }
+
+    // Pulsar rings
+    const pulsars = []
+    const PCOLS = [[99,102,241],[6,182,212],[167,139,250],[14,165,233],[0,255,163]]
+    const mkPulsar = () => pulsars.length < 5 && pulsars.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: 0, maxR: Math.random() * 180 + 60,
+      life: 0, maxLife: 90, col: PCOLS[Math.floor(Math.random() * PCOLS.length)],
+    })
+
+    // Nebulas
+    const NEBULAS = [
+      { px:0.1,  py:0.2,  r:380, col:[99,102,241]  },
+      { px:0.9,  py:0.75, r:320, col:[6,182,212]   },
+      { px:0.5,  py:0.45, r:260, col:[167,139,250] },
+      { px:0.75, py:0.12, r:220, col:[14,165,233]  },
+      { px:0.2,  py:0.82, r:280, col:[79,70,229]   },
+    ]
+
+    // Constellation nodes
+    const nodes = Array.from({ length: 32 }, () => ({ x: Math.random(), y: Math.random() }))
+
+    const draw = () => {
+      t++
+
+      // Paint solid background each frame — this IS the clear
+      ctx.fillStyle = '#05070f'
+      ctx.fillRect(0, 0, W, H)
+
+      // Nebulas
+      NEBULAS.forEach(n => {
+        const pulse = 0.5 + 0.5 * Math.sin(t * 0.005 + n.px * 8)
+        const g = ctx.createRadialGradient(n.px*W, n.py*H, 0, n.px*W, n.py*H, n.r)
+        g.addColorStop(0,   `rgba(${n.col},${0.18 + 0.07 * pulse})`)
+        g.addColorStop(0.5, `rgba(${n.col},${0.06 + 0.03 * pulse})`)
+        g.addColorStop(1,   `rgba(${n.col},0)`)
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+      })
+
+      // Constellation lines
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = (nodes[i].x - nodes[j].x) * W
+          const dy = (nodes[i].y - nodes[j].y) * H
+          const d = Math.sqrt(dx*dx + dy*dy)
+          if (d < 130) {
+            ctx.beginPath(); ctx.moveTo(nodes[i].x*W, nodes[i].y*H); ctx.lineTo(nodes[j].x*W, nodes[j].y*H)
+            ctx.strokeStyle = `rgba(120,160,255,${0.07*(1-d/130)})`; ctx.lineWidth = 0.5; ctx.stroke()
+          }
+        }
+      }
+
+      // Stars
+      stars.forEach(s => {
+        const alpha = s.a * (0.45 + 0.55 * Math.sin(t * s.sp + s.ph))
+        const [r,g,b] = s.col
+        if (s.r > 0.7) {
+          const grd = ctx.createRadialGradient(s.x*W, s.y*H, 0, s.x*W, s.y*H, s.r * 4)
+          grd.addColorStop(0, `rgba(${r},${g},${b},${alpha*0.2})`); grd.addColorStop(1, `rgba(${r},${g},${b},0)`)
+          ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r*4, 0, Math.PI*2); ctx.fill()
+        }
+        ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r, 0, Math.PI*2)
+        ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`; ctx.fill()
+        if (s.bright && s.r > 1.1) {
+          const cl = s.r * 7
+          ctx.strokeStyle = `rgba(${r},${g},${b},${alpha*0.5})`; ctx.lineWidth = 0.6
+          ctx.beginPath(); ctx.moveTo(s.x*W-cl,s.y*H); ctx.lineTo(s.x*W+cl,s.y*H); ctx.stroke()
+          ctx.beginPath(); ctx.moveTo(s.x*W,s.y*H-cl); ctx.lineTo(s.x*W,s.y*H+cl); ctx.stroke()
+        }
+      })
+
+      // Pulsars
+      if (t % 60 === 0) mkPulsar()
+      for (let i = pulsars.length - 1; i >= 0; i--) {
+        const p = pulsars[i]; p.r = (p.life/p.maxLife)*p.maxR; p.life++
+        const a = (1 - p.life/p.maxLife) * 0.3
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2)
+        ctx.strokeStyle = `rgba(${p.col},${a})`; ctx.lineWidth = 1.5; ctx.stroke()
+        if (p.r > 15) {
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r*0.55, 0, Math.PI*2)
+          ctx.strokeStyle = `rgba(${p.col},${a*0.4})`; ctx.lineWidth = 0.8; ctx.stroke()
+        }
+        if (p.life >= p.maxLife) pulsars.splice(i, 1)
+      }
+
+      // Shooting stars
+      if (t % 22 === 0) spawnShooter()
+      for (let i = shooters.length - 1; i >= 0; i--) {
+        const s = shooters[i]
+        s.x += s.vx; s.y += s.vy; s.life++
+        const progress = s.life / s.maxLife
+        // Fade in fast, hold bright, fade out near end
+        const alpha = progress < 0.15
+          ? progress / 0.15
+          : progress > 0.75 ? 1 - (progress - 0.75) / 0.25 : 1
+
+        const [r,g,b] = s.col
+        // Outer soft glow trail
+        const g1 = ctx.createLinearGradient(s.x, s.y, s.x - s.vx*(s.tailLen*1.4), s.y - s.vy*(s.tailLen*1.4))
+        g1.addColorStop(0, `rgba(${r},${g},${b},${alpha*0.25})`)
+        g1.addColorStop(1, `rgba(${r},${g},${b},0)`)
+        ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx*(s.tailLen*1.4), s.y - s.vy*(s.tailLen*1.4))
+        ctx.strokeStyle = g1; ctx.lineWidth = s.width * 3; ctx.stroke()
+
+        // Bright core trail
+        const g2 = ctx.createLinearGradient(s.x, s.y, s.x - s.vx*s.tailLen, s.y - s.vy*s.tailLen)
+        g2.addColorStop(0,   `rgba(${r},${g},${b},${alpha})`)
+        g2.addColorStop(0.2, `rgba(${r},${g},${b},${alpha*0.7})`)
+        g2.addColorStop(1,   `rgba(${r},${g},${b},0)`)
+        ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx*s.tailLen, s.y - s.vy*s.tailLen)
+        ctx.strokeStyle = g2; ctx.lineWidth = s.width; ctx.stroke()
+
+        // Bright glowing head
+        const gH = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 8)
+        gH.addColorStop(0, `rgba(255,255,255,${alpha})`)
+        gH.addColorStop(0.4, `rgba(${r},${g},${b},${alpha*0.8})`)
+        gH.addColorStop(1, `rgba(${r},${g},${b},0)`)
+        ctx.fillStyle = gH; ctx.beginPath(); ctx.arc(s.x, s.y, 8, 0, Math.PI*2); ctx.fill()
+
+        if (s.life >= s.maxLife || s.x > W+300 || s.y > H+100) shooters.splice(i, 1)
+      }
+
+      raf = requestAnimationFrame(draw)
+    }
+    draw()
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('resize', setSize) }
+  }, [])
+  return <canvas ref={canvasRef} style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none', zIndex:0 }} />
+}
+
+function useVW() {
+  const [vw, setVW] = useState(typeof window !== 'undefined' ? window.innerWidth : 1280)
+  useEffect(() => {
+    const fn = () => setVW(window.innerWidth)
+    window.addEventListener('resize', fn, { passive: true })
+    return () => window.removeEventListener('resize', fn)
+  }, [])
+  return vw
+}
+
 function EventSection() {
+  const vw = useVW()
+  const isMob = vw < 640
+  const isTab = vw < 900
   const [rot, setRot] = useState(60)
   const [dragging, setDragging] = useState(false)
   const autoRef = useRef(true)
@@ -168,11 +368,19 @@ function EventSection() {
   const onPM = (e) => { if (!dragging) return; setRot(rotStart.current + (e.clientX - dragX.current) * 0.5) }
   const onPU = () => { setDragging(false); setTimeout(() => { autoRef.current = true }, 3000) }
 
-  const R = 400
+  const R = isMob ? 190 : isTab ? 290 : 400
+  const CARD_W = isMob ? 200 : isTab ? 240 : 290
+  const GLOBE_SIZE = isMob ? 140 : isTab ? 180 : 240
+  const CAR_H = isMob ? 260 : isTab ? 320 : 380
   const step = 360 / EV_SESSIONS.length
 
   return (
-    <section style={{ position:'relative', overflow:'hidden', padding:'var(--section) 0', background:'linear-gradient(180deg,#080e1e 0%,#0c1328 50%,#080e1e 100%)' }}>
+    <section style={{ position:'relative', overflow:'hidden', padding:'var(--section) 0 calc(var(--section) * 1.1)', background:'#05070f' }}>
+      {/* Star field */}
+      <StarField />
+      {/* Top/bottom section blends */}
+      <div style={{ position:'absolute', top:0, left:0, right:0, height:'80px', background:'linear-gradient(180deg,#05070f,transparent)', pointerEvents:'none', zIndex:0 }} />
+      <div style={{ position:'absolute', bottom:0, left:0, right:0, height:'80px', background:'linear-gradient(0deg,#05070f,transparent)', pointerEvents:'none', zIndex:0 }} />
       {/* Ambient glows */}
       <div style={{ position:'absolute', top:'15%', left:'5%', width:'500px', height:'500px', borderRadius:'50%', background:'rgba(79,70,229,0.07)', filter:'blur(120px)', pointerEvents:'none' }} />
       <div style={{ position:'absolute', bottom:'15%', right:'5%', width:'500px', height:'500px', borderRadius:'50%', background:'rgba(6,182,212,0.07)', filter:'blur(120px)', pointerEvents:'none' }} />
@@ -182,7 +390,7 @@ function EventSection() {
       <div className="c" style={{ position:'relative', zIndex:1 }}>
 
         {/* HEADING */}
-        <div style={{ textAlign:'center', marginBottom:'64px' }}>
+        <div className="ev-head" style={{ textAlign:'center', marginBottom:'64px' }}>
           <div style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'6px 20px', borderRadius:'24px', background:'rgba(14,165,233,0.1)', border:'1px solid rgba(14,165,233,0.25)', marginBottom:'24px' }}>
             <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#0EA5E9', boxShadow:'0 0 10px rgba(14,165,233,0.9)', animation:'pulseGlow 2s infinite' }} />
             <span style={{ fontSize:'0.65rem', fontWeight:700, color:'#0EA5E9', letterSpacing:'0.18em', textTransform:'uppercase' }}>Upcoming Event · 2nd September 2026</span>
@@ -238,24 +446,24 @@ function EventSection() {
           <span style={{ fontSize:'0.55rem', fontFamily:'var(--mono)', letterSpacing:'0.28em', textTransform:'uppercase', color:'rgba(255,255,255,0.28)' }}>The Sessions · Drag to explore</span>
         </div>
         <div
-          style={{ position:'relative', height:'380px', perspective:'1200px', display:'flex', alignItems:'center', justifyContent:'center', cursor:dragging ? 'grabbing' : 'grab', userSelect:'none', marginBottom:'16px' }}
+          style={{ position:'relative', height:`${CAR_H}px`, perspective:`${isMob ? 700 : 1200}px`, display:'flex', alignItems:'center', justifyContent:'center', cursor:dragging ? 'grabbing' : 'grab', userSelect:'none', marginBottom:'16px' }}
           onPointerDown={onPD} onPointerMove={onPM} onPointerUp={onPU} onPointerCancel={onPU}
         >
           {/* Earth globe */}
-          <div style={{ position:'absolute', left:'50%', top:'50%', transform:'translate(-50%,-50%)', width:'240px', height:'240px', borderRadius:'50%', overflow:'hidden', boxShadow:'0 0 80px rgba(30,144,255,0.25), 0 0 30px rgba(14,165,233,0.2)', zIndex:2, pointerEvents:'none' }}>
+          <div style={{ position:'absolute', left:'50%', top:'50%', transform:'translate(-50%,-50%)', width:`${GLOBE_SIZE}px`, height:`${GLOBE_SIZE}px`, borderRadius:'50%', overflow:'hidden', boxShadow:'0 0 80px rgba(30,144,255,0.25), 0 0 30px rgba(14,165,233,0.2)', zIndex:2, pointerEvents:'none' }}>
             <img src="/earth.jpg" alt="Earth" style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'center center' }} />
             <div style={{ position:'absolute', inset:0, borderRadius:'50%', background:'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 60%)' }} />
           </div>
-          <div style={{ position:'absolute', left:'50%', top:'50%', transform:'translate(-50%,-50%)', width:'248px', height:'248px', borderRadius:'50%', border:'2px solid rgba(100,200,255,0.3)', boxShadow:'0 0 20px rgba(60,160,255,0.25)', zIndex:2, pointerEvents:'none' }} />
+          <div style={{ position:'absolute', left:'50%', top:'50%', transform:'translate(-50%,-50%)', width:`${GLOBE_SIZE + 8}px`, height:`${GLOBE_SIZE + 8}px`, borderRadius:'50%', border:'2px solid rgba(100,200,255,0.3)', boxShadow:'0 0 20px rgba(60,160,255,0.25)', zIndex:2, pointerEvents:'none' }} />
           {/* Session cards */}
           {EV_SESSIONS.map((s, i) => {
             const angle = rot - step * i
             const depth = Math.cos((angle * Math.PI) / 180)
             const opacity = 0.45 + 0.55 * ((depth + 1) / 2)
             return (
-              <div key={s.part} style={{ position:'absolute', top:'50%', left:'50%', width:'290px', marginLeft:'-145px', marginTop:'-105px', transform:`rotateY(${angle}deg) translateZ(${R}px) rotateY(${-angle}deg)`, opacity, zIndex:depth >= 0 ? 3 : 1 }}>
+              <div key={s.part} style={{ position:'absolute', top:'50%', left:'50%', width:`${CARD_W}px`, marginLeft:`${-CARD_W/2}px`, marginTop:`${isMob ? -80 : -105}px`, transform:`rotateY(${angle}deg) translateZ(${R}px) rotateY(${-angle}deg)`, opacity, zIndex:depth >= 0 ? 3 : 1 }}>
                 <div
-                  style={{ padding:'1.6rem 1.75rem', borderRadius:'1.25rem', background:'rgba(14,20,45,0.88)', backdropFilter:'blur(24px)', WebkitBackdropFilter:'blur(24px)', border:'1px solid rgba(255,255,255,0.18)', boxShadow:'inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 24px rgba(0,0,0,0.35)', transition:'border-color .3s, box-shadow .3s' }}
+                  style={{ padding: isMob ? '0.9rem 1rem' : '1.6rem 1.75rem', borderRadius:'1.25rem', background:'rgba(14,20,45,0.88)', backdropFilter:'blur(24px)', WebkitBackdropFilter:'blur(24px)', border:'1px solid rgba(255,255,255,0.18)', boxShadow:'inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 24px rgba(0,0,0,0.35)', transition:'border-color .3s, box-shadow .3s' }}
                   onMouseEnter={e => { e.currentTarget.style.borderColor = s.col; e.currentTarget.style.boxShadow = `0 8px 40px ${s.col}55, inset 0 1px 0 rgba(255,255,255,0.15)` }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.18)'; e.currentTarget.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 24px rgba(0,0,0,0.35)' }}
                 >
@@ -281,7 +489,7 @@ function EventSection() {
         <p style={{ textAlign:'center', color:'rgba(255,255,255,0.22)', fontSize:'0.78rem', fontStyle:'italic', marginBottom:'52px' }}>Drag to rotate · Hover a card to highlight</p>
 
         {/* CTA */}
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:'24px', flexWrap:'wrap' }}>
+        <div className="ev-cta-row" style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:'24px', flexWrap:'wrap' }}>
           <a href={EVENT_SITE} target="_blank" rel="noopener noreferrer"
             style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 40px', borderRadius:'8px', background:'linear-gradient(135deg,#0EA5E9,#0284C7)', color:'#fff', fontWeight:700, fontSize:'0.95rem', letterSpacing:'0.04em', textDecoration:'none', boxShadow:'0 8px 32px rgba(14,165,233,0.4)', transition:'transform .25s, box-shadow .25s' }}
             onMouseEnter={e => { e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 16px 48px rgba(14,165,233,0.6)' }}
@@ -299,12 +507,12 @@ function EventBanner() {
   const [gone, setGone] = useState(false)
   if (gone) return null
   return (
-    <div style={{ background:'linear-gradient(90deg,rgba(14,165,233,0.14),rgba(14,165,233,0.07),rgba(14,165,233,0.14))', borderBottom:'1px solid rgba(14,165,233,0.22)', padding:'9px 64px 9px 24px', display:'flex', alignItems:'center', justifyContent:'center', gap:'14px', position:'relative', zIndex:100 }}>
+    <div className="ev-banner" style={{ background:'linear-gradient(90deg,rgba(14,165,233,0.14),rgba(14,165,233,0.07),rgba(14,165,233,0.14))', borderBottom:'1px solid rgba(14,165,233,0.22)', padding:'9px 64px 9px 24px', display:'flex', alignItems:'center', justifyContent:'center', gap:'14px', position:'relative', zIndex:100 }}>
       <div style={{ width:'6px', height:'6px', borderRadius:'50%', background:'#0EA5E9', boxShadow:'0 0 8px rgba(14,165,233,0.9)', animation:'pulseGlow 2s infinite', flexShrink:0 }} />
-      <span style={{ fontSize:'0.8rem', color:'rgba(255,255,255,0.85)', fontWeight:500, textAlign:'center' }}>
+      <span className="ev-banner-text" style={{ fontSize:'0.8rem', color:'rgba(255,255,255,0.85)', fontWeight:500, textAlign:'center' }}>
         <strong style={{ color:'#fff' }}>AI Bridge Live Labs</strong> — 2nd September 2026 &middot; An exclusive AI event for business leaders
       </span>
-      <a href={EVENT_SITE} target="_blank" rel="noopener noreferrer"
+      <a href={EVENT_SITE} target="_blank" rel="noopener noreferrer" className="ev-banner-link"
         style={{ display:'inline-flex', alignItems:'center', gap:'6px', padding:'5px 14px', borderRadius:'20px', background:'rgba(14,165,233,0.2)', border:'1px solid rgba(14,165,233,0.45)', color:'#0EA5E9', fontWeight:700, fontSize:'0.72rem', letterSpacing:'0.1em', textDecoration:'none', flexShrink:0, whiteSpace:'nowrap' }}
       >Find Out More</a>
       <button onClick={() => setGone(true)} style={{ position:'absolute', right:'16px', background:'none', border:'none', color:'rgba(255,255,255,0.3)', cursor:'pointer', padding:'4px', fontSize:'1.2rem', lineHeight:1 }} aria-label="Dismiss">&times;</button>
@@ -408,7 +616,7 @@ export default function Home() {
         </div>
 
         {/* Left gradient — strong coverage so headline text is always readable */}
-        <div style={{
+        <div className="hero-grad" style={{
           position: 'absolute',
           inset: 0,
           zIndex: 1,
@@ -417,7 +625,7 @@ export default function Home() {
         }} />
 
         {/* Hero content — left column, above sphere + gradient */}
-        <div className="c" style={{ position:'relative', zIndex:3, paddingTop:'160px', paddingBottom:'60px', width:'100%' }}>
+        <div className="c hero-pt" style={{ position:'relative', zIndex:3, paddingTop:'160px', paddingBottom:'60px', width:'100%' }}>
 
           <div style={{ maxWidth:'600px' }}>
             <div className="label reveal" style={{ marginBottom:'28px' }}>
@@ -446,7 +654,7 @@ export default function Home() {
           </div>
 
           {/* Bottom strip */}
-          <div style={{ display:'flex', alignItems:'center', justifyContent:'flex-end', marginTop:'80px', paddingTop:'24px', borderTop:'1px solid var(--border)', flexWrap:'wrap', gap:'16px' }}>
+          <div className="hero-stats" style={{ display:'flex', alignItems:'center', justifyContent:'flex-end', marginTop:'80px', paddingTop:'24px', borderTop:'1px solid var(--border)', flexWrap:'wrap', gap:'16px' }}>
             <div style={{ display:'flex', gap:'40px', flexWrap:'wrap' }}>
               {[['6','Core Services'],['Best-Fit','AI Selection'],['UK','Based'],['24/7','Support']].map(([v,l]) => (
                 <div key={l}>
@@ -488,7 +696,7 @@ export default function Home() {
         <div style={{ position:'absolute', top:'50%', left:'30%', transform:'translate(-50%,-50%)', width:'800px', height:'500px', background:'radial-gradient(ellipse, rgba(0,255,163,0.06) 0%, rgba(14,165,233,0.04) 35%, transparent 70%)', pointerEvents:'none', zIndex:1 }} />
 
         <div className="c" style={{ position:'relative', zIndex:3 }}>
-          <div style={{ display:'grid', gridTemplateColumns:'1fr 280px', gap:'72px', alignItems:'center' }}>
+          <div className="manifesto-grid">
 
             {/* ── LEFT: dramatic text ── */}
             <div>
@@ -538,7 +746,7 @@ export default function Home() {
             </div>
 
             {/* ── RIGHT: floating capability cards ── */}
-            <div style={{ display:'flex', flexDirection:'column', gap:'14px' }}>
+            <div className="manifesto-cards" style={{ display:'flex', flexDirection:'column', gap:'14px' }}>
               {[
                 { label:'Build',    desc:'We architect and develop production-ready AI solutions from the ground up.',  col:'rgba(0,255,163',    dur:'6s',   del:'0s'   },
                 { label:'Deploy',   desc:'Seamless AI integration into your existing infrastructure and workflows.',     col:'rgba(14,165,233',   dur:'7s',   del:'1.2s' },
@@ -562,8 +770,8 @@ export default function Home() {
       {/* ══════════════════════════════════════
           §3b IMAGE STRIP
       ══════════════════════════════════════ */}
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', height:'320px', overflow:'hidden', position:'relative', zIndex:1 }}>
-        <div style={{ position:'relative', overflow:'hidden' }}>
+      <div className="img-strip">
+        <div className="img-strip-left" style={{ position:'relative', overflow:'hidden' }}>
           <img src="/visualairoom.webp" alt="" aria-hidden="true"
             style={{ width:'100%', height:'100%', objectFit:'cover', filter:'brightness(0.65) saturate(0.7)' }} />
           <div style={{ position:'absolute', inset:0, background:'linear-gradient(to right, transparent 50%, var(--bg) 100%)' }} />
@@ -572,7 +780,7 @@ export default function Home() {
             <p style={{ fontSize:'1.1rem', fontWeight:700, color:'#fff', margin:'4px 0 0' }}>Intelligent Spaces</p>
           </div>
         </div>
-        <div style={{ position:'relative', overflow:'hidden' }}>
+        <div className="img-strip-right" style={{ position:'relative', overflow:'hidden' }}>
           <img src="/aibridgechip.webp" alt="" aria-hidden="true"
             style={{ width:'100%', height:'100%', objectFit:'cover', filter:'brightness(0.65) saturate(0.7)' }} />
           <div style={{ position:'absolute', inset:0, background:'linear-gradient(to left, transparent 50%, var(--bg) 100%)' }} />
@@ -757,7 +965,7 @@ export default function Home() {
         </div>
 
         <div className="c" style={{ position:'relative', zIndex:1, padding:'var(--section) 0' }}>
-          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'80px', alignItems:'center' }}>
+          <div className="aws-grid">
 
             {/* Left — text */}
             <div className="reveal">
@@ -849,7 +1057,7 @@ export default function Home() {
           <div className="label reveal" style={{ marginBottom:'24px' }}>Get Started</div>
           <h2 className="reveal" style={{
             fontSize:'clamp(2.5rem,9vw,8rem)', fontWeight:900, letterSpacing:'-0.05em',
-            lineHeight:0.88, color:'var(--text)', marginBottom:'48px',
+            lineHeight:1.05, color:'var(--text)', marginBottom:'48px',
           }}>
             Begin your<br />
             <span className="t-outline">AI journey</span><br />

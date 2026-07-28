@@ -123,7 +123,7 @@ export default function Services() {
       {/* ─── CTA ─── */}
       <section style={{ paddingTop: 'var(--section)', paddingBottom: 'var(--section)', background: 'var(--bg)', borderTop: '1px solid var(--border)' }}>
         <div className="c">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
+          <div className="grid-half">
             <div>
               <div className="label" style={{ marginBottom: '24px' }}>Get Started</div>
               <h2 className="h1" style={{ marginBottom: '28px' }}>Partner With Us for AI Infrastructure</h2>
@@ -132,7 +132,7 @@ export default function Services() {
               </p>
               <Link to="/contact" className="btn btn-fill"><span>Request a free consultation</span><ArrowRight size={16} /></Link>
             </div>
-            <div style={{ paddingLeft: '40px', borderLeft: '1px solid var(--border)' }}>
+            <div className="contact-detail-col" style={{ paddingLeft: '40px', borderLeft: '1px solid var(--border)' }}>
               <div style={{ fontSize: '0.65rem', color: 'var(--text-dim)', fontFamily: 'var(--mono)', letterSpacing: '0.1em', marginBottom: '8px' }}>PHONE</div>
               <a href="tel:+447359969266" style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text)', display: 'block', marginBottom: '28px' }}>+44 7359 969266</a>
               <div style={{ fontSize: '0.65rem', color: 'var(--text-dim)', fontFamily: 'var(--mono)', letterSpacing: '0.1em', marginBottom: '8px' }}>EMAIL</div>
