@@ -1,9 +1,15 @@
 import { Link } from 'react-router-dom'
 
 const SERVICES = [
-  'Workflow Automation', 'Digital Marketing', 'Cybersecurity',
-  'Data Analytics', 'Custom Software', 'Technology Consulting',
-  'Cloud Services', 'AI Platform', 'Training',
+  { label: 'Workflow Automation',   to: '/services/workflow-automation' },
+  { label: 'Digital Marketing',     to: '/services/digital-marketing' },
+  { label: 'Cybersecurity',         to: '/services/cybersecurity' },
+  { label: 'Data Analytics',        to: '/services/data-analytics' },
+  { label: 'Custom Software',       to: '/services/custom-software' },
+  { label: 'Technology Consulting', to: '/services/technology-consulting' },
+  { label: 'Cloud Services',        to: '/services' },
+  { label: 'AI Platform',           to: '/ai-platform' },
+  { label: 'Training',              to: '/training' },
 ]
 const COMPANY = [
   { label: 'About', to: '/about' },
@@ -52,8 +58,8 @@ export default function Footer() {
           {/* Services col */}
           <div>
             <div className="footer-col-title">Services</div>
-            {SERVICES.map(s => (
-              <Link key={s} to="/services" className="footer-link">{s}</Link>
+            {SERVICES.map(({ label, to }) => (
+              <Link key={to} to={to} className="footer-link">{label}</Link>
             ))}
           </div>
 
