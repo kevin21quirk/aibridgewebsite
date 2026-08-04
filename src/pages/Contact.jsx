@@ -133,7 +133,7 @@ export default function Contact() {
       setLoading(false)
       setShowModal(true)
     } catch (err) {
-      console.error('EmailJS error:', err)
+      console.error('EmailJS error:', err, JSON.stringify(err))
       setLoading(false)
       alert('Sorry, there was a problem sending your message. Please email us directly at support@aibridgesolutions.co.uk')
     }
