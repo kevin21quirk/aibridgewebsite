@@ -257,7 +257,7 @@ body::after {
 
 /* ── TYPOGRAPHY SCALE ─────────────────────────────── */
 .disp {
-  font-size: clamp(3.5rem, 10vw, 9.5rem);
+  font-size: clamp(2.2rem, 9vw, 9.5rem);
   font-weight: 900;
   line-height: 0.87;
   letter-spacing: -0.045em;
@@ -892,6 +892,76 @@ body::after {
 /* ── BUTTONS ──────────────────────────────────────── */
 @media (max-width: 400px) {
   .btn { padding: 12px 18px; font-size: 0.8rem; }
+}
+
+/* ── CONTACT PAGE MAIN GRID ──────────────────────── */
+.contact-main-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .contact-main-grid { grid-template-columns: 1fr; }
+}
+
+/* ── FORM INNER PADDING ──────────────────────────── */
+@media (max-width: 640px) {
+  .form-inner-pad { padding: 28px 20px !important; }
+  .form-row-2col { grid-template-columns: 1fr !important; }
+}
+
+/* ── SERVICES LIST ROW ────────────────────────────── */
+.svc-list-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 220px;
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .svc-list-row { grid-template-columns: 1fr; gap: 12px; }
+  .svc-list-row-num { display: none; }
+  .svc-list-row-tags { display: none; }
+}
+
+/* ── TRAINING COURSE ROW ─────────────────────────── */
+.course-row {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .course-row { grid-template-columns: 1fr; gap: 12px; }
+  .course-row-num { display: none; }
+  .course-row-price { border-left: none !important; padding-left: 0 !important; border-top: 1px solid var(--border); padding-top: 14px !important; }
+}
+
+/* ── PROCESS GRID (5-up) ─────────────────────────── */
+.process-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+@media (max-width: 900px) {
+  .process-grid-5 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .process-grid-5 { grid-template-columns: 1fr; }
+}
+
+/* ── SERVICE DETAIL SPLIT ─────────────────────────── */
+.svc-detail-split {
+  display: grid;
+  gap: 0;
+  min-height: 480px;
+}
+.svc-detail-split-55 { grid-template-columns: 55% 45%; }
+.svc-detail-split-45 { grid-template-columns: 45% 55%; }
+@media (max-width: 768px) {
+  .svc-detail-split-55,
+  .svc-detail-split-45 { grid-template-columns: 1fr; min-height: auto; }
 }
 
 /* ── SERVICES / ABOUT contact columns ────────────── */

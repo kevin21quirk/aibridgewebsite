@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import emailjs from '@emailjs/browser'
 import { Phone, Mail, Clock, Send, X } from 'lucide-react'
 
 const SERVICES = [
@@ -110,10 +111,32 @@ export default function Contact() {
     setForm(f => ({ ...f, [e.target.name]: e.target.value }))
     if (e.target.name === 'message') setChars(e.target.value.length)
   }
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
-    setTimeout(() => { setLoading(false); setShowModal(true) }, 1500)
+    const SERVICE  = import.meta.env.VITE_EMAILJS_SERVICE_ID
+    const PUB_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    const templateParams = {
+      from_name:    form.name,
+      from_email:   form.email,
+      phone:        form.phone  || 'Not provided',
+      company:      form.company || 'Not provided',
+      service:      form.service || 'Not specified',
+      message:      form.message,
+      to_name:      form.name,
+      to_email:     form.email,
+      reply_to:     form.email,
+    }
+    try {
+      await emailjs.send(SERVICE, import.meta.env.VITE_EMAILJS_ADMIN_TEMPLATE_ID, templateParams, PUB_KEY)
+      await emailjs.send(SERVICE, import.meta.env.VITE_EMAILJS_USER_TEMPLATE_ID,  templateParams, PUB_KEY)
+      setLoading(false)
+      setShowModal(true)
+    } catch (err) {
+      console.error('EmailJS error:', err)
+      setLoading(false)
+      alert('Sorry, there was a problem sending your message. Please email us directly at support@aibridgesolutions.co.uk')
+    }
   }
   const handleClose = () => {
     setShowModal(false)
@@ -174,7 +197,7 @@ export default function Contact() {
       {/* ─── MAIN GRID ─── */}
       <section style={{ paddingBottom: 'var(--section)', background: 'var(--bg)' }}>
         <div className="c">
-          <div style={{ display: 'grid', gridTemplateColumns: '380px 1fr', gap: '48px', alignItems: 'start' }}>
+          <div className="contact-main-grid">
 
             {/* ─── LEFT INFO PANEL ─── */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
@@ -245,14 +268,14 @@ export default function Contact() {
                 <NetCanvas />
                 {/* Top accent line */}
                 <div style={{ height: '3px', background: 'linear-gradient(90deg, #7B5CFF 0%, #00FFA3 50%, #7B5CFF 100%)', position: 'relative', zIndex: 1 }} />
-                <div style={{ position: 'relative', zIndex: 1, padding: '44px 48px' }}>
+                <div className="form-inner-pad" style={{ position: 'relative', zIndex: 1, padding: '44px 48px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '36px' }}>
                     <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#00FFA3', boxShadow: '0 0 10px rgba(0,255,163,0.6)' }} />
                     <span style={{ fontSize: '0.58rem', fontFamily: 'var(--mono)', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.8)' }}>Send Us a Message</span>
                   </div>
 
                   <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                    <div className="form-row-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                       <div>
                         <label style={lbl}>Full Name *</label>
                         <input name="name" required value={form.name} onChange={handleChange}
@@ -266,7 +289,7 @@ export default function Contact() {
                           placeholder="john@company.com" style={fld('email')} />
                       </div>
                     </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                    <div className="form-row-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                       <div>
                         <label style={lbl}>Phone Number</label>
                         <input name="phone" value={form.phone} onChange={handleChange}

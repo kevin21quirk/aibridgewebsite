@@ -55,8 +55,8 @@ export default function Services() {
           <div className="label" style={{ marginBottom: '48px' }}>Core AI Services</div>
           <div style={{ borderTop: '1px solid var(--border)' }}>
             {SERVICES.map(({ n, slug, title, tag, desc, features }) => (
-              <div key={n} style={{ padding: '36px 0', borderBottom: '1px solid var(--border)', display: 'grid', gridTemplateColumns: '72px 1fr 220px', gap: '40px', alignItems: 'start' }}>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-dim)', fontFamily: 'var(--mono)', letterSpacing: '0.15em', paddingTop: '4px' }}>{n}</div>
+              <div key={n} className="svc-list-row" style={{ padding: '36px 0', borderBottom: '1px solid var(--border)' }}>
+                <div className="svc-list-row-num" style={{ fontSize: '0.65rem', color: 'var(--text-dim)', fontFamily: 'var(--mono)', letterSpacing: '0.15em', paddingTop: '4px' }}>{n}</div>
                 <div>
                   <div className="label" style={{ marginBottom: '12px', color: 'var(--violet)' }}>{tag}</div>
                   <Link to={`/services/${slug}`} style={{ textDecoration: 'none' }}>
@@ -66,7 +66,7 @@ export default function Services() {
                   </Link>
                   <p className="lead" style={{ fontSize: '0.9rem' }}>{desc}</p>
                 </div>
-                <div>
+                <div className="svc-list-row-tags">
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
                     {features.map((f) => (
                       <div key={f} style={{ fontSize: '0.8rem', color: 'var(--text-dim)', display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
@@ -89,7 +89,7 @@ export default function Services() {
         <div className="c">
           <div className="label" style={{ marginBottom: '24px' }}>Our Approach</div>
           <h2 className="h1" style={{ marginBottom: '60px' }}>How We Deliver Results</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '1px', background: 'var(--border)' }}>
+          <div className="process-grid-5">
             {PROCESS.map(({ n, title, desc }) => (
               <div key={n} style={{ background: 'var(--bg-2)', padding: '36px 28px' }}>
                 <div style={{ fontSize: '2rem', fontWeight: 900, color: 'rgba(14,165,233,0.15)', fontFamily: 'var(--mono)', marginBottom: '16px', letterSpacing: '-0.03em' }}>{n}</div>

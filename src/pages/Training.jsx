@@ -52,8 +52,8 @@ export default function Training() {
           <div className="label" style={{ marginBottom: '48px' }}>Course Catalogue</div>
           <div style={{ borderTop: '1px solid var(--border)' }}>
             {COURSES.map(({ n, title, tag: t, desc, modules, price }) => (
-              <div key={n} style={{ padding: '36px 0', borderBottom: '1px solid var(--border)', display: 'grid', gridTemplateColumns: '72px 1fr auto', gap: '40px', alignItems: 'start' }}>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-dim)', fontFamily: 'var(--mono)', letterSpacing: '0.15em', paddingTop: '4px' }}>{n}</div>
+              <div key={n} className="course-row" style={{ padding: '36px 0', borderBottom: '1px solid var(--border)' }}>
+                <div className="course-row-num" style={{ fontSize: '0.65rem', color: 'var(--text-dim)', fontFamily: 'var(--mono)', letterSpacing: '0.15em', paddingTop: '4px' }}>{n}</div>
                 <div>
                   <span style={tag}>{t}</span>
                   <h3 className="h3" style={{ marginBottom: '12px' }}>{title}</h3>
@@ -62,7 +62,7 @@ export default function Training() {
                     {modules.map((m) => <span key={m} style={pill}>{m}</span>)}
                   </div>
                 </div>
-                <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                <div className="course-row-price" style={{ textAlign: 'right', flexShrink: 0 }}>
                   <div style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text)', marginBottom: '16px', letterSpacing: '-0.03em', whiteSpace: 'nowrap' }}>{price}</div>
                   <Link to="/contact" className="btn btn-fill" style={{ fontSize: '0.78rem', padding: '10px 18px' }}>
                     <span>Enquire</span><ArrowRight size={13} />
