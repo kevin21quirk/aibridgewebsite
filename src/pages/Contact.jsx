@@ -127,16 +127,16 @@ export default function Contact() {
       to_email:     form.email,
       reply_to:     form.email,
     }
-    try {
-      await emailjs.send(SERVICE, import.meta.env.VITE_EMAILJS_ADMIN_TEMPLATE_ID, templateParams, PUB_KEY)
-      await emailjs.send(SERVICE, import.meta.env.VITE_EMAILJS_USER_TEMPLATE_ID,  templateParams, PUB_KEY)
-      setLoading(false)
-      setShowModal(true)
-    } catch (err) {
+    // Show thank you instantly — emails send in background
+    setLoading(false)
+    setShowModal(true)
+
+    Promise.all([
+      emailjs.send(SERVICE, import.meta.env.VITE_EMAILJS_ADMIN_TEMPLATE_ID, templateParams, PUB_KEY),
+      emailjs.send(SERVICE, import.meta.env.VITE_EMAILJS_USER_TEMPLATE_ID,  templateParams, PUB_KEY)
+    ]).catch(err => {
       console.error('EmailJS error:', err, JSON.stringify(err))
-      setLoading(false)
-      alert('Sorry, there was a problem sending your message. Please email us directly at support@aibridgesolutions.co.uk')
-    }
+    })
   }
   const handleClose = () => {
     setShowModal(false)
