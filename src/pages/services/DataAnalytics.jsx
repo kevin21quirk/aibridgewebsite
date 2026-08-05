@@ -17,7 +17,7 @@ export default function DataAnalytics() {
   return (
     <>
       {/* ── CINEMATIC HERO ── */}
-      <section style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
+      <section className="svc-hero-full" style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
         <img
           src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=80"
           alt="" aria-hidden="true"
@@ -49,8 +49,8 @@ export default function DataAnalytics() {
 
       {/* ── GLASS PANEL + IMAGE (reversed) ── */}
       <section style={{ background: BG, padding: 0 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '45% 55%', minHeight: '580px' }}>
-          <div style={{ ...silver, margin: '48px 0 48px 48px', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', border: '1px solid rgba(6,182,212,0.15)' }}>
+        <div className="svc-pg-split" style={{ display: 'grid', gridTemplateColumns: '45% 55%', minHeight: '580px' }}>
+          <div className="svc-pg-panel" style={{ ...silver, margin: '48px 0 48px 48px', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', border: '1px solid rgba(6,182,212,0.15)' }}>
             <div style={{ fontSize: '0.58rem', letterSpacing: '0.22em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: ACCENT, marginBottom: '22px', opacity: 0.85 }}>Core Capabilities</div>
             <h2 style={{ fontSize: 'clamp(1.5rem,2.5vw,2.1rem)', fontWeight: 700, color: '#fff', lineHeight: 1.2, marginBottom: '24px' }}>Turn raw data into confident decisions</h2>
             <div style={{ width: '36px', height: '1px', background: ACCENT, marginBottom: '28px', opacity: 0.5 }}/>
@@ -61,7 +61,7 @@ export default function DataAnalytics() {
               </div>
             ))}
           </div>
-          <div style={{ position: 'relative', overflow: 'hidden' }}>
+          <div className="svc-pg-img" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80"
               alt="Data charts" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.6) saturate(0.8)' }}/>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left, transparent 50%, rgba(2,12,20,1) 100%)' }}/>
@@ -73,14 +73,14 @@ export default function DataAnalytics() {
       <section style={{ background: BG, padding: 'var(--section) 0' }}>
         <div className="c">
           <div style={{ fontSize: '0.58rem', letterSpacing: '0.28em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: 'rgba(255,255,255,0.28)', marginBottom: '48px' }}>Industries We Serve</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '10px', marginBottom: '10px' }}>
+          <div className="svc-pg-cards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '10px', marginBottom: '10px' }}>
             {['Financial Services', 'Retail & E-commerce', 'Healthcare', 'Manufacturing', 'Professional Services', 'Property & Construction'].map(i => (
               <div key={i} style={{ ...silver, borderRadius: '10px', padding: '24px 28px' }}>
                 <span style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.65)', fontWeight: 600 }}>{i}</span>
               </div>
             ))}
           </div>
-          <div style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', border: '1px solid rgba(6,182,212,0.18)' }}>
+          <div className="svc-pg-cta-bar" style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', border: '1px solid rgba(6,182,212,0.18)' }}>
             <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', margin: 0 }}>Free 60-minute data strategy session — map your biggest opportunities.</p>
             <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#000', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
               Book Session <ArrowRight size={13}/>

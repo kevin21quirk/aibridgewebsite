@@ -823,6 +823,7 @@ export default function Home() {
                   to={`/services/${slug}`}
                   key={n}
                   onMouseEnter={() => setActiveSvc(idx)}
+                  className="home-svc-row"
                   style={{
                     display:'grid', gridTemplateColumns:'64px 1fr 44px', alignItems:'center',
                     padding:'22px 0', textDecoration:'none', color:'inherit', cursor:'none',

@@ -22,7 +22,7 @@ export default function Cybersecurity() {
   return (
     <>
       {/* ── CINEMATIC HERO ── */}
-      <section style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
+      <section className="svc-hero-full" style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
         <img
           src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=80"
           alt="" aria-hidden="true"
@@ -52,13 +52,13 @@ export default function Cybersecurity() {
 
       {/* ── IMAGE + GLASS PANEL ── */}
       <section style={{ background: BG, padding: 0 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '55% 45%', minHeight: '580px' }}>
-          <div style={{ position: 'relative', overflow: 'hidden' }}>
+        <div className="svc-pg-split" style={{ display: 'grid', gridTemplateColumns: '55% 45%', minHeight: '580px' }}>
+          <div className="svc-pg-img" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src="https://images.unsplash.com/photo-1550751827-4bd374173054?auto=format&fit=crop&w=1200&q=80"
               alt="Cybersecurity" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.6) saturate(0.7) hue-rotate(80deg)' }}/>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, transparent 55%, rgba(2,9,6,1) 100%)' }}/>
           </div>
-          <div style={{ ...silver, margin: '48px 48px 48px 0', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', border: '1px solid rgba(16,185,129,0.15)' }}>
+          <div className="svc-pg-panel" style={{ ...silver, margin: '48px 48px 48px 0', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', border: '1px solid rgba(16,185,129,0.15)' }}>
             <div style={{ fontSize: '0.58rem', letterSpacing: '0.22em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: ACCENT, marginBottom: '22px', opacity: 0.85 }}>Defence Layers</div>
             <h2 style={{ fontSize: 'clamp(1.5rem,2.5vw,2.1rem)', fontWeight: 700, color: '#fff', lineHeight: 1.2, marginBottom: '24px' }}>Your defences, always on</h2>
             <div style={{ width: '36px', height: '1px', background: ACCENT, marginBottom: '28px', opacity: 0.5 }}/>
@@ -84,7 +84,7 @@ export default function Cybersecurity() {
               </div>
             ))}
           </div>
-          <div style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', border: '1px solid rgba(16,185,129,0.18)' }}>
+          <div className="svc-pg-cta-bar" style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', border: '1px solid rgba(16,185,129,0.18)' }}>
             <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', margin: 0 }}>Get a free security posture assessment today.</p>
             <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#000', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
               Free Assessment <ArrowRight size={13}/>

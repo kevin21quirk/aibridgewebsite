@@ -987,4 +987,63 @@ body::after {
 @media (max-height: 500px) and (orientation: landscape) {
   .hero-pt { padding-top: 80px !important; padding-bottom: 32px !important; }
   :root    { --section: clamp(40px, 8vw, 60px); }
+  .svc-hero-full { height: auto !important; min-height: 300px !important; padding-top: 96px !important; padding-bottom: 32px !important; }
+}
+
+/* ══════════════════════════════════════════════════════
+   SERVICE DETAIL PAGE — SHARED MOBILE LAYOUTS
+══════════════════════════════════════════════════════ */
+
+/* Split (image | glass panel) section */
+.svc-pg-split   { display: grid; min-height: 580px; }
+.svc-pg-img     { position: relative; overflow: hidden; }
+
+@media (max-width: 768px) {
+  .svc-pg-split {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+  }
+  .svc-pg-img   { height: 240px; order: 0; }
+  .svc-pg-panel {
+    order: -1;
+    margin: 0 16px 0 !important;
+    padding: 32px 20px !important;
+    border-radius: 0 !important;
+  }
+  /* 3 or 4 column card grids */
+  .svc-pg-cards-grid { grid-template-columns: 1fr 1fr !important; }
+  /* CTA bar */
+  .svc-pg-cta-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 24px 20px !important;
+  }
+  .svc-pg-cta-bar p  { font-size: 0.9rem !important; }
+  .svc-pg-cta-bar a  { justify-content: center !important; text-align: center; }
+  /* TechConsulting engagement grid */
+  .svc-pg-engage-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+}
+@media (max-width: 480px) {
+  .svc-pg-cards-grid { grid-template-columns: 1fr !important; }
+  .svc-pg-img        { height: 200px; }
+}
+
+/* ── AI PLATFORM FEATURE ROWS ───────────────────────── */
+@media (max-width: 768px) {
+  .ai-feat-row {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  .ai-feat-row-num { display: none !important; }
+  .ai-feat-row-mid { min-width: 0 !important; }
+}
+
+/* ── TRAINING FORMATS GRID ──────────────────────────── */
+@media (max-width: 600px) {
+  .training-formats-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ── HOME SERVICE ACCORDION ROWS ────────────────────── */
+@media (max-width: 480px) {
+  .home-svc-row { grid-template-columns: 36px 1fr 36px !important; gap: 8px !important; }
 }

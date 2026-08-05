@@ -36,7 +36,7 @@ export default function TechnologyConsulting() {
   return (
     <>
       {/* ── CINEMATIC HERO ── */}
-      <section style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
+      <section className="svc-hero-full" style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
         <img
           src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80"
           alt="" aria-hidden="true"
@@ -67,8 +67,8 @@ export default function TechnologyConsulting() {
 
       {/* ── IMAGE + GLASS PANEL (reversed) ── */}
       <section style={{ background: BG, padding: 0 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '45% 55%', minHeight: '580px' }}>
-          <div style={{ ...silverPremium, margin: '48px 0 48px 48px', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div className="svc-pg-split" style={{ display: 'grid', gridTemplateColumns: '45% 55%', minHeight: '580px' }}>
+          <div className="svc-pg-panel" style={{ ...silverPremium, margin: '48px 0 48px 48px', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <div style={{ fontSize: '0.58rem', letterSpacing: '0.22em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: 'rgba(255,255,255,0.4)', marginBottom: '22px' }}>Service Pillars</div>
             <h2 style={{ fontSize: 'clamp(1.5rem,2.5vw,2.1rem)', fontWeight: 700, color: '#fff', lineHeight: 1.2, marginBottom: '32px' }}>Senior AI strategy you can act on</h2>
             {PILLARS.map(({ n, title, text }) => (
@@ -81,7 +81,7 @@ export default function TechnologyConsulting() {
               </div>
             ))}
           </div>
-          <div style={{ position: 'relative', overflow: 'hidden' }}>
+          <div className="svc-pg-img" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
               alt="Modern office" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.62) saturate(0.6)' }}/>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left, transparent 50%, rgba(7,7,15,1) 100%)' }}/>
@@ -93,7 +93,7 @@ export default function TechnologyConsulting() {
       <section style={{ background: BG, padding: 'var(--section) 0' }}>
         <div className="c">
           <div style={{ fontSize: '0.58rem', letterSpacing: '0.28em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: 'rgba(255,255,255,0.28)', marginBottom: '48px' }}>Engagement Model</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'start', marginBottom: '10px' }}>
+          <div className="svc-pg-engage-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'start', marginBottom: '10px' }}>
             <div>
               {STEPS.map(({ n, label, sub }) => (
                 <div key={n} style={{ display: 'flex', gap: '18px', marginBottom: '24px', alignItems: 'flex-start', paddingBottom: '24px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>

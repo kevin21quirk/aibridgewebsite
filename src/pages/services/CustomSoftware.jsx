@@ -24,7 +24,7 @@ export default function CustomSoftware() {
   return (
     <>
       {/* ── CINEMATIC HERO ── */}
-      <section style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
+      <section className="svc-hero-full" style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
         <img
           src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80"
           alt="" aria-hidden="true"
@@ -56,13 +56,13 @@ export default function CustomSoftware() {
 
       {/* ── IMAGE + GLASS PANEL ── */}
       <section style={{ background: BG, padding: 0 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '55% 45%', minHeight: '580px' }}>
-          <div style={{ position: 'relative', overflow: 'hidden' }}>
+        <div className="svc-pg-split" style={{ display: 'grid', gridTemplateColumns: '55% 45%', minHeight: '580px' }}>
+          <div className="svc-pg-img" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
               alt="Developer coding" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.65) saturate(0.75)' }}/>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, transparent 55%, rgba(4,3,14,1) 100%)' }}/>
           </div>
-          <div style={{ ...silver, margin: '48px 48px 48px 0', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', border: '1px solid rgba(139,92,246,0.15)' }}>
+          <div className="svc-pg-panel" style={{ ...silver, margin: '48px 48px 48px 0', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', border: '1px solid rgba(139,92,246,0.15)' }}>
             <div style={{ fontFamily: 'var(--mono)', fontSize: '0.65rem', color: 'rgba(139,92,246,0.55)', marginBottom: '18px' }}>// AI Bridge — bespoke software</div>
             <h2 style={{ fontSize: 'clamp(1.5rem,2.5vw,2.1rem)', fontWeight: 700, color: '#fff', lineHeight: 1.2, marginBottom: '24px' }}>Built for you. Built to last.</h2>
             <div style={{ width: '36px', height: '1px', background: ACCENT, marginBottom: '28px', opacity: 0.55 }}/>
@@ -79,7 +79,7 @@ export default function CustomSoftware() {
       <section style={{ background: BG, padding: 'var(--section) 0' }}>
         <div className="c">
           <div style={{ fontSize: '0.58rem', letterSpacing: '0.28em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: 'rgba(255,255,255,0.28)', marginBottom: '48px' }}>How We Build</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '10px', marginBottom: '10px' }}>
+          <div className="svc-pg-cards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '10px', marginBottom: '10px' }}>
             {PHASES.map(({ n, title, text }) => (
               <div key={n} style={{ ...silver, borderRadius: '10px', padding: '28px 20px' }}>
                 <div style={{ fontSize: '0.58rem', fontFamily: 'var(--mono)', color: ACCENT, marginBottom: '18px', letterSpacing: '0.1em', opacity: 0.6 }}>{n}</div>
@@ -88,7 +88,7 @@ export default function CustomSoftware() {
               </div>
             ))}
           </div>
-          <div style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', border: '1px solid rgba(139,92,246,0.18)' }}>
+          <div className="svc-pg-cta-bar" style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', border: '1px solid rgba(139,92,246,0.18)' }}>
             <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', margin: 0 }}>Tell us what you need to build — free 45-minute scoping call.</p>
             <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#fff', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
               Start Your Project <ArrowRight size={13}/>

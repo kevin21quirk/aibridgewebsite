@@ -22,7 +22,7 @@ export default function WorkflowAutomation() {
   return (
     <>
       {/* ── CINEMATIC HERO ── */}
-      <section style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
+      <section className="svc-hero-full" style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
         <img
           src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1920&q=80"
           alt="" aria-hidden="true"
@@ -54,13 +54,13 @@ export default function WorkflowAutomation() {
 
       {/* ── IMAGE + GLASS PANEL ── */}
       <section style={{ background: BG, padding: 0 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '55% 45%', minHeight: '580px' }}>
-          <div style={{ position: 'relative', overflow: 'hidden' }}>
+        <div className="svc-pg-split" style={{ display: 'grid', gridTemplateColumns: '55% 45%', minHeight: '580px' }}>
+          <div className="svc-pg-img" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
               alt="Automation circuits" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.7) contrast(1.1) saturate(0.8)' }}/>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, transparent 55%, rgba(5,6,13,1) 100%)' }}/>
           </div>
-          <div style={{ ...silver, margin: '48px 48px 48px 0', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <div className="svc-pg-panel" style={{ ...silver, margin: '48px 48px 48px 0', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <div style={{ fontSize: '0.58rem', letterSpacing: '0.22em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: ACCENT, marginBottom: '22px', opacity: 0.85 }}>What We Automate</div>
             <h2 style={{ fontSize: 'clamp(1.5rem,2.5vw,2.1rem)', fontWeight: 700, color: '#fff', lineHeight: 1.2, marginBottom: '24px' }}>Free your team from work machines should handle</h2>
             <div style={{ width: '36px', height: '1px', background: ACCENT, marginBottom: '28px', opacity: 0.6 }}/>
@@ -78,7 +78,7 @@ export default function WorkflowAutomation() {
       <section style={{ background: BG, padding: 'var(--section) 0' }}>
         <div className="c">
           <div style={{ fontSize: '0.58rem', letterSpacing: '0.28em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: 'rgba(255,255,255,0.28)', marginBottom: '48px' }}>The Process</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '10px', marginBottom: '10px' }}>
+          <div className="svc-pg-cards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '10px', marginBottom: '10px' }}>
             {STEPS.map(({ n, title, text }) => (
               <div key={n} style={{ ...silver, borderRadius: '10px', padding: '28px 20px' }}>
                 <div style={{ fontSize: '0.58rem', fontFamily: 'var(--mono)', color: ACCENT, marginBottom: '18px', letterSpacing: '0.1em', opacity: 0.65 }}>{n}</div>
@@ -88,7 +88,7 @@ export default function WorkflowAutomation() {
             ))}
           </div>
           {/* CTA bar */}
-          <div style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px' }}>
+          <div className="svc-pg-cta-bar" style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px' }}>
             <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', margin: 0 }}>Ready to eliminate manual work from your business?</p>
             <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#000', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
               Free Consultation <ArrowRight size={13}/>

@@ -81,7 +81,7 @@ export default function Training() {
             <div className="label" style={{ marginBottom: '16px' }}>Delivery Options</div>
             <h2 className="h1">Training Your Way</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1px', background: 'var(--border)' }}>
+          <div className="training-formats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1px', background: 'var(--border)' }}>
             {FORMATS.map(({ title, desc }) => (
               <div key={title} style={{ background: 'var(--bg-2)', padding: '48px 40px' }}>
                 <h3 className="h3" style={{ marginBottom: '14px' }}>{title}</h3>

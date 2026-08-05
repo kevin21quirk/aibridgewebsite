@@ -71,9 +71,9 @@ export default function AIPlatform() {
           </div>
           <div style={{ borderTop: '1px solid var(--border)' }}>
             {FEATURES.map(({ n, title, tag, desc }) => (
-              <div key={n} className="reveal" style={{ padding: '32px 0', borderBottom: '1px solid var(--border)', display: 'grid', gridTemplateColumns: '72px 260px 1fr', gap: '40px', alignItems: 'start' }}>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-dim)', fontFamily: 'var(--mono)', letterSpacing: '0.15em', paddingTop: '4px' }}>{n}</div>
-                <div>
+              <div key={n} className="reveal ai-feat-row" style={{ padding: '32px 0', borderBottom: '1px solid var(--border)', display: 'grid', gridTemplateColumns: '72px 260px 1fr', gap: '40px', alignItems: 'start' }}>
+                <div className="ai-feat-row-num" style={{ fontSize: '0.65rem', color: 'var(--text-dim)', fontFamily: 'var(--mono)', letterSpacing: '0.15em', paddingTop: '4px' }}>{n}</div>
+                <div className="ai-feat-row-mid">
                   <div className="label" style={{ marginBottom: '10px', color: 'var(--mint)' }}>{tag}</div>
                   <h3 className="h3">{title}</h3>
                 </div>

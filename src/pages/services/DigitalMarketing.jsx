@@ -15,7 +15,7 @@ export default function DigitalMarketing() {
   return (
     <>
       {/* ── CINEMATIC HERO ── */}
-      <section style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
+      <section className="svc-hero-full" style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
         <img
           src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=1920&q=80"
           alt="" aria-hidden="true"
@@ -44,8 +44,8 @@ export default function DigitalMarketing() {
 
       {/* ── GLASS PANEL + IMAGE (reversed layout) ── */}
       <section style={{ background: BG, padding: 0 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '45% 55%', minHeight: '580px' }}>
-          <div style={{ ...silver, margin: '48px 0 48px 48px', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div className="svc-pg-split" style={{ display: 'grid', gridTemplateColumns: '45% 55%', minHeight: '580px' }}>
+          <div className="svc-pg-panel" style={{ ...silver, margin: '48px 0 48px 48px', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <div style={{ fontSize: '0.58rem', letterSpacing: '0.22em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: ACCENT, marginBottom: '22px', opacity: 0.85 }}>AI-Powered Channels</div>
             <h2 style={{ fontSize: 'clamp(1.5rem,2.5vw,2.1rem)', fontWeight: 700, color: '#fff', lineHeight: 1.2, marginBottom: '24px' }}>Every channel. One intelligent strategy.</h2>
             <div style={{ width: '36px', height: '1px', background: ACCENT, marginBottom: '28px', opacity: 0.6 }}/>
@@ -56,7 +56,7 @@ export default function DigitalMarketing() {
               </div>
             ))}
           </div>
-          <div style={{ position: 'relative', overflow: 'hidden' }}>
+          <div className="svc-pg-img" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
               alt="Digital marketing analytics" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.65) saturate(0.9)' }}/>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left, transparent 50%, rgba(4,4,15,1) 100%)' }}/>
@@ -67,7 +67,7 @@ export default function DigitalMarketing() {
       {/* ── STATS + CTA ── */}
       <section style={{ background: BG, padding: 'var(--section) 0' }}>
         <div className="c">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '10px', marginBottom: '10px' }}>
+          <div className="svc-pg-cards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '10px', marginBottom: '10px' }}>
             {[['Targeting', 'AI audience segmentation that finds buyers before they find you.'], ['Optimisation', 'Live bid and creative testing driven by machine learning signals.'], ['Attribution', 'Full-funnel ROI from first impression to closed deal.']].map(([t, d]) => (
               <div key={t} style={{ ...silver, borderRadius: '10px', padding: '36px 28px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#fff', marginBottom: '10px' }}>{t}</h3>
@@ -75,7 +75,7 @@ export default function DigitalMarketing() {
               </div>
             ))}
           </div>
-          <div style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px' }}>
+          <div className="svc-pg-cta-bar" style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px' }}>
             <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', margin: 0 }}>Get a free marketing performance audit — no strings attached.</p>
             <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#000', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
               Request Audit <ArrowRight size={13}/>
