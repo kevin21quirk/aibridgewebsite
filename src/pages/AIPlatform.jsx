@@ -56,9 +56,7 @@ export default function AIPlatform() {
             >
               <span>Subscribe — £30/month</span><ArrowRight size={16} />
             </a>
-            <a href={PLATFORM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-line" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
-              <span>Visit the platform</span><ExternalLink size={14} />
-            </a>
+
           </div>
         </div>
       </section>
