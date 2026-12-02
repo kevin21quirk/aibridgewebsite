@@ -440,7 +440,7 @@ export default function Home() {
                 All your AI.<br /><span className="t-grad">One place.</span>
               </h2>
               <p className="lead" style={{ marginBottom:'36px' }}>
-                Our platform gives your business immediate access to hundreds of AI models, intelligent workflow automation, data analysis tools, and custom application development — all in one secure, managed environment.
+                AI Bridge Operations is a platform of AI agents that carry out real operational work — research, documents, emails, follow-ups — inside rules you set, with human approvals where you want them and a complete audit trail of everything they do.
               </p>
               <div style={{ display:'flex', gap:'14px', flexWrap:'wrap' }}>
                 <Link to="/ai-platform" className="btn btn-fill"><span>Explore platform</span><ArrowRight size={16} /></Link>
