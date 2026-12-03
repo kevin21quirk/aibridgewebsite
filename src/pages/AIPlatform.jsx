@@ -14,6 +14,14 @@ const DEMOS = [
     how: 'You write the objective once. The agent plans the steps, calls its tools in sequence and records everything it does.',
   },
   {
+    id: 'linkedin',
+    label: 'LinkedIn posts, end to end',
+    duration: '1:09',
+    title: 'Watch a LinkedIn video post publish itself',
+    desc: 'One theme goes in. The agent writes the post in your voice, finds the product clip in the workspace files, uploads and attaches it — then stops. Nothing reaches LinkedIn until you tap approve. What lands on the feed is indistinguishable from hand-crafted, because the judgment was yours.',
+    how: 'The connection is your own LinkedIn account, connected once in settings. Media uploads use LinkedIn\u2019s verified chunked pipeline; posting is approval-gated by the platform itself, not by instructions.',
+  },
+  {
     id: 'agent',
     label: 'Creating an agent',
     duration: '0:57',
