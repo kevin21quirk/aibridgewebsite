@@ -10,7 +10,7 @@ const DEMOS = [
     label: 'An automation, end to end',
     duration: '1:54',
     title: 'Watch a complete automation run',
-    desc: 'A real run, start to finish: the agent researches an incoming enquiry across the web, weighs what it finds, then produces the deliverables — a briefing filed to the knowledge base, a branded PDF, and a client-ready email that pauses for human approval before sending. It even queues its own follow-up for two weeks later.',
+    desc: 'One company name goes in. The agent researches it across the web, weighs the evidence and reaches a verdict — HOT — then acts on it: a briefing filed to the knowledge base, a branded PDF, outreach to the decision-maker that pauses for human approval before sending, and urgent follow-up tasks created for the team.',
     how: 'You write the objective once. The agent plans the steps, calls its tools in sequence and records everything it does.',
   },
   {
@@ -40,7 +40,7 @@ const DEMOS = [
   {
     id: 'settings',
     label: 'Approvals & integrations',
-    duration: '1:06',
+    duration: '1:08',
     title: 'Control, tool by tool',
     desc: 'You decide what runs automatically and what waits for a human decision — sending a client-facing email can require approval while internal notes flow through. Then connect Slack and email in minutes, so agents deliver where your team already works.',
     how: 'Approval gates are set per tool, not per agent — one policy, enforced everywhere, and every decision is audit-logged.',
