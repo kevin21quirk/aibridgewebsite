@@ -1,7 +1,51 @@
-import { ArrowRight, ExternalLink, Check } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowRight, ExternalLink, Check, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const PLATFORM_URL = 'https://aibridgeoperations.vercel.app/'
+
+const DEMOS = [
+  {
+    id: 'automation',
+    label: 'An automation, end to end',
+    duration: '1:54',
+    title: 'Watch a complete automation run',
+    desc: 'A real run, start to finish: the agent researches an incoming enquiry across the web, weighs what it finds, then produces the deliverables — a briefing filed to the knowledge base, a branded PDF, and a client-ready email that pauses for human approval before sending. It even queues its own follow-up for two weeks later.',
+    how: 'You write the objective once. The agent plans the steps, calls its tools in sequence and records everything it does.',
+  },
+  {
+    id: 'agent',
+    label: 'Creating an agent',
+    duration: '0:57',
+    title: 'An agent built in under a minute',
+    desc: 'Pick a role, write instructions in plain English, choose the tools it may use and attach the knowledge it should ground itself in — then run it. The same agent slots straight into your automations.',
+    how: 'Agents are configured, not coded. If you can describe the job, you can build the agent.',
+  },
+  {
+    id: 'knowledge',
+    label: 'Knowledge base',
+    duration: '0:55',
+    title: 'Grounded in what your business knows',
+    desc: 'Upload documents, briefings and reference material. Agents read your knowledge before they write — and what they produce is filed back, so the base compounds every time work runs.',
+    how: 'Your documents are indexed into searchable knowledge. Sensitive collections can be isolated to specific agents only.',
+  },
+  {
+    id: 'assistant',
+    label: 'The assistant',
+    duration: '0:51',
+    title: 'Ask anything, ad hoc',
+    desc: 'For the questions that don’t need a full agent — a conversational assistant with your knowledge and tools behind it. Ask, and it answers with the same grounding and accountability.',
+    how: 'The assistant shares the platform’s tools and knowledge, so casual questions get the same rigour as automated work.',
+  },
+  {
+    id: 'settings',
+    label: 'Approvals & integrations',
+    duration: '1:06',
+    title: 'Control, tool by tool',
+    desc: 'You decide what runs automatically and what waits for a human decision — sending a client-facing email can require approval while internal notes flow through. Then connect Slack and email in minutes, so agents deliver where your team already works.',
+    how: 'Approval gates are set per tool, not per agent — one policy, enforced everywhere, and every decision is audit-logged.',
+  },
+]
 
 const FEATURES = [
   { n: '01', title: 'AI Agents That Do the Work', tag: 'Agents', desc: 'Design agents with a role, instructions and a set of tools — then let them execute real operational work: researching prospects, drafting documents, sending emails, filing records and queuing their own follow-ups.' },
@@ -19,6 +63,8 @@ const STEPS = [
 ]
 
 export default function AIPlatform() {
+  const [demoId, setDemoId] = useState('automation')
+  const demo = DEMOS.find(d => d.id === demoId)
   return (
     <>
       {/* ─── HERO ─── */}
@@ -72,6 +118,103 @@ export default function AIPlatform() {
                 <p className="lead" style={{ fontSize: '0.9rem' }}>{desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── DEMOS ─── */}
+      <section style={{ paddingTop: 'var(--section)', paddingBottom: 'var(--section)', background: 'var(--bg-2)', borderTop: '1px solid var(--border)' }}>
+        <div className="c">
+          <div style={{ marginBottom: '20px' }}>
+            <div className="label">See It In Action</div>
+          </div>
+          <h2 className="h1" style={{ marginBottom: '16px' }}>
+            Watch the platform <span className="t-grad">do the work.</span>
+          </h2>
+          <p className="lead" style={{ maxWidth: '620px', marginBottom: '36px' }}>
+            Short screen recordings of the real platform — what happens, and how it happens — from a full automation run to the controls behind it.
+          </p>
+
+          {/* Demo selector */}
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '28px' }}>
+            {DEMOS.map((d) => (
+              <button key={d.id} type="button" onClick={() => setDemoId(d.id)}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '9px 16px', borderRadius: '999px', cursor: 'pointer',
+                  border: demoId === d.id ? '1px solid var(--mint)' : '1px solid var(--border)',
+                  background: demoId === d.id ? 'rgba(0,255,163,0.08)' : 'transparent',
+                  color: demoId === d.id ? 'var(--mint)' : 'var(--text-dim)',
+                  fontFamily: 'var(--mono)', fontSize: '0.68rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                  transition: 'all .2s',
+                }}
+              >
+                <Play size={10} fill="currentColor" />
+                {d.label}
+                <span style={{ opacity: 0.55 }}>{d.duration}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Player */}
+          <div style={{ position: 'relative', marginBottom: '24px' }}>
+            <div style={{ position: 'absolute', inset: '-1px', borderRadius: '19px', background: 'linear-gradient(135deg, rgba(14,165,233,0.4) 0%, rgba(0,255,163,0.18) 60%, rgba(14,165,233,0.08) 100%)', zIndex: 0 }} />
+            <div style={{ position: 'relative', zIndex: 1, borderRadius: '18px', overflow: 'hidden', background: '#050810' }}>
+              <video
+                key={demo.id}
+                controls
+                preload="metadata"
+                poster={`/demos/${demo.id}-poster.jpg`}
+                style={{ display: 'block', width: '100%', aspectRatio: '2 / 1', background: '#050810' }}
+              >
+                <source src={`/demos/${demo.id}.mp4`} type="video/mp4" />
+              </video>
+            </div>
+          </div>
+
+          {/* Caption — what and how */}
+          <div className="grid-half" style={{ alignItems: 'start', gap: '48px' }}>
+            <div>
+              <div className="label" style={{ marginBottom: '12px', color: 'var(--mint)' }}>What you’re seeing</div>
+              <h3 className="h3" style={{ marginBottom: '10px' }}>{demo.title}</h3>
+              <p className="lead" style={{ fontSize: '0.9rem' }}>{demo.desc}</p>
+            </div>
+            <div style={{ borderLeft: '1px solid var(--border)', paddingLeft: '32px' }}>
+              <div className="label" style={{ marginBottom: '12px' }}>How it happens</div>
+              <p style={{ fontSize: '0.9rem', color: 'var(--text-dim)', lineHeight: 1.7 }}>{demo.how}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── SECURITY ─── */}
+      <section style={{ paddingTop: 'var(--section)', paddingBottom: 'var(--section)', background: 'var(--bg)', borderTop: '1px solid var(--border)' }}>
+        <div className="c">
+          <div className="grid-half" style={{ alignItems: 'start' }}>
+            <div>
+              <div className="label" style={{ marginBottom: '24px' }}>Security &amp; Data Protection</div>
+              <h2 className="h1" style={{ marginBottom: '16px' }}>
+                Your data is yours.<br /><span className="t-grad">Engineered that way.</span>
+              </h2>
+              <p className="lead" style={{ marginBottom: '20px' }}>
+                A platform that acts for your business must answer for itself. Security here is not a bolt-on feature — it is how the platform is built, from the database up.
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+              {[
+                { t: 'Encryption everywhere', d: 'All traffic is encrypted in transit over TLS, and data is encrypted at rest with AES-256 — the same standard used by banks and governments. Integration credentials (your Slack tokens, email sign-ins) are additionally sealed with AES-256-GCM before storage and are never written to logs.' },
+                { t: 'Isolation enforced by the database itself', d: 'Every client’s data is separated by row-level security inside the database — not just by application code. Even if the application misbehaves, one workspace physically cannot read another’s rows.' },
+                { t: 'Agents act inside walls you set', d: 'Agents can only use the tools you explicitly grant, sensitive actions pause for human approval, and outbound connections are locked down against misuse. Nothing reaches the open internet except what you have allowed.' },
+                { t: 'A complete audit trail', d: 'Every run, tool call, approval and sign-in is recorded. You can answer — precisely, at any time — what the platform did, when, and on whose authority.' },
+              ].map((item) => (
+                <div key={item.t} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                  <Check size={14} style={{ color: 'var(--mint)', flexShrink: 0, marginTop: '4px' }} />
+                  <div>
+                    <div style={{ fontSize: '0.9rem', color: 'var(--text)', fontWeight: 600, marginBottom: '3px' }}>{item.t}</div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--text-dim)', lineHeight: 1.65 }}>{item.d}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
