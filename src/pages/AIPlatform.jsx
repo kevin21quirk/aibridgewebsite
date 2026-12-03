@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowRight, ExternalLink, Check, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -64,7 +64,11 @@ const STEPS = [
 
 export default function AIPlatform() {
   const [demoId, setDemoId] = useState('automation')
+  const [playing, setPlaying] = useState(false)
+  const videoRef = useRef(null)
   const demo = DEMOS.find(d => d.id === demoId)
+  const selectDemo = (id) => { setDemoId(id); setPlaying(false) }
+  const startPlayback = () => { if (videoRef.current) { videoRef.current.play().catch(() => {}); setPlaying(true) } }
   return (
     <>
       {/* ─── HERO ─── */}
@@ -138,7 +142,7 @@ export default function AIPlatform() {
           {/* Demo selector */}
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '28px' }}>
             {DEMOS.map((d) => (
-              <button key={d.id} type="button" onClick={() => setDemoId(d.id)}
+              <button key={d.id} type="button" onClick={() => selectDemo(d.id)}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '9px 16px', borderRadius: '999px', cursor: 'pointer',
                   border: demoId === d.id ? '1px solid var(--mint)' : '1px solid var(--border)',
@@ -161,13 +165,40 @@ export default function AIPlatform() {
             <div style={{ position: 'relative', zIndex: 1, borderRadius: '18px', overflow: 'hidden', background: '#050810' }}>
               <video
                 key={demo.id}
+                ref={videoRef}
                 controls
                 preload="metadata"
                 poster={`/demos/${demo.id}-poster.jpg`}
+                onPlay={() => setPlaying(true)}
                 style={{ display: 'block', width: '100%', aspectRatio: '2 / 1', background: '#050810' }}
               >
                 <source src={`/demos/${demo.id}.mp4`} type="video/mp4" />
               </video>
+              {!playing && (
+                <button type="button" onClick={startPlayback} aria-label={`Play demo: ${demo.label}`}
+                  style={{ position: 'absolute', inset: 0, width: '100%', cursor: 'pointer', border: 'none', padding: 0, background: 'linear-gradient(to top, rgba(5,8,16,0.88) 0%, rgba(5,8,16,0.35) 45%, rgba(5,8,16,0.15) 100%)' }}
+                >
+                  {/* Demo title strip */}
+                  <span style={{ position: 'absolute', left: '28px', bottom: '24px', right: '28px', textAlign: 'left', display: 'block' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', fontFamily: 'var(--mono)', fontSize: '0.62rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--mint)', marginBottom: '8px' }}>
+                      <Play size={9} fill="currentColor" /> Demo · {demo.duration}
+                    </span>
+                    <span style={{ display: 'block', fontSize: 'clamp(1.1rem, 2.4vw, 1.7rem)', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', lineHeight: 1.15 }}>{demo.title}</span>
+                  </span>
+                  {/* Big central play button */}
+                  <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -62%)', display: 'block' }}>
+                    <span className="demo-play-btn" style={{
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      width: 'clamp(72px, 9vw, 104px)', height: 'clamp(72px, 9vw, 104px)', borderRadius: '50%',
+                      background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)',
+                      boxShadow: '0 0 0 10px rgba(14,165,233,0.18), 0 0 60px rgba(14,165,233,0.55), 0 12px 40px rgba(0,0,0,0.5)',
+                      transition: 'transform .25s',
+                    }}>
+                      <Play size={38} fill="#fff" color="#fff" style={{ marginLeft: '6px' }} />
+                    </span>
+                  </span>
+                </button>
+              )}
             </div>
           </div>
 
