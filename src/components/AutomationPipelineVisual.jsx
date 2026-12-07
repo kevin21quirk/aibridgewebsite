@@ -364,6 +364,15 @@ const CSS = `
 .abv-root .abv-step-gate .abv-step-n { background: rgba(245,181,63,.18); color: #f5b53f; }
 .abv-root .abv-step-gate .abv-step-glow { border-color: #f5b53f; background: rgba(245,181,63,.08); box-shadow: inset 0 0 24px rgba(245,181,63,.14); }
 .abv-root .abv-step-gate .abv-step-fill { background: linear-gradient(90deg, #c9962f, #f5b53f); }
+.abv-root .abv-dl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
+.abv-root .abv-dl {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  border: 1px solid rgba(0,212,255,.5); background: rgba(0,212,255,.08);
+  color: #7fe9ff; font-size: 13px; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.abv-root .abv-dl:hover { background: rgba(0,212,255,.18); border-color: #00d4ff; color: #fff; }
+.abv-root .abv-dl-note { color: #7f93c4; font-size: 12px; }
 @media (max-width: 860px) { .abv-root .abv-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 460px) { .abv-root .abv-steps { grid-template-columns: minmax(0, 1fr); } }
 
@@ -416,7 +425,7 @@ function Dot({ cls, white }) {
   );
 }
 
-export function AutomationPipelineVisual({ showSteps = true }) {
+export function AutomationPipelineVisual({ showSteps = true, downloadHref }) {
   const sceneRef = useRef(null);
   const scalerRef = useRef(null);
 
@@ -573,6 +582,20 @@ export function AutomationPipelineVisual({ showSteps = true }) {
             </li>
           ))}
         </ol>
+      )}
+
+      {downloadHref && (
+        <div className="abv-dl-row">
+          <a className="abv-dl" href={downloadHref} download>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            Download as video
+          </a>
+          <span className="abv-dl-note">MP4 · 24 seconds · the full workflow, step by step</span>
+        </div>
       )}
     </div>
   );

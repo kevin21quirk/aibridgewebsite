@@ -147,7 +147,7 @@ export default function AIPlatform() {
           <p className="lead" style={{ maxWidth: '680px', marginBottom: '28px' }}>
             Follow a single customer enquiry through the platform. The agent reads it, researches it, decides what to do and drafts the response — then stops. Nothing is sent until a person approves it, and every step is recorded.
           </p>
-          <AutomationPipelineVisual />
+          <AutomationPipelineVisual downloadHref="/demos/how-an-automation-works.mp4" />
         </div>
       </section>
 
