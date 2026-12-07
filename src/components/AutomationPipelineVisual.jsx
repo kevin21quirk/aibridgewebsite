@@ -19,7 +19,7 @@ const CSS = `
    Visible cuboid faces in this projection: top, south (+y), west (-x).
    Loop: 12s, three work items offset by 4s; cyclic props run 4s cycles. */
 
-:root {
+.abv-root {
   --navy: #050d2e;
   --cyan: #00d4ff;
   --blue: #0066ff;
@@ -30,7 +30,7 @@ const CSS = `
   --step: 4s;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+.abv-root * { margin: 0; padding: 0; box-sizing: border-box; }
 
 
 .abv { position: relative; width: 980px; height: 620px; }
@@ -273,8 +273,10 @@ const CSS = `
 /* ---------- work items ---------- */
 .abv-item {
   left: 0; top: 0;
-  animation: abvkf-itemTravel var(--loop) linear infinite;
+  animation: abvkf-itemTravelDoc var(--loop) linear infinite;
 }
+.abv-env { animation-name: abvkf-itemTravelEnv; }
+.abv-cube { animation-name: abvkf-itemTravelCube; }
 .abv-item .abv-body {
   --w: 34px; --d: 24px; --h: 22px;
   --ct: var(--paper); --cl: #c3cddd; --cr: #97a3b8;
@@ -301,7 +303,21 @@ const CSS = `
 }
 
 /* ---------- keyframes ---------- */
-@keyframes abvkf-itemTravel {
+@keyframes abvkf-itemTravelDoc {
+  0%    { transform: translate3d(-375px, 75px, 12px) scale(0); opacity: 0; }
+  3%    { transform: translate3d(-375px, 75px, 12px) scale(1.15); opacity: 1; }
+  5%    { transform: translate3d(-375px, 75px, 12px) scale(1); }
+  8%    { transform: translate3d(-375px, 75px, 12px); }
+  14%   { transform: translate3d(-318px, 0px, 12px); }
+  44%   { transform: translate3d(6px, 0px, 12px); }
+  56%   { transform: translate3d(6px, 0px, 12px); }
+  66%   { transform: translate3d(322px, 0px, 12px); }
+  70%   { transform: translate3d(330px, 30px, 90px); opacity: 1; }
+  77%   { transform: translate3d(298px, 108px, 135px) scale(.85); opacity: 1; }
+  82%   { transform: translate3d(290px, 122px, 128px) scale(.5); opacity: 0; }
+  100%  { transform: translate3d(290px, 122px, 128px) scale(0); opacity: 0; }
+}
+@keyframes abvkf-itemTravelEnv {
   0%    { transform: translate3d(-375px, 75px, 12px) scale(0); opacity: 0; }
   3%    { transform: translate3d(-375px, 75px, 12px) scale(1.15); opacity: 1; }
   5%    { transform: translate3d(-375px, 75px, 12px) scale(1); }
@@ -314,6 +330,20 @@ const CSS = `
   78%   { transform: translate3d(430px, -60px, 190px) scale(.7); opacity: 1; }
   82%   { transform: translate3d(470px, -90px, 260px) scale(.4); opacity: 0; }
   100%  { transform: translate3d(470px, -90px, 260px) scale(0); opacity: 0; }
+}
+@keyframes abvkf-itemTravelCube {
+  0%    { transform: translate3d(-375px, 75px, 12px) scale(0); opacity: 0; }
+  3%    { transform: translate3d(-375px, 75px, 12px) scale(1.15); opacity: 1; }
+  5%    { transform: translate3d(-375px, 75px, 12px) scale(1); }
+  8%    { transform: translate3d(-375px, 75px, 12px); }
+  14%   { transform: translate3d(-318px, 0px, 12px); }
+  44%   { transform: translate3d(6px, 0px, 12px); }
+  56%   { transform: translate3d(6px, 0px, 12px); }
+  66%   { transform: translate3d(322px, 0px, 12px); }
+  70%   { transform: translate3d(318px, -40px, 70px); opacity: 1; }
+  76%   { transform: translate3d(268px, -122px, 46px) scale(.9); opacity: 1; }
+  80%   { transform: translate3d(252px, -124px, 24px) scale(.85); opacity: 0; }
+  100%  { transform: translate3d(252px, -124px, 24px) scale(0); opacity: 0; }
 }
 @keyframes abvkf-itemRock {
   0%, 100% { transform: rotateZ(0deg); }
@@ -400,6 +430,107 @@ const CSS = `
 .abv-legend span { display: flex; align-items: center; gap: 7px; }
 .abv-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
+
+/* ---------- enrichment: visible work, typed outputs, distinct destinations ---------- */
+
+/* arch HUD: billboarded panel cycling READ / THINK / WRITE as items pass */
+.abv-hud-wrap {
+  width: 150px; height: 30px;
+  left: -185px; top: -42px;
+  transform: translateZ(178px) rotateZ(45deg) rotateX(-60deg);
+}
+.abv-hud {
+  width: 150px; height: 30px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  background: rgba(4, 10, 32, .82);
+  border: 1px solid rgba(0, 212, 255, .35);
+  border-radius: 7px;
+  box-shadow: 0 0 14px rgba(0, 212, 255, .18);
+  font-size: 10px; letter-spacing: .08em;
+  animation: abvkf-hudShow var(--step) linear infinite;
+}
+.abv-ph { color: rgba(127, 147, 196, .55); font-weight: 700; transition: none; }
+.abv-ph1 { animation: abvkf-ph1 var(--step) linear infinite; }
+.abv-ph2 { animation: abvkf-ph2 var(--step) linear infinite; }
+.abv-ph3 { animation: abvkf-ph3 var(--step) linear infinite; }
+.abv-ph-arr { color: rgba(0, 212, 255, .3); font-size: 9px; }
+@keyframes abvkf-hudShow {
+  0%, 70%  { opacity: 0; }
+  76%, 96% { opacity: 1; }
+  100%     { opacity: 0; }
+}
+@keyframes abvkf-ph1 {
+  0%, 76%  { color: rgba(127,147,196,.55); text-shadow: none; }
+  80%, 85% { color: #00d4ff; text-shadow: 0 0 8px rgba(0,212,255,.8); }
+  89%, 100%{ color: rgba(127,147,196,.55); text-shadow: none; }
+}
+@keyframes abvkf-ph2 {
+  0%, 85%  { color: rgba(127,147,196,.55); text-shadow: none; }
+  88%, 93% { color: #00d4ff; text-shadow: 0 0 8px rgba(0,212,255,.8); }
+  97%, 100%{ color: rgba(127,147,196,.55); text-shadow: none; }
+}
+@keyframes abvkf-ph3 {
+  0%, 93%   { color: rgba(127,147,196,.55); text-shadow: none; }
+  96%, 100% { color: #00ff9d; text-shadow: 0 0 8px rgba(0,255,157,.8); }
+}
+
+/* scan beam: vertical light sheet sweeping the item inside the arch */
+.abv-scanbeam {
+  width: 5px; height: 96px;
+  left: -130px; top: -48px;
+  transform: translateZ(60px);
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, .75), transparent);
+  box-shadow: 0 0 12px rgba(0, 212, 255, .5);
+  animation: abvkf-beamSweep var(--step) linear infinite;
+  opacity: 0;
+}
+@keyframes abvkf-beamSweep {
+  0%, 78%  { transform: translateZ(60px) translateX(0px); opacity: 0; }
+  82%      { opacity: 1; }
+  96%      { transform: translateZ(60px) translateX(38px); opacity: 1; }
+  100%     { transform: translateZ(60px) translateX(42px); opacity: 0; }
+}
+
+/* task pad north-east of the belt end: where actionable tasks land */
+.abv-taskpad {
+  width: 76px; height: 60px;
+  left: 218px; top: -128px;
+  transform: translateZ(9px);
+  background: radial-gradient(circle, rgba(0, 255, 157, .1), rgba(0, 255, 157, .02) 70%);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(0, 255, 157, .3);
+}
+.abv-tc {
+  --w: 15px; --d: 13px; --h: 13px;
+  --ct: rgba(0,255,157,.75); --cl: rgba(0,200,120,.75); --cr: rgba(0,140,90,.75);
+  filter: drop-shadow(0 0 4px rgba(0,255,157,.5));
+}
+.abv-tc1 { left: 234px; top: -114px; transform: translateZ(10px); }
+.abv-tc2 { left: 254px; top: -104px; transform: translateZ(10px); }
+
+/* typed items */
+.abv-env .abv-body {
+  --ct: #f2e3c2; --cl: #d4bc8f; --cr: #a88f63;
+  --h: 15px;
+}
+.abv-env .abv-shell { --h: 17px; }
+.abv-cube .abv-body {
+  --w: 24px; --d: 20px; --h: 20px;
+  --ct: #b99df5; --cl: #8f6de0; --cr: #6a4bbd;
+}
+.abv-cube .abv-shell { --w: 26px; --d: 22px; --h: 22px; }
+/* envelope flap chevron on the top face */
+.abv-flap {
+  width: 30px; height: 20px;
+  left: -15px; top: -10px;
+  transform: translateZ(16px);
+  background:
+    linear-gradient(to top right, transparent 49.4%, rgba(120, 85, 40, .75) 49.4% 50.6%, transparent 50.6%),
+    linear-gradient(to top left, transparent 49.4%, rgba(120, 85, 40, .75) 49.4% 50.6%, transparent 50.6%);
+  animation: abvkf-docFade var(--loop) linear infinite;
+}
+.abv-env.abv-i2 .abv-flap { animation-delay: -4s; }
+
 .abv-root { width: 100%; overflow: hidden; }
 .abv-scaler { transform-origin: top left; width: 980px; margin: 0 auto; }
 @media (prefers-reduced-motion: reduce) {
@@ -450,7 +581,11 @@ export function AutomationPipelineVisual({ showLegend = true }) {
             <div className="abv-cub abv-arch-pillar abv-p2"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div>
             <div className="abv-cub abv-beam"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div>
             <div className="abv-beam-logo"></div>
+            <div className="abv-hud-wrap"><div className="abv-hud">
+              <span className="abv-ph abv-ph1">READ</span><span className="abv-ph-arr">&#8594;</span><span className="abv-ph abv-ph2">THINK</span><span className="abv-ph-arr">&#8594;</span><span className="abv-ph abv-ph3">WRITE</span>
+            </div></div>
             <div className="abv-core-curtain"></div>
+            <div className="abv-scanbeam"></div>
             <div className="abv-spark abv-s1"></div>
             <div className="abv-spark abv-s2"></div>
 
@@ -466,12 +601,14 @@ export function AutomationPipelineVisual({ showLegend = true }) {
             <div className="abv-mono-bars">
               <div className="abv-mbar abv-b1"></div><div className="abv-mbar abv-b2"></div><div className="abv-mbar abv-b3"></div><div className="abv-mbar abv-b4"></div>
             </div>
-            <div className="abv-rec"></div>
+                    <div className="abv-taskpad"></div>
+            <div className="abv-tcubes"><div className="abv-cub abv-tc abv-tc1"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-cub abv-tc abv-tc2"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div></div>
+    <div className="abv-rec"></div>
 
             {/* work items */}
             <div className="abv-item abv-i1"><div className="abv-cub abv-body"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-cub abv-shell"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-doc"></div></div>
-            <div className="abv-item abv-i2"><div className="abv-cub abv-body"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-cub abv-shell"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-doc"></div></div>
-            <div className="abv-item abv-i3"><div className="abv-cub abv-body"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-cub abv-shell"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-doc"></div></div>
+            <div className="abv-item abv-i2 abv-env"><div className="abv-cub abv-body"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-cub abv-shell"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-flap"></div></div>
+            <div className="abv-item abv-i3 abv-cube"><div className="abv-cub abv-body"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-cub abv-shell"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div></div>
           </div>
         </div>
         {showLegend && (
