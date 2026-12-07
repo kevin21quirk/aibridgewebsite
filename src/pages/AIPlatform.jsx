@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { ArrowRight, ExternalLink, Check, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import AutomationPipelineVisual from '../components/AutomationPipelineVisual.jsx'
 
 const PLATFORM_URL = 'https://aibridgeoperations.vercel.app/'
 
@@ -130,6 +131,29 @@ export default function AIPlatform() {
                 <p className="lead" style={{ fontSize: '0.9rem' }}>{desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── HOW AN AUTOMATION WORKS — coded isometric visual ─── */}
+      <section style={{ paddingTop: 'var(--section)', paddingBottom: 'var(--section)', background: 'var(--bg)', borderTop: '1px solid var(--border)' }}>
+        <div className="c">
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(280px, 380px) 1fr', gap: 'clamp(24px, 5vw, 64px)', alignItems: 'center' }} className="ai-how-grid">
+            <div>
+              <div className="label" style={{ marginBottom: '20px' }}>How an automation works</div>
+              <h2 className="h1" style={{ marginBottom: '18px', fontSize: 'clamp(1.6rem, 3.2vw, 2.4rem)' }}>
+                One pipeline. <span className="t-grad">Every time.</span>
+              </h2>
+              <p className="lead" style={{ fontSize: '0.95rem', marginBottom: '18px' }}>
+                Work arrives — a document, an email, a schedule firing. The AI agent does the work you would have done. Then everything stops: nothing leaves your business until a person approves it at the gate.
+              </p>
+              <p className="lead" style={{ fontSize: '0.95rem' }}>
+                Approved work goes out into the world, and every outcome lands back where you can see it. That is the whole shape of every automation on the platform — the rest is detail.
+              </p>
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <AutomationPipelineVisual />
+            </div>
           </div>
         </div>
       </section>
