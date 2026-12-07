@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import CustomCursor from './components/CustomCursor'
+import Seo from './components/Seo'
 import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
@@ -60,6 +61,7 @@ export default function App() {
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <CustomCursor />
+      <Seo />
       <ScrollProgress />
       <ScrollToTop />
       <RevealObserver />
