@@ -519,7 +519,3 @@ body {
   .flip-card-inner { transform: none !important; }
   .flip-card-back { display: none; }
 }
-
-@media (max-width: 900px) {
-  .ai-how-grid { grid-template-columns: 1fr !important; }
-}
