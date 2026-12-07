@@ -1,0 +1,14 @@
+{
+  "name": "AI Bridge Solutions",
+  "short_name": "AI Bridge",
+  "description": "AI consulting, automation and intelligent solutions for UK businesses.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04040b",
+  "theme_color": "#090818",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
