@@ -433,63 +433,7 @@ const CSS = `
 
 /* ---------- enrichment: visible work, typed outputs, distinct destinations ---------- */
 
-/* arch HUD: billboarded panel cycling READ / THINK / WRITE as items pass */
-.abv-hud-wrap {
-  width: 150px; height: 30px;
-  left: -185px; top: -42px;
-  transform: translateZ(178px) rotateZ(45deg) rotateX(-60deg);
-}
-.abv-hud {
-  width: 150px; height: 30px;
-  display: flex; align-items: center; justify-content: center; gap: 5px;
-  background: rgba(4, 10, 32, .82);
-  border: 1px solid rgba(0, 212, 255, .35);
-  border-radius: 7px;
-  box-shadow: 0 0 14px rgba(0, 212, 255, .18);
-  font-size: 10px; letter-spacing: .08em;
-  animation: abvkf-hudShow var(--step) linear infinite;
-}
-.abv-ph { color: rgba(127, 147, 196, .55); font-weight: 700; transition: none; }
-.abv-ph1 { animation: abvkf-ph1 var(--step) linear infinite; }
-.abv-ph2 { animation: abvkf-ph2 var(--step) linear infinite; }
-.abv-ph3 { animation: abvkf-ph3 var(--step) linear infinite; }
-.abv-ph-arr { color: rgba(0, 212, 255, .3); font-size: 9px; }
-@keyframes abvkf-hudShow {
-  0%, 70%  { opacity: 0; }
-  76%, 96% { opacity: 1; }
-  100%     { opacity: 0; }
-}
-@keyframes abvkf-ph1 {
-  0%, 76%  { color: rgba(127,147,196,.55); text-shadow: none; }
-  80%, 85% { color: #00d4ff; text-shadow: 0 0 8px rgba(0,212,255,.8); }
-  89%, 100%{ color: rgba(127,147,196,.55); text-shadow: none; }
-}
-@keyframes abvkf-ph2 {
-  0%, 85%  { color: rgba(127,147,196,.55); text-shadow: none; }
-  88%, 93% { color: #00d4ff; text-shadow: 0 0 8px rgba(0,212,255,.8); }
-  97%, 100%{ color: rgba(127,147,196,.55); text-shadow: none; }
-}
-@keyframes abvkf-ph3 {
-  0%, 93%   { color: rgba(127,147,196,.55); text-shadow: none; }
-  96%, 100% { color: #00ff9d; text-shadow: 0 0 8px rgba(0,255,157,.8); }
-}
 
-/* scan beam: vertical light sheet sweeping the item inside the arch */
-.abv-scanbeam {
-  width: 5px; height: 96px;
-  left: -130px; top: -48px;
-  transform: translateZ(60px);
-  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, .75), transparent);
-  box-shadow: 0 0 12px rgba(0, 212, 255, .5);
-  animation: abvkf-beamSweep var(--step) linear infinite;
-  opacity: 0;
-}
-@keyframes abvkf-beamSweep {
-  0%, 78%  { transform: translateZ(60px) translateX(0px); opacity: 0; }
-  82%      { opacity: 1; }
-  96%      { transform: translateZ(60px) translateX(38px); opacity: 1; }
-  100%     { transform: translateZ(60px) translateX(42px); opacity: 0; }
-}
 
 /* task pad north-east of the belt end: where actionable tasks land */
 .abv-taskpad {
@@ -530,6 +474,116 @@ const CSS = `
   animation: abvkf-docFade var(--loop) linear infinite;
 }
 .abv-env.abv-i2 .abv-flap { animation-delay: -4s; }
+
+
+/* ---------- stations along the belt ---------- */
+
+/* permanent billboarded station labels */
+.abv-station {
+  width: 0; height: 0;
+  transform: translateZ(58px) rotateZ(45deg) rotateX(-60deg);
+}
+.abv-pill {
+  position: absolute;
+  left: 0; top: 0;
+  transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 5px;
+  padding: 4px 9px;
+  background: rgba(4, 10, 32, .88);
+  border: 1px solid rgba(0, 212, 255, .4);
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(0, 212, 255, .15);
+  font-size: 9.5px; font-weight: 700; letter-spacing: .12em;
+  color: #9fdcff;
+  white-space: nowrap;
+}
+.abv-pill b {
+  display: flex; align-items: center; justify-content: center;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: rgba(0, 212, 255, .18);
+  color: #00d4ff;
+  font-size: 8px;
+}
+
+/* READ station: scanner frame + beam + wisps (item passes ~55% of step) */
+.abv-readpost {
+  --w: 12px; --d: 12px; --h: 52px;
+  --ct: #2c4d94; --cl: #1d3a76; --cr: #122452;
+  left: -270px;
+  transform: translateZ(10px);
+}
+.abv-rp1 { top: -46px; }
+.abv-rp2 { top: 34px; }
+.abv-readbeam {
+  width: 4px; height: 80px;
+  left: -272px; top: -40px;
+  transform: translateZ(38px);
+  background: linear-gradient(180deg, transparent, rgba(0,212,255,.55), transparent);
+  box-shadow: 0 0 10px rgba(0,212,255,.35);
+  animation: abvkf-readScan var(--step) linear infinite;
+  opacity: 0;
+}
+@keyframes abvkf-readScan {
+  0%, 50%  { opacity: 0; }
+  55%      { opacity: 1; }
+  66%, 100%{ opacity: 0; }
+}
+.abv-wisp {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #4be1ff;
+  box-shadow: 0 0 6px 2px rgba(0,212,255,.7);
+  left: -272px;
+  opacity: 0;
+}
+.abv-w1 { animation: abvkf-wisp1 var(--step) linear infinite; }
+.abv-w2 { animation: abvkf-wisp2 var(--step) linear infinite; }
+@keyframes abvkf-wisp1 {
+  0%, 54%  { transform: translate3d(0, -6px, 14px); opacity: 0; }
+  58%      { opacity: 1; }
+  72%, 100%{ transform: translate3d(0, -12px, 58px); opacity: 0; }
+}
+@keyframes abvkf-wisp2 {
+  0%, 56%  { transform: translate3d(0, 8px, 14px); opacity: 0; }
+  60%      { opacity: 1; }
+  74%, 100%{ transform: translate3d(0, 14px, 52px); opacity: 0; }
+}
+
+/* WRITE station: drafting gantry + lines streaming onto the item (~21% of step) */
+.abv-writepost {
+  --w: 10px; --d: 10px; --h: 42px;
+  --ct: #2c4d94; --cl: #1d3a76; --cr: #122452;
+  left: -35px;
+  transform: translateZ(10px);
+}
+.abv-wp1 { top: -46px; }
+.abv-wp2 { top: 34px; }
+.abv-stream {
+  width: 12px; height: 2px;
+  left: -41px;
+  background: linear-gradient(90deg, #4be1ff, transparent);
+  box-shadow: 0 0 5px rgba(0,212,255,.6);
+  opacity: 0;
+}
+.abv-st1 { animation: abvkf-stream1 var(--step) linear infinite; }
+.abv-st2 { animation: abvkf-stream2 var(--step) linear infinite; }
+.abv-st3 { animation: abvkf-stream3 var(--step) linear infinite; }
+@keyframes abvkf-stream1 {
+  0%, 16%  { transform: translate3d(0, -14px, 74px); opacity: 0; }
+  19%      { opacity: 1; }
+  30%, 100%{ transform: translate3d(0, -8px, 26px); opacity: 0; }
+}
+@keyframes abvkf-stream2 {
+  0%, 19%  { transform: translate3d(0, 0px, 74px); opacity: 0; }
+  22%      { opacity: 1; }
+  33%, 100%{ transform: translate3d(0, 2px, 26px); opacity: 0; }
+}
+@keyframes abvkf-stream3 {
+  0%, 22%  { transform: translate3d(0, 12px, 74px); opacity: 0; }
+  25%      { opacity: 1; }
+  36%, 100%{ transform: translate3d(0, 10px, 26px); opacity: 0; }
+}
 
 .abv-root { width: 100%; overflow: hidden; }
 .abv-scaler { transform-origin: top left; width: 980px; margin: 0 auto; }
@@ -581,11 +635,7 @@ export function AutomationPipelineVisual({ showLegend = true }) {
             <div className="abv-cub abv-arch-pillar abv-p2"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div>
             <div className="abv-cub abv-beam"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div>
             <div className="abv-beam-logo"></div>
-            <div className="abv-hud-wrap"><div className="abv-hud">
-              <span className="abv-ph abv-ph1">READ</span><span className="abv-ph-arr">&#8594;</span><span className="abv-ph abv-ph2">THINK</span><span className="abv-ph-arr">&#8594;</span><span className="abv-ph abv-ph3">WRITE</span>
-            </div></div>
             <div className="abv-core-curtain"></div>
-            <div className="abv-scanbeam"></div>
             <div className="abv-spark abv-s1"></div>
             <div className="abv-spark abv-s2"></div>
 
@@ -605,7 +655,29 @@ export function AutomationPipelineVisual({ showLegend = true }) {
             <div className="abv-tcubes"><div className="abv-cub abv-tc abv-tc1"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-cub abv-tc abv-tc2"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div></div>
     <div className="abv-rec"></div>
 
-            {/* work items */}
+                    {/* station labels — permanent billboarded signs along the belt */}
+            <div className="abv-station" style={{ left: "-390px", top: "118px" }}><div className="abv-pill"><b>1</b>TRIGGER</div></div>
+            <div className="abv-station" style={{ left: "-276px", top: "58px" }}><div className="abv-pill"><b>2</b>READ</div></div>
+            <div className="abv-station" style={{ left: "-110px", top: "92px" }}><div className="abv-pill"><b>3</b>THINK</div></div>
+            <div className="abv-station" style={{ left: "-45px", top: "58px" }}><div className="abv-pill"><b>4</b>WRITE</div></div>
+            <div className="abv-station" style={{ left: "40px", top: "92px" }}><div className="abv-pill"><b>5</b>APPROVE</div></div>
+            <div className="abv-station" style={{ left: "292px", top: "-70px" }}><div className="abv-pill"><b>6</b>ACT</div></div>
+
+            {/* READ station: scanner frame, sweeping beam, data wisps */}
+            <div className="abv-cub abv-readpost abv-rp1"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div>
+            <div className="abv-cub abv-readpost abv-rp2"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div>
+            <div className="abv-readbeam"></div>
+            <div className="abv-wisp abv-w1"></div>
+            <div className="abv-wisp abv-w2"></div>
+
+            {/* WRITE station: drafting gantry, lines streaming onto the item */}
+            <div className="abv-cub abv-writepost abv-wp1"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div>
+            <div className="abv-cub abv-writepost abv-wp2"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div>
+            <div className="abv-stream abv-st1"></div>
+            <div className="abv-stream abv-st2"></div>
+            <div className="abv-stream abv-st3"></div>
+
+    {/* work items */}
             <div className="abv-item abv-i1"><div className="abv-cub abv-body"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-cub abv-shell"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-doc"></div></div>
             <div className="abv-item abv-i2 abv-env"><div className="abv-cub abv-body"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-cub abv-shell"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-flap"></div></div>
             <div className="abv-item abv-i3 abv-cube"><div className="abv-cub abv-body"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div><div className="abv-cub abv-shell"><div className="abv-f abv-top"></div><div className="abv-f abv-left"></div><div className="abv-f abv-right"></div></div></div>
