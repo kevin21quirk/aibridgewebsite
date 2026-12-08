@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Play, Pause, Volume2, VolumeX, Maximize, Download } from 'lucide-react'
 import { VOICE_ENVELOPE, VOICE_FPS } from './pqcVoiceEnvelope'
 
-const SRC = '/ai_bridge_post_quantum_promo.mp4?v=3'
+const SRC = '/ai_bridge_post_quantum_promo.mp4?v=4'
 const LABEL = "AI Bridge Solutions video: why RSA and ECC encryption must evolve, the NIST post-quantum standards, and the five-step migration workflow from today's cryptography to post-quantum cryptography alongside the NCSC 2028, 2031 and 2035 milestones"
 
 /* Mouth shape for an openness of 0 (closed) to 1 (wide). */
