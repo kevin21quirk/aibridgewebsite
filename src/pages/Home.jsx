@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Sphere3D from '../components/Sphere3D'
+import PqcSection from '../components/PqcSection'
 
 /* ── MANIFESTO CANVAS — horizontal data streams ── */
 function ManifestoCanvas() {
@@ -234,6 +235,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ══════════════════════════════════════
+          §1b  POST-QUANTUM SECURITY — directly below the hero
+      ══════════════════════════════════════ */}
+      <PqcSection />
 
       {/* ══════════════════════════════════════
           §2  MARQUEE

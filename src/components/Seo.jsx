@@ -9,7 +9,7 @@ const ORIGIN = 'https://aibridgesolutions.co.uk'
 const ROUTES = {
   '/': {
     title: `${SITE} | AI Automation, Consulting & Training for UK Businesses`,
-    description: 'We help UK small and medium businesses automate repetitive work with practical AI — workflow automation, consulting, training and bespoke AI platforms.',
+    description: 'We help UK small and medium businesses automate repetitive work with practical AI — secure application development, workflow automation, post-quantum-cryptography readiness, consulting and training.',
   },
   '/about': {
     title: `About Us | ${SITE}`,
