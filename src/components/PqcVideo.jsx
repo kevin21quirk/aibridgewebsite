@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react'
+import { Play, Pause, Volume2, VolumeX, Maximize, Download } from 'lucide-react'
 import { VOICE_ENVELOPE, VOICE_FPS } from './pqcVoiceEnvelope'
 
 const SRC = '/ai_bridge_post_quantum_promo.mp4?v=3'
@@ -93,6 +93,8 @@ export default function PqcVideo() {
         .pqv-controls { display:flex; align-items:center; gap:8px; flex:1 1 auto; min-width:0; padding-top:4px; }
         .pqv-btn { flex:none; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:10px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.05); color:#e6f0ff; }
         .pqv-btn:hover { border-color:rgba(56,189,248,0.7); background:rgba(14,165,233,0.14); }
+        .pqv-btn.pqv-dl { width:auto; padding:0 14px; gap:7px; font-size:0.78rem; font-weight:700; color:#E0F4FF; text-decoration:none; border-color:rgba(14,165,233,0.45); background:rgba(14,165,233,0.1); }
+        .pqv-btn.pqv-dl:hover { background:rgba(14,165,233,0.22); }
         .pqv-btn:focus-visible, .pqv-avatar:focus-visible { outline:2px solid #38bdf8; outline-offset:3px; }
         .pqv-seek { flex:1 1 auto; min-width:40px; accent-color:#38bdf8; height:4px; }
         .pqv-time { flex:none; font-family:var(--mono); font-size:0.72rem; color:var(--text-dimmer); }
@@ -112,6 +114,7 @@ export default function PqcVideo() {
           .pqv-avatar { width:76px; height:76px; }
           .pqv-bubble { margin-top:42px; font-size:0.78rem; max-width:none; flex:0 1 auto; }
           .pqv-badge { width:26px; height:26px; }
+          .pqv-btn.pqv-dl span { display:none; }
         }
         @media (prefers-reduced-motion: reduce) { .pqv-bubble.attn { animation:none; } }
       `}</style>
@@ -133,6 +136,9 @@ export default function PqcVideo() {
           <button type="button" className="pqv-btn" onClick={fullscreen} aria-label="Full screen">
             <Maximize size={16} />
           </button>
+          <a className="pqv-btn pqv-dl" href={SRC} download="ai-bridge-post-quantum-security.mp4" aria-label="Download the video">
+            <Download size={15} /><span>Download</span>
+          </a>
         </div>
 
         <div className="pqv-talk">
