@@ -57,8 +57,7 @@ function BookingForm() {
       `Preferred date/time: ${form.date || 'Flexible'}`,
       `Location / area: ${form.location}`,
       form.notes ? `Notes: ${form.notes}` : null,
-    ].filter(Boolean).join('
-')
+    ].filter(Boolean).join('\n')
     const params = {
       from_name: form.name, from_email: form.email, phone: form.phone || 'Not provided',
       company: 'Personal tuition', service: 'Personal AI Tuition — booking request', message,
@@ -81,7 +80,7 @@ function BookingForm() {
         <h3 className="h3" style={{ marginBottom: '12px' }}>Booking request sent</h3>
         <p className="lead" style={{ fontSize: '0.9rem', maxWidth: '420px', margin: '0 auto' }}>
           Thank you — we&apos;ll be in touch shortly to confirm your session time.
-          {error && ' (If you don't hear from us within a working day, please email support@aibridgesolutions.co.uk directly.)'}
+          {error && " (If you do not hear from us within a working day, please email support@aibridgesolutions.co.uk directly.)"}
         </p>
       </div>
     )
