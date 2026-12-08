@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import PqcVideo from './PqcVideo'
 import { ArrowRight, Shield, KeyRound, Lock, Fingerprint, Cloud, CreditCard, Brain, AlertTriangle, ExternalLink } from 'lucide-react'
 
 /* ── Lattice canvas — a quiet cryptographic mesh behind the section header ── */
@@ -137,20 +138,8 @@ export default function PqcSection() {
           sensitive information is protected — and the organisations that plan ahead will be the ones that stay secure.
         </p>
 
-        {/* Promotional video — the centrepiece of the section */}
-        <div style={{ marginTop:'36px', position:'relative', borderRadius:'20px', overflow:'hidden', border:'1px solid rgba(14,165,233,0.35)', boxShadow:'0 0 60px rgba(14,165,233,0.15), 0 24px 60px rgba(0,0,0,0.5)', maxWidth:'980px' }}>
-          <video
-            src="/ai_bridge_post_quantum_promo.mp4?v=3"
-            autoPlay
-            muted
-            loop
-            playsInline
-            controls
-            preload="metadata"
-            aria-label="AI Bridge Solutions video: why RSA and ECC encryption must evolve, the NIST post-quantum standards, and the five-step migration workflow from today's cryptography to post-quantum cryptography alongside the NCSC 2028, 2031 and 2035 milestones"
-            style={{ display:'block', width:'100%', height:'auto', background:'#02060f' }}
-          />
-        </div>
+        {/* Promotional video with its talking presenter — the centrepiece of the section */}
+        <PqcVideo />
 
         {/* ── 2 · WHY ENCRYPTION MUST EVOLVE ───────────── */}
         <div className="pqc-band pqc-grid2" style={{ alignItems:'start' }}>
