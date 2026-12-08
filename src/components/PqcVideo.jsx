@@ -103,7 +103,7 @@ export default function PqcVideo() {
         .pqv-avatar { flex:none; width:104px; height:104px; padding:0; border-radius:50%; border:0; background:none; position:relative; filter:drop-shadow(0 8px 22px rgba(0,0,0,0.55)); }
         .pqv-avatar svg { display:block; width:100%; height:100%; overflow:visible; }
         .pqv-badge { position:absolute; right:0; bottom:2px; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#0ea5e9; color:#fff; border:2px solid #02060f; }
-        .pqv-badge.off { background:#f59e0b; color:#1c1300; }
+        .pqv-badge.off { background:#E0F4FF; color:#06163a; }
         .pqv-head { transform-origin:60px 96px; }
         .pqv-lids { transform-origin:60px 60px; transform:scaleY(0); }
         @media (max-width: 720px) {
@@ -147,7 +147,7 @@ export default function PqcVideo() {
                   <stop offset="0%" stopColor="#12356f" /><stop offset="100%" stopColor="#051230" />
                 </radialGradient>
                 <linearGradient id="pqvRing" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#38d6ff" /><stop offset="100%" stopColor="#00ffa3" />
+                  <stop offset="0%" stopColor="#0EA5E9" /><stop offset="100%" stopColor="#E0F4FF" />
                 </linearGradient>
                 <clipPath id="pqvClip"><circle cx="60" cy="60" r="55" /></clipPath>
               </defs>
