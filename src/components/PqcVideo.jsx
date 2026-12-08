@@ -1,32 +1,38 @@
 import { useEffect, useRef, useState } from 'react'
 import { Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react'
 import { VOICE_ENVELOPE, VOICE_FPS } from './pqcVoiceEnvelope'
-import { PRESENTER_SRC, PRESENTER_SIZE, captureJaw, drawJaw } from './presenterMouth'
 
 const SRC = '/ai_bridge_post_quantum_promo.mp4?v=3'
 const LABEL = "AI Bridge Solutions video: why RSA and ECC encryption must evolve, the NIST post-quantum standards, and the five-step migration workflow from today's cryptography to post-quantum cryptography alongside the NCSC 2028, 2031 and 2035 milestones"
+
+/* Mouth shape for an openness of 0 (closed) to 1 (wide). */
+const lipsPath = (o) => {
+  const w = 11 - o * 1.5, top = 79.5 - o * 1.2, bottom = 80.5 + o * 9
+  return `M${60 - w} 80 Q60 ${top} ${60 + w} 80 Q60 ${bottom} ${60 - w} 80 Z`
+}
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 export default function PqcVideo() {
   const videoRef = useRef(null)
   const frameRef = useRef(null)
-  const faceRef = useRef(null)
+  const mouthRef = useRef(null)
+  const teethRef = useRef(null)
+  const headRef = useRef(null)
+  const browsRef = useRef(null)
+  const lidsRef = useRef(null)
+  const eyesRef = useRef(null)
   const [muted, setMuted] = useState(true)
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(0)
 
-  /* The presenter: the photo's mouth follows the narration, with a slight natural head movement. */
+  /* The presenter: mouth follows the narration, plus blinks, glances and a slight nod. */
   useEffect(() => {
-    const video = videoRef.current, canvas = faceRef.current
-    if (!video || !canvas) return
-    const ctx = canvas.getContext('2d', { willReadFrequently: true })
+    const video = videoRef.current
+    if (!video) return
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let raf, jaw = null, open = 0, drawn = -1
-    const photo = new Image()
-    photo.onload = () => { ctx.drawImage(photo, 0, 0, PRESENTER_SIZE, PRESENTER_SIZE); jaw = captureJaw(ctx) }
-    photo.src = PRESENTER_SRC
+    let raf, open = 0, blinkAt = 1.5, blinkUntil = 0, glanceAt = 3, glance = 0, glanceTo = 0
     const tick = (now) => {
       const t = now / 1000
       const speaking = !video.paused && !video.ended
@@ -34,8 +40,18 @@ export default function PqcVideo() {
       const target = speaking ? (Number(VOICE_ENVELOPE[i]) || 0) / 9 : 0
       // Open quickly, close a little slower — closer to how a jaw moves than raw loudness.
       open += (target - open) * (target > open ? 0.55 : 0.3)
-      if (jaw && Math.abs(open - drawn) > 0.01) { drawJaw(ctx, jaw, open); drawn = open }
-      if (!calm) canvas.style.transform = `rotate(${Math.sin(t * 0.8) * 1.2 + open * 0.8}deg) translateY(${open * 1.2}px) scale(1.04)`
+      if (mouthRef.current) mouthRef.current.setAttribute('d', lipsPath(open))
+      if (teethRef.current) teethRef.current.setAttribute('opacity', open > 0.3 ? Math.min(1, (open - 0.3) * 3) : 0)
+      if (!calm) {
+        if (t > blinkAt) { blinkUntil = t + 0.13; blinkAt = t + 2.2 + Math.random() * 3.5 }
+        if (lidsRef.current) lidsRef.current.style.transform = `scaleY(${t < blinkUntil ? 1 : 0})`
+        if (t > glanceAt) { glanceTo = glanceTo ? 0 : 1; glanceAt = t + (glanceTo ? 1.2 + Math.random() : 3 + Math.random() * 4) }
+        glance += (glanceTo - glance) * 0.12
+        // Glances up and to the left — towards what is on screen.
+        if (eyesRef.current) eyesRef.current.style.transform = `translate(${-1.6 * glance}px, ${-1.1 * glance}px)`
+        if (headRef.current) headRef.current.style.transform = `rotate(${Math.sin(t * 0.9) * 1.4 + open * 1.2}deg) translateY(${open * 0.8}px)`
+        if (browsRef.current) browsRef.current.style.transform = `translateY(${-open * 1.6}px)`
+      }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
@@ -85,10 +101,11 @@ export default function PqcVideo() {
         .pqv-bubble.attn { animation:pqvNudge 2.6s ease-in-out infinite; }
         @keyframes pqvNudge { 0%, 70%, 100% { transform:translateY(0); } 80% { transform:translateY(-4px); } 90% { transform:translateY(0); } }
         .pqv-avatar { flex:none; width:104px; height:104px; padding:0; border-radius:50%; border:0; background:none; position:relative; filter:drop-shadow(0 8px 22px rgba(0,0,0,0.55)); }
-        .pqv-face { display:block; width:100%; height:100%; border-radius:50%; overflow:hidden; padding:4px; background:linear-gradient(135deg,#38d6ff,#00ffa3); }
-        .pqv-face canvas { display:block; width:100%; height:100%; border-radius:50%; background:#051230; transform-origin:50% 90%; }
+        .pqv-avatar svg { display:block; width:100%; height:100%; overflow:visible; }
         .pqv-badge { position:absolute; right:0; bottom:2px; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#0ea5e9; color:#fff; border:2px solid #02060f; }
         .pqv-badge.off { background:#f59e0b; color:#1c1300; }
+        .pqv-head { transform-origin:60px 96px; }
+        .pqv-lids { transform-origin:60px 60px; transform:scaleY(0); }
         @media (max-width: 720px) {
           .pqv-row { flex-wrap:wrap; }
           .pqv-talk { order:-1; width:100%; justify-content:flex-end; margin-top:-36px; margin-right:-6px; }
@@ -124,7 +141,63 @@ export default function PqcVideo() {
           </button>
           <button type="button" className="pqv-avatar" onClick={playing ? toggleSound : togglePlay}
             aria-label={!playing ? 'AI Bridge Solutions assistant: play the video' : muted ? 'AI Bridge Solutions assistant: turn the narration sound on' : 'AI Bridge Solutions assistant: mute the narration'}>
-            <span className="pqv-face"><canvas ref={faceRef} width={PRESENTER_SIZE} height={PRESENTER_SIZE} aria-hidden="true" /></span>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <radialGradient id="pqvBg" cx="50%" cy="35%" r="70%">
+                  <stop offset="0%" stopColor="#12356f" /><stop offset="100%" stopColor="#051230" />
+                </radialGradient>
+                <linearGradient id="pqvRing" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#38d6ff" /><stop offset="100%" stopColor="#00ffa3" />
+                </linearGradient>
+                <clipPath id="pqvClip"><circle cx="60" cy="60" r="55" /></clipPath>
+              </defs>
+              <circle cx="60" cy="60" r="57" fill="url(#pqvBg)" stroke="url(#pqvRing)" strokeWidth="3" />
+              <g clipPath="url(#pqvClip)">
+                {/* shoulders and collar */}
+                <path d="M14 122 Q16 96 42 92 L60 100 L78 92 Q104 96 106 122 Z" fill="#0b2a5e" />
+                <path d="M46 91 L60 104 L74 91 L70 88 L60 96 L50 88 Z" fill="#e8f3ff" />
+                <circle cx="84" cy="106" r="5" fill="#38d6ff" />
+                <path d="M81.5 108 L84 102.8 L86.5 108 M82.6 106.4 H85.4" stroke="#051230" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+                <g className="pqv-head" ref={headRef}>
+                  <rect x="52" y="82" width="16" height="14" rx="6" fill="#d9a583" />
+                  {/* ears */}
+                  <ellipse cx="35.5" cy="62" rx="4" ry="6.5" fill="#dca88a" />
+                  <ellipse cx="84.5" cy="62" rx="4" ry="6.5" fill="#dca88a" />
+                  {/* face */}
+                  <path d="M37 54 Q37 30 60 30 Q83 30 83 54 L83 66 Q83 90 60 92 Q37 90 37 66 Z" fill="#edbf9e" />
+                  {/* hair */}
+                  <path d="M35.5 56 Q32 26 60 24 Q88 26 84.5 56 Q82 44 74 40 Q62 44 46 40 Q38 44 35.5 56 Z" fill="#2b2118" />
+                  {/* headset */}
+                  <path d="M33 62 Q30 22 60 20 Q90 22 87 62" fill="none" stroke="#16335f" strokeWidth="3.4" strokeLinecap="round" />
+                  <rect x="28.5" y="54" width="8" height="16" rx="4" fill="#38d6ff" />
+                  <rect x="83.5" y="54" width="8" height="16" rx="4" fill="#38d6ff" />
+                  <path d="M33 70 Q33 87 44 87.5" fill="none" stroke="#16335f" strokeWidth="2.2" strokeLinecap="round" />
+                  <circle cx="45" cy="87.5" r="2.6" fill="#16335f" />
+                  {/* brows */}
+                  <g ref={browsRef}>
+                    <path d="M44 51.5 Q49 48.5 54.5 51" fill="none" stroke="#2b2118" strokeWidth="2.2" strokeLinecap="round" />
+                    <path d="M65.5 51 Q71 48.5 76 51.5" fill="none" stroke="#2b2118" strokeWidth="2.2" strokeLinecap="round" />
+                  </g>
+                  {/* eyes */}
+                  <ellipse cx="49.5" cy="60" rx="5.4" ry="4.4" fill="#fff" />
+                  <ellipse cx="70.5" cy="60" rx="5.4" ry="4.4" fill="#fff" />
+                  <g ref={eyesRef}>
+                    <circle cx="49.5" cy="60.3" r="3" fill="#2f6fb0" /><circle cx="49.5" cy="60.3" r="1.5" fill="#0a1626" /><circle cx="50.6" cy="59.2" r="0.8" fill="#fff" />
+                    <circle cx="70.5" cy="60.3" r="3" fill="#2f6fb0" /><circle cx="70.5" cy="60.3" r="1.5" fill="#0a1626" /><circle cx="71.6" cy="59.2" r="0.8" fill="#fff" />
+                  </g>
+                  <g className="pqv-lids" ref={lidsRef}>
+                    <ellipse cx="49.5" cy="60" rx="6" ry="5" fill="#edbf9e" />
+                    <ellipse cx="70.5" cy="60" rx="6" ry="5" fill="#edbf9e" />
+                    <path d="M44.5 61 Q49.5 63 54.5 61 M65.5 61 Q70.5 63 75.5 61" fill="none" stroke="#7a5a45" strokeWidth="1" strokeLinecap="round" />
+                  </g>
+                  {/* nose */}
+                  <path d="M60 62 Q57.8 70 60.8 71.5" fill="none" stroke="#c98f6e" strokeWidth="1.6" strokeLinecap="round" />
+                  {/* mouth */}
+                  <path ref={mouthRef} d={lipsPath(0)} fill="#5a1f24" stroke="#b8615a" strokeWidth="1.6" strokeLinejoin="round" />
+                  <path ref={teethRef} d="M53.5 80.6 Q60 79.6 66.5 80.6 L65.5 82.8 Q60 83.4 54.5 82.8 Z" fill="#fff" opacity="0" />
+                </g>
+              </g>
+            </svg>
             <span className={`pqv-badge${muted ? ' off' : ''}`}>{muted ? <VolumeX size={15} /> : <Volume2 size={15} />}</span>
           </button>
         </div>
