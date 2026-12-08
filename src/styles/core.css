@@ -1047,3 +1047,8 @@ body::after {
 @media (max-width: 480px) {
   .home-svc-row { grid-template-columns: 36px 1fr 36px !important; gap: 8px !important; }
 }
+
+/* Training booking form — single column on small screens */
+@media (max-width: 680px) {
+  .booking-form-grid { grid-template-columns: 1fr !important; }
+}
