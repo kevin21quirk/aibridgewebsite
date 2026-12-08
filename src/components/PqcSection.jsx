@@ -140,14 +140,14 @@ export default function PqcSection() {
         {/* Promotional video — the centrepiece of the section */}
         <div style={{ marginTop:'36px', position:'relative', borderRadius:'20px', overflow:'hidden', border:'1px solid rgba(14,165,233,0.35)', boxShadow:'0 0 60px rgba(14,165,233,0.15), 0 24px 60px rgba(0,0,0,0.5)', maxWidth:'980px' }}>
           <video
-            src="/ai_bridge_post_quantum_promo.mp4"
+            src="/ai_bridge_post_quantum_promo.mp4?v=2"
             autoPlay
             muted
             loop
             playsInline
             controls
             preload="metadata"
-            aria-label="AI Bridge Solutions — introduction to post-quantum cryptography and the future of digital security"
+            aria-label="AI Bridge Solutions video: why RSA and ECC encryption must evolve, the NIST post-quantum standards, and the five-step migration workflow from today's cryptography to post-quantum cryptography alongside the NCSC 2028, 2031 and 2035 milestones"
             style={{ display:'block', width:'100%', height:'auto', background:'#02060f' }}
           />
         </div>
