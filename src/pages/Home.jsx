@@ -212,7 +212,7 @@ export default function Home() {
             </p>
 
             <div className="reveal" style={{ display:'flex', gap:'14px', flexWrap:'wrap' }}>
-              <Link to="/contact" className="btn btn-fill">
+              <Link to="/contact" className="btn btn-fill" data-conversion="cta-start-journey">
                 <span>Start your journey</span>
                 <ArrowRight size={16} />
               </Link>
@@ -573,7 +573,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <Link to="/contact" className="btn btn-fill"><span>Discuss your infrastructure</span><ArrowRight size={16} /></Link>
+              <Link to="/contact" className="btn btn-fill" data-conversion="cta-discuss-infrastructure"><span>Discuss your infrastructure</span><ArrowRight size={16} /></Link>
             </div>
 
             {/* Right — provider cards */}
@@ -637,7 +637,7 @@ export default function Home() {
             <span className="t-grad">today.</span>
           </h2>
           <div className="reveal" style={{ display:'flex', gap:'14px', flexWrap:'wrap' }}>
-            <Link to="/contact" className="btn btn-fill"><span>Talk to our team</span><ArrowRight size={16} /></Link>
+            <Link to="/contact" className="btn btn-fill" data-conversion="cta-talk-to-team"><span>Talk to our team</span><ArrowRight size={16} /></Link>
             <a href="tel:+447359969266" className="btn btn-line"><span>+44 7359 969266</span></a>
           </div>
         </div>
