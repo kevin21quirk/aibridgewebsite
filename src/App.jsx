@@ -19,6 +19,7 @@ import TechnologyConsulting from './pages/services/TechnologyConsulting'
 import Terms from './pages/Terms'
 import Privacy from './pages/Privacy'
 import CookieConsent from './components/CookieConsent'
+import ErrorBoundary from './components/ErrorBoundary'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -57,8 +58,19 @@ function ScrollProgress() {
   return <div className="scroll-bar" style={{ width: `${width}%` }} />
 }
 
+const appFallback = (
+  <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#030611', color: '#fff', fontFamily: 'system-ui, sans-serif', padding: '24px', textAlign: 'center' }}>
+    <h1 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>AI Bridge Solutions</h1>
+    <p style={{ color: '#9aa4b2', maxWidth: '420px', marginBottom: '16px' }}>
+      Something went wrong loading this page. Please refresh — or reach us directly:
+    </p>
+    <a href="mailto:support@aibridgesolutions.co.uk" style={{ color: '#00ffa3' }}>support@aibridgesolutions.co.uk</a>
+  </div>
+)
+
 export default function App() {
   return (
+    <ErrorBoundary fallback={appFallback}>
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <CustomCursor />
       <Seo />
@@ -87,5 +99,6 @@ export default function App() {
       <Footer />
       <CookieConsent />
     </div>
+    </ErrorBoundary>
   )
 }

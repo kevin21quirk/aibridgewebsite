@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Sphere3D from '../components/Sphere3D'
+import ErrorBoundary from '../components/ErrorBoundary'
 import PqcSection from '../components/PqcSection'
 
 /* ── MANIFESTO CANVAS — horizontal data streams ── */
@@ -181,7 +182,7 @@ export default function Home() {
 
         {/* Sphere — fills the FULL hero section (iLab style) */}
         <div style={{ position:'absolute', inset:0, zIndex:2, pointerEvents:'none' }}>
-          <Sphere3D />
+          <ErrorBoundary><Sphere3D /></ErrorBoundary>
         </div>
 
         {/* Left gradient — strong coverage so headline text is always readable */}
@@ -239,7 +240,7 @@ export default function Home() {
       {/* ══════════════════════════════════════
           §1b  POST-QUANTUM SECURITY — directly below the hero
       ══════════════════════════════════════ */}
-      <PqcSection />
+      <ErrorBoundary><PqcSection /></ErrorBoundary>
 
       {/* ══════════════════════════════════════
           §2  MARQUEE

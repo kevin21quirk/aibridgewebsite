@@ -103,6 +103,7 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', service: '', message: '' })
   const [showModal, setShowModal] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [sendError, setSendError] = useState(false)
   const [focused, setFocused] = useState(null)
   const [chars, setChars] = useState(0)
   const btnRef = useRef(null)
@@ -114,6 +115,7 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
+    setSendError(false)
     const SERVICE  = import.meta.env.VITE_EMAILJS_SERVICE_ID
     const PUB_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
     const templateParams = {
@@ -127,16 +129,20 @@ export default function Contact() {
       to_email:     form.email,
       reply_to:     form.email,
     }
-    // Show thank you instantly — emails send in background
-    setLoading(false)
-    setShowModal(true)
-
-    Promise.all([
-      emailjs.send(SERVICE, import.meta.env.VITE_EMAILJS_ADMIN_TEMPLATE_ID, templateParams, PUB_KEY),
-      emailjs.send(SERVICE, import.meta.env.VITE_EMAILJS_USER_TEMPLATE_ID,  templateParams, PUB_KEY)
-    ]).catch(err => {
+    // The thank-you is shown only after the send actually succeeds. A failure must never
+    // masquerade as a delivered enquiry — the visitor keeps their text and gets the truth.
+    try {
+      await Promise.all([
+        emailjs.send(SERVICE, import.meta.env.VITE_EMAILJS_ADMIN_TEMPLATE_ID, templateParams, PUB_KEY),
+        emailjs.send(SERVICE, import.meta.env.VITE_EMAILJS_USER_TEMPLATE_ID,  templateParams, PUB_KEY)
+      ])
+      setShowModal(true)
+    } catch (err) {
       console.error('EmailJS error:', err, JSON.stringify(err))
-    })
+      setSendError(true)
+    } finally {
+      setLoading(false)
+    }
   }
   const handleClose = () => {
     setShowModal(false)
@@ -335,6 +341,13 @@ export default function Contact() {
                         : <><Send size={15} /><span>Send Message</span></>
                       }
                     </button>
+                    {sendError && (
+                      <div role="alert" style={{ padding: '14px 16px', borderRadius: '10px', border: '1px solid rgba(255,107,107,0.4)', background: 'rgba(255,107,107,0.08)', fontSize: '0.82rem', color: '#ffb4b4', lineHeight: 1.5 }}>
+                        Your message could not be sent — nothing has been delivered. Your text is preserved above;
+                        please try again, or email us directly at{' '}
+                        <a href="mailto:support@aibridgesolutions.co.uk" style={{ color: '#ff8f8f', fontWeight: 600 }}>support@aibridgesolutions.co.uk</a>.
+                      </div>
+                    )}
                     <p style={{ textAlign: 'center', fontSize: '0.7rem', color: 'rgba(255,255,255,0.25)', fontFamily: 'var(--mono)', marginTop: '-4px' }}>
                       We typically respond within 24 business hours
                     </p>

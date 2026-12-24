@@ -41,11 +41,20 @@ export default function Sphere3D() {
     const el = mountRef.current
     if (!el) return
 
+    /* WebGL is not universal: corporate lockdown browsers, disabled hardware acceleration,
+       older devices. Bail out gracefully — the hero copy carries the page on its own. */
+    let renderer
+    try {
+      const probe = document.createElement('canvas')
+      if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return
+      renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true })
+    } catch {
+      return
+    }
+
     const W = el.clientWidth  || window.innerWidth
     const H = el.clientHeight || window.innerHeight
 
-    /* ── Renderer ── */
-    const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true })
     renderer.setSize(W, H)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.setClearColor(0x000000, 0)
