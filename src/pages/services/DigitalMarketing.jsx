@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import ServiceExtras from '../../components/ServiceExtras'
+import { PRIMARY_CTA } from '../../data/site'
 import { ArrowRight, ArrowLeft } from 'lucide-react'
 
 const ACCENT = '#E879F9'
@@ -36,8 +38,10 @@ export default function DigitalMarketing() {
         </Link>
         <div style={{ position: 'relative', zIndex: 3, textAlign: 'center' }}>
           <p style={{ fontSize: '0.6rem', letterSpacing: '0.35em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: ACCENT, marginBottom: '20px', opacity: 0.9 }}>02 — AI Bridge Solutions</p>
-          <h1 style={{ fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, WebkitTextStroke: '1px rgba(232,121,249,0.5)', color: 'transparent', marginBottom: '6px' }}>DIGITAL</h1>
-          <h1 style={{ fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, color: '#fff', marginBottom: '36px' }}>MARKETING</h1>
+          <h1 style={{ margin: 0 }}>
+            <span style={{ display: 'block', fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, WebkitTextStroke: '1px rgba(232,121,249,0.5)', color: 'transparent', marginBottom: '6px' }}>DIGITAL</span>{' '}
+            <span style={{ display: 'block', fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, color: '#fff', marginBottom: '36px' }}>MARKETING</span>
+          </h1>
           <div style={{ width: '1px', height: '48px', background: 'rgba(255,255,255,0.2)', margin: '0 auto' }}/>
         </div>
       </section>
@@ -58,7 +62,7 @@ export default function DigitalMarketing() {
           </div>
           <div className="svc-pg-img" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
-              alt="Digital marketing analytics" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.65) saturate(0.9)' }}/>
+              loading="lazy" alt="Marketing analytics dashboard showing campaign performance" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.65) saturate(0.9)' }}/>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left, transparent 50%, rgba(4,4,15,1) 100%)' }}/>
           </div>
         </div>
@@ -77,12 +81,14 @@ export default function DigitalMarketing() {
           </div>
           <div className="svc-pg-cta-bar" style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px' }}>
             <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', margin: 0 }}>Get a free marketing performance audit — no strings attached.</p>
-            <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#000', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
-              Request Audit <ArrowRight size={13}/>
+            <Link to="/contact" data-conversion="cta-consultation-digital-marketing-bar" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#000', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
+              {PRIMARY_CTA} <ArrowRight size={13}/>
             </Link>
           </div>
         </div>
       </section>
+
+      <ServiceExtras slug="digital-marketing" accent={ACCENT} />
     </>
   )
 }

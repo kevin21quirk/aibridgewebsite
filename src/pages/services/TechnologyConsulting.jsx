@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import ServiceExtras from '../../components/ServiceExtras'
+import { PRIMARY_CTA } from '../../data/site'
 import { ArrowRight, ArrowLeft } from 'lucide-react'
 
 const BG = '#07070F'
@@ -59,8 +61,10 @@ export default function TechnologyConsulting() {
         </Link>
         <div style={{ position: 'relative', zIndex: 3, textAlign: 'center' }}>
           <p style={{ fontSize: '0.6rem', letterSpacing: '0.35em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: 'rgba(255,255,255,0.45)', marginBottom: '20px' }}>06 — AI Bridge Solutions</p>
-          <h1 style={{ fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, color: '#fff', marginBottom: '6px' }}>TECHNOLOGY</h1>
-          <h1 style={{ fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, marginBottom: '36px', background: 'linear-gradient(90deg,#e2e8f0 0%,#94a3b8 50%,#e2e8f0 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>CONSULTING</h1>
+          <h1 style={{ margin: 0 }}>
+            <span style={{ display: 'block', fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, color: '#fff', marginBottom: '6px' }}>TECHNOLOGY</span>{' '}
+            <span style={{ display: 'block', fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, marginBottom: '36px', background: 'linear-gradient(90deg,#e2e8f0 0%,#94a3b8 50%,#e2e8f0 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>CONSULTING</span>
+          </h1>
           <div style={{ width: '1px', height: '48px', background: 'rgba(255,255,255,0.2)', margin: '0 auto' }}/>
         </div>
       </section>
@@ -83,7 +87,7 @@ export default function TechnologyConsulting() {
           </div>
           <div className="svc-pg-img" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
-              alt="Modern office" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.62) saturate(0.6)' }}/>
+              loading="lazy" alt="Modern office where a technology consulting session takes place" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.62) saturate(0.6)' }}/>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left, transparent 50%, rgba(7,7,15,1) 100%)' }}/>
           </div>
         </div>
@@ -113,13 +117,15 @@ export default function TechnologyConsulting() {
               <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.75, marginBottom: '36px' }}>
                 Speak directly with a senior AI strategist. We'll review your technology landscape and walk you through what a credible transformation roadmap looks like for your organisation.
               </p>
-              <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '14px 28px', borderRadius: '4px', background: '#fff', color: '#000', fontWeight: 700, fontSize: '0.82rem', letterSpacing: '0.04em', textDecoration: 'none' }}>
-                Book Your Strategy Call <ArrowRight size={13}/>
+              <Link to="/contact" data-conversion="cta-consultation-technology-consulting-bar" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '14px 28px', borderRadius: '4px', background: '#fff', color: '#000', fontWeight: 700, fontSize: '0.82rem', letterSpacing: '0.04em', textDecoration: 'none' }}>
+                {PRIMARY_CTA} <ArrowRight size={13}/>
               </Link>
             </div>
           </div>
         </div>
       </section>
+
+      <ServiceExtras slug="technology-consulting" accent={'#0EA5E9'} />
     </>
   )
 }

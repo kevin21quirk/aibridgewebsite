@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import ServiceExtras from '../../components/ServiceExtras'
+import { PRIMARY_CTA } from '../../data/site'
 import { ArrowRight, ArrowLeft } from 'lucide-react'
 
 const ACCENT = '#F59E0B'
@@ -46,8 +48,10 @@ export default function WorkflowAutomation() {
         {/* centered text */}
         <div style={{ position: 'relative', zIndex: 3, textAlign: 'center' }}>
           <p style={{ fontSize: '0.6rem', letterSpacing: '0.35em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: ACCENT, marginBottom: '20px', opacity: 0.9 }}>01 — AI Bridge Solutions</p>
-          <h1 style={{ fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, color: '#fff', marginBottom: '6px' }}>WORKFLOW</h1>
-          <h1 style={{ fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, marginBottom: '36px', WebkitTextStroke: '1px rgba(245,158,11,0.55)', color: 'transparent' }}>AUTOMATION</h1>
+          <h1 style={{ margin: 0 }}>
+            <span style={{ display: 'block', fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, color: '#fff', marginBottom: '6px' }}>WORKFLOW</span>{' '}
+            <span style={{ display: 'block', fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, marginBottom: '36px', WebkitTextStroke: '1px rgba(245,158,11,0.55)', color: 'transparent' }}>AUTOMATION</span>
+          </h1>
           <div style={{ width: '1px', height: '48px', background: 'rgba(255,255,255,0.2)', margin: '0 auto' }}/>
         </div>
       </section>
@@ -57,7 +61,7 @@ export default function WorkflowAutomation() {
         <div className="svc-pg-split" style={{ display: 'grid', gridTemplateColumns: '55% 45%', minHeight: '580px' }}>
           <div className="svc-pg-img" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
-              alt="Automation circuits" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.7) contrast(1.1) saturate(0.8)' }}/>
+              loading="lazy" alt="Close-up of a circuit board, representing automated business workflows" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.7) contrast(1.1) saturate(0.8)' }}/>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, transparent 55%, rgba(5,6,13,1) 100%)' }}/>
           </div>
           <div className="svc-pg-panel" style={{ ...silver, margin: '48px 48px 48px 0', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -90,12 +94,14 @@ export default function WorkflowAutomation() {
           {/* CTA bar */}
           <div className="svc-pg-cta-bar" style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px' }}>
             <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', margin: 0 }}>Ready to eliminate manual work from your business?</p>
-            <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#000', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
-              Free Consultation <ArrowRight size={13}/>
+            <Link to="/contact" data-conversion="cta-consultation-workflow-automation-bar" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#000', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
+              {PRIMARY_CTA} <ArrowRight size={13}/>
             </Link>
           </div>
         </div>
       </section>
+
+      <ServiceExtras slug="workflow-automation" accent={ACCENT} />
     </>
   )
 }

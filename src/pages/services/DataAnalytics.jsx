@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import ServiceExtras from '../../components/ServiceExtras'
+import { PRIMARY_CTA } from '../../data/site'
 import { ArrowRight, ArrowLeft } from 'lucide-react'
 
 const ACCENT = '#06B6D4'
@@ -41,8 +43,10 @@ export default function DataAnalytics() {
         </Link>
         <div style={{ position: 'relative', zIndex: 3, textAlign: 'center' }}>
           <p style={{ fontSize: '0.6rem', letterSpacing: '0.35em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: ACCENT, marginBottom: '20px', opacity: 0.9 }}>04 — AI Bridge Solutions</p>
-          <h1 style={{ fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, WebkitTextStroke: '1px rgba(6,182,212,0.55)', color: 'transparent', marginBottom: '6px' }}>DATA</h1>
-          <h1 style={{ fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, color: '#fff', marginBottom: '36px' }}>ANALYTICS</h1>
+          <h1 style={{ margin: 0 }}>
+            <span style={{ display: 'block', fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, WebkitTextStroke: '1px rgba(6,182,212,0.55)', color: 'transparent', marginBottom: '6px' }}>DATA</span>{' '}
+            <span style={{ display: 'block', fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, color: '#fff', marginBottom: '36px' }}>ANALYTICS</span>
+          </h1>
           <div style={{ width: '1px', height: '48px', background: 'rgba(6,182,212,0.3)', margin: '0 auto' }}/>
         </div>
       </section>
@@ -63,7 +67,7 @@ export default function DataAnalytics() {
           </div>
           <div className="svc-pg-img" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80"
-              alt="Data charts" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.6) saturate(0.8)' }}/>
+              loading="lazy" alt="Charts and graphs on a data analytics dashboard" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.6) saturate(0.8)' }}/>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left, transparent 50%, rgba(2,12,20,1) 100%)' }}/>
           </div>
         </div>
@@ -82,12 +86,14 @@ export default function DataAnalytics() {
           </div>
           <div className="svc-pg-cta-bar" style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', border: '1px solid rgba(6,182,212,0.18)' }}>
             <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', margin: 0 }}>Free 60-minute data strategy session — map your biggest opportunities.</p>
-            <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#000', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
-              Book Session <ArrowRight size={13}/>
+            <Link to="/contact" data-conversion="cta-consultation-data-analytics-bar" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#000', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
+              {PRIMARY_CTA} <ArrowRight size={13}/>
             </Link>
           </div>
         </div>
       </section>
+
+      <ServiceExtras slug="data-analytics" accent={ACCENT} />
     </>
   )
 }

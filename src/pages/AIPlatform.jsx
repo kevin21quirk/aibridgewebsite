@@ -89,8 +89,8 @@ export default function AIPlatform() {
         <div className="c" style={{ position: 'relative', zIndex: 1 }}>
           <div className="label" style={{ marginBottom: '32px' }}>AI Bridge Operations Platform</div>
           <h1 className="disp" style={{ marginBottom: '36px' }}>
-            <span className="t-outline" style={{ display: 'block' }}>REAL WORK.</span>
-            <span style={{ display: 'block', color: 'var(--text)' }}>DONE BY AI.</span>
+            <span className="t-outline" style={{ display: 'block' }}>REAL WORK.</span>{' '}
+            <span style={{ display: 'block', color: 'var(--text)' }}>DONE BY AI.</span>{' '}
             <span className="t-grad" style={{ display: 'block' }}>YOUR RULES.</span>
           </h1>
           <p className="lead" style={{ maxWidth: '560px', marginBottom: '16px' }}>
@@ -100,7 +100,7 @@ export default function AIPlatform() {
             Not a chatbot. Not another dashboard. A workforce that executes — and answers for what it did.
           </p>
           <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-            <Link to="/contact"
+            <Link to="/contact" data-conversion="cta-contact-aiplatform-1"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', borderRadius: '8px', background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)', color: '#fff', fontWeight: 700, fontSize: '0.9rem', letterSpacing: '0.04em', textDecoration: 'none', boxShadow: '0 8px 28px rgba(14,165,233,0.35)', transition: 'transform .25s, box-shadow .25s' }}
               onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 36px rgba(14,165,233,0.5)' }}
               onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 8px 28px rgba(14,165,233,0.35)' }}
@@ -249,7 +249,7 @@ export default function AIPlatform() {
             <div>
               <div className="label" style={{ marginBottom: '24px' }}>Security &amp; Data Protection</div>
               <h2 className="h1" style={{ marginBottom: '16px' }}>
-                Your data is yours.<br /><span className="t-grad">Engineered that way.</span>
+                Your data is yours.{' '}<br /><span className="t-grad">Engineered that way.</span>
               </h2>
               <p className="lead" style={{ marginBottom: '20px' }}>
                 A platform that acts for your business must answer for itself. Security here is not a bolt-on feature — it is how the platform is built, from the database up.
@@ -284,7 +284,7 @@ export default function AIPlatform() {
             <div>
               <div className="label" style={{ marginBottom: '24px' }}>Getting Started</div>
               <h2 className="h1" style={{ marginBottom: '16px' }}>
-                Set Up With You,<br /><span className="t-grad">Not Left to You.</span>
+                Set Up With You,{' '}<br /><span className="t-grad">Not Left to You.</span>
               </h2>
               <p className="lead" style={{ marginBottom: '36px' }}>
                 The platform is powerful because it is shaped around how your business actually runs. That is why we onboard every client personally — your agents, your automations, your approval rules, working before we leave the room.
@@ -301,7 +301,7 @@ export default function AIPlatform() {
                 ))}
               </div>
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                <Link to="/contact"
+                <Link to="/contact" data-conversion="cta-contact-aiplatform-2"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', borderRadius: '8px', background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)', color: '#fff', fontWeight: 700, fontSize: '0.9rem', letterSpacing: '0.04em', textDecoration: 'none', boxShadow: '0 8px 28px rgba(14,165,233,0.35)' }}
                 >
                   <span>Start the conversation</span><ArrowRight size={16} />
@@ -318,7 +318,7 @@ export default function AIPlatform() {
                 <div style={{ height: '2px', background: 'linear-gradient(90deg, #0EA5E9, #00FFA3)', borderRadius: '2px', marginBottom: '36px' }} />
                 <div style={{ fontSize: '0.58rem', fontFamily: 'var(--mono)', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(14,165,233,0.8)', marginBottom: '16px' }}>AI Bridge Operations Platform</div>
                 <h3 style={{ fontSize: '1.6rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', lineHeight: 1.2, marginBottom: '12px' }}>
-                  One workspace.<br />Your whole operation.
+                  One workspace.{' '}<br />Your whole operation.
                 </h3>
                 <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.45)', marginBottom: '32px', lineHeight: 1.6 }}>
                   Every client workspace includes the full platform — no feature tiers, no locked-away essentials.
@@ -331,7 +331,7 @@ export default function AIPlatform() {
                     </div>
                   ))}
                 </div>
-                <Link to="/contact"
+                <Link to="/contact" data-conversion="cta-contact-aiplatform-3"
                   style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: '100%', padding: '15px 28px', borderRadius: '10px', background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)', color: '#fff', fontWeight: 700, fontSize: '0.9rem', letterSpacing: '0.04em', textDecoration: 'none', boxShadow: '0 8px 28px rgba(14,165,233,0.4)', transition: 'transform .25s, box-shadow .25s', boxSizing: 'border-box' }}
                   onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 14px 40px rgba(14,165,233,0.55)' }}
                   onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 8px 28px rgba(14,165,233,0.4)' }}
@@ -364,7 +364,7 @@ export default function AIPlatform() {
               >
                 <span>Go to platform</span><ExternalLink size={16} />
               </a>
-              <Link to="/contact" className="btn btn-line" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none' }}>
+              <Link to="/contact" data-conversion="cta-contact-aiplatform-4" className="btn btn-line" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none' }}>
                 <span>Ask us a question</span>
               </Link>
             </div>

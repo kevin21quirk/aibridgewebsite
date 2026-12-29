@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Sphere3D from '../components/Sphere3D'
 import ErrorBoundary from '../components/ErrorBoundary'
-import PqcSection from '../components/PqcSection'
+import { SERVICES } from '../data/services'
+import { CTA_NOTE, PHONE_HREF, PHONE_LABEL, PRIMARY_CTA } from '../data/site'
 
 /* ── MANIFESTO CANVAS — horizontal data streams ── */
 function ManifestoCanvas() {
@@ -54,13 +55,20 @@ function ManifestoCanvas() {
 }
 
 /* ── SERVICES DATA ── */
-const SVCS = [
-  { n: '01', slug: 'workflow-automation',   title: 'Workflow Automation',    tag: 'AI & RPA',        desc: 'AI-driven pipelines that learn and adapt — eliminating manual tasks and boosting productivity.' },
-  { n: '02', slug: 'digital-marketing',     title: 'Digital Marketing',      tag: 'AI-Powered',      desc: 'Optimise strategies, target audiences effectively, and drive higher engagement and conversion.' },
-  { n: '03', slug: 'cybersecurity',         title: 'Cybersecurity',          tag: 'Real-Time',       desc: 'AI-enhanced security that detects threats in real time and safeguards your critical data.' },
-  { n: '04', slug: 'data-analytics',        title: 'Data Analytics',         tag: 'Insight Engine',  desc: 'Advanced AI analytics that enable data-driven decisions and improved business outcomes.' },
-  { n: '05', slug: 'custom-software',       title: 'Custom Software',        tag: 'Full-Stack',      desc: 'Tailored AI-powered software solutions built to meet your exact business requirements.' },
-  { n: '06', slug: 'technology-consulting', title: 'Technology Consulting',  tag: 'Strategic',       desc: 'Expert guidance through every step of your digital transformation and AI adoption journey.' },
+const SVCS = SERVICES.map(({ n, slug, title, tag, short }) => ({ n, slug, title, tag, desc: short }))
+
+/* ── OUTCOMES — what a visitor gets, stated before anything else ── */
+const OUTCOMES = [
+  { n: '01', label: 'Automate', col: 'rgba(0,255,163',  dur: '7s',   del: '0s',   title: 'Automate repetitive admin', text: 'Invoices, data entry, onboarding and reporting handled by AI workflows, with human approval wherever a decision needs judgement.', to: '/services/workflow-automation', link: 'See how workflow automation works' },
+  { n: '02', label: 'Protect',  col: 'rgba(14,165,233', dur: '8s',   del: '0.8s', title: 'Protect your data', text: 'Private AI deployments in UK/EU cloud regions and proportionate cybersecurity, so adopting AI never means losing control of your information.', to: '/services/cybersecurity', link: 'See security options' },
+  { n: '03', label: 'Train',    col: 'rgba(123,92,255', dur: '6.5s', del: '0.4s', title: 'Train your team', text: 'Hands-on AI training that gets your people confidently using AI tools in their day-to-day work.', to: '/training', link: 'See AI training' },
+]
+
+/* ── NCSC post-quantum migration milestones (source: ncsc.gov.uk/guidance/pqc-migration-timelines) ── */
+const PQC_MILESTONES = [
+  ['2028', 'Complete cryptographic discovery and assessment, and produce an initial migration plan.'],
+  ['2031', 'Complete the highest-priority migration activities.'],
+  ['2035', 'Complete migration to post-quantum cryptography across systems, services and products.'],
 ]
 
 const MQ_WORDS = ['Workflow Automation','Digital Marketing','Cybersecurity','Data Analytics','Custom Software','Technology Consulting','Cloud Services','AI Platform','Training Academy']
@@ -197,36 +205,39 @@ export default function Home() {
         {/* Hero content — left column, above sphere + gradient */}
         <div className="c hero-pt" style={{ position:'relative', zIndex:3, paddingTop:'160px', paddingBottom:'60px', width:'100%' }}>
 
-          <div style={{ maxWidth:'600px' }}>
+          <div style={{ maxWidth:'720px' }}>
             <div className="label reveal" style={{ marginBottom:'28px' }}>
-              Pioneering AI Technologies · UK Based
+              We build AI that works · UK based
             </div>
 
-            <h1 className="disp reveal" style={{ color:'var(--text)', marginBottom:'36px' }}>
-              <span className="t-outline" style={{ display:'block' }}>WE BUILD</span>
-              <span style={{ display:'block', color:'var(--text)' }}>AI THAT</span>
-              <span className="t-grad" style={{ display:'block' }}>WORKS.</span>
+            <h1 className="disp reveal" style={{ color:'var(--text)', marginBottom:'32px', fontSize:'clamp(2.2rem, 6.4vw, 6.6rem)', lineHeight:0.92 }}>
+              <span className="t-outline" style={{ display:'block' }}>AI AUTOMATION</span>{' '}
+              <span style={{ display:'block', color:'var(--text)' }}>FOR UK SMALL</span>{' '}
+              <span className="t-grad" style={{ display:'block' }}>BUSINESSES.</span>
             </h1>
 
-            <p className="lead reveal" style={{ maxWidth:'440px', marginBottom:'36px' }}>
-              At AI Bridge Solutions, we specialise in delivering cutting-edge AI technologies that drive innovation, efficiency, and success for businesses worldwide.
+            <p className="lead reveal" style={{ maxWidth:'500px', marginBottom:'32px' }}>
+              Automate the repetitive work and keep your people on what matters. Practical AI automation, consulting and training for UK small and medium businesses.
             </p>
 
-            <div className="reveal" style={{ display:'flex', gap:'14px', flexWrap:'wrap' }}>
-              <Link to="/contact" className="btn btn-fill" data-conversion="cta-start-journey">
-                <span>Start your journey</span>
+            <div className="reveal" style={{ display:'flex', gap:'22px', flexWrap:'wrap', alignItems:'center' }}>
+              <Link to="/contact" className="btn btn-fill" data-conversion="cta-consultation-hero">
+                <span>{PRIMARY_CTA}</span>
                 <ArrowRight size={16} />
               </Link>
-              <Link to="/services" className="btn btn-line">
-                <span>Explore services</span>
+              <Link to="/services" style={{ fontSize:'0.85rem', fontWeight:600, color:'var(--text-dim)', display:'inline-flex', alignItems:'center', gap:'6px', borderBottom:'1px solid var(--border)', paddingBottom:'2px' }}>
+                See our AI services <ArrowRight size={13} />
               </Link>
             </div>
+            <p className="reveal" style={{ fontSize:'0.8rem', color:'var(--text-dimmer)', marginTop:'16px', maxWidth:'500px' }}>
+              Free initial conversation. {CTA_NOTE}
+            </p>
           </div>
 
           {/* Bottom strip */}
           <div className="hero-stats" style={{ display:'flex', alignItems:'center', justifyContent:'flex-end', marginTop:'80px', paddingTop:'24px', borderTop:'1px solid var(--border)', flexWrap:'wrap', gap:'16px' }}>
             <div style={{ display:'flex', gap:'40px', flexWrap:'wrap' }}>
-              {[['6','Core Services'],['Best-Fit','AI Selection'],['UK','Based'],['24/7','Support']].map(([v,l]) => (
+              {[['Free','Initial conversation'],['UK','Based team'],['Private','AI deployments'],['Human','Approval built in']].map(([v,l]) => (
                 <div key={l}>
                   <div style={{ fontSize:'1.4rem', fontWeight:900, letterSpacing:'-0.04em', color:'var(--text)', lineHeight:1 }}>{v}</div>
                   <div style={{ fontSize:'0.65rem', fontWeight:600, letterSpacing:'0.15em', textTransform:'uppercase', color:'var(--text-dimmer)', marginTop:'4px' }}>{l}</div>
@@ -238,9 +249,45 @@ export default function Home() {
       </section>
 
       {/* ══════════════════════════════════════
-          §1b  POST-QUANTUM SECURITY — directly below the hero
+          §1b  OUTCOMES — directly below the hero
       ══════════════════════════════════════ */}
-      <ErrorBoundary><PqcSection /></ErrorBoundary>
+      <section className="s" style={{ position:'relative', zIndex:1, overflow:'hidden', background:'linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 45%, var(--bg-2) 60%, var(--bg) 100%)' }}>
+        {/* Ambient glows + scan line, matching the manifesto section */}
+        <div style={{ position:'absolute', top:'42%', left:'18%', transform:'translate(-50%,-50%)', width:'720px', height:'460px', background:'radial-gradient(ellipse, rgba(0,255,163,0.07) 0%, rgba(14,165,233,0.04) 40%, transparent 70%)', pointerEvents:'none' }} />
+        <div style={{ position:'absolute', top:'60%', right:'-10%', width:'680px', height:'460px', background:'radial-gradient(ellipse, rgba(123,92,255,0.09) 0%, transparent 68%)', pointerEvents:'none' }} />
+        <div style={{ position:'absolute', top:'34%', left:0, width:'38%', height:'1px', background:'linear-gradient(90deg, transparent, rgba(0,255,163,0.7), rgba(14,165,233,0.4), transparent)', animation:'scanH 8s ease-in-out infinite', pointerEvents:'none' }} />
+
+        <div className="c" style={{ position:'relative', zIndex:1 }}>
+          <div className="reveal" style={{ marginBottom:'56px' }}>
+            <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'24px' }}>
+              <div style={{ width:'28px', height:'1px', background:'var(--mint)', boxShadow:'0 0 6px rgba(0,255,163,0.8)' }} />
+              <span style={{ fontSize:'0.56rem', fontFamily:'var(--mono)', letterSpacing:'0.32em', textTransform:'uppercase', color:'var(--mint)' }}>What you get</span>
+            </div>
+            <h2 className="h1" style={{ color:'var(--text)' }}>
+              Three ways we help{' '}<br /><span className="t-grad">UK small businesses.</span>
+            </h2>
+          </div>
+
+          <div className="outcome-grid">
+            {OUTCOMES.map(({ n, label, col, dur, del, title, text, to, link }) => (
+              <Link key={n} to={to} className="outcome-card reveal"
+                style={{ '--oc': `${col},1)`, background:`linear-gradient(145deg, ${col},0.13) 0%, ${col},0.03) 55%, rgba(8,12,26,0.35) 100%)`, border:`1px solid ${col},0.26)`, boxShadow:`0 22px 60px ${col},0.11), inset 0 1px 0 rgba(255,255,255,0.08)`, animation:`floatCard ${dur} ease-in-out ${del} infinite` }}>
+                <span aria-hidden="true" className="outcome-ghost" style={{ WebkitTextStroke:`1.5px ${col},0.22)` }}>{n}</span>
+                <div style={{ display:'flex', alignItems:'center', gap:'9px', marginBottom:'26px' }}>
+                  <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:`${col},1)`, boxShadow:`0 0 10px ${col},0.9)`, animation:'pulseGlow 2s ease-in-out infinite', animationDelay: del }} />
+                  <span style={{ fontSize:'0.62rem', fontWeight:700, fontFamily:'var(--mono)', color:'#fff', letterSpacing:'0.2em', textTransform:'uppercase' }}>{label}</span>
+                </div>
+                <h3 style={{ fontSize:'clamp(1.35rem,2vw,1.8rem)', fontWeight:800, letterSpacing:'-0.025em', lineHeight:1.1, color:'var(--text)', marginBottom:'14px' }}>{title}</h3>
+                <p style={{ fontSize:'0.92rem', color:'rgba(236,236,244,0.68)', lineHeight:1.7, margin:'0 0 28px', flex:1 }}>{text}</p>
+                <span className="outcome-link" style={{ color:`${col},1)` }}>
+                  {link}
+                  <span className="outcome-arrow" style={{ border:`1px solid ${col},0.5)` }}><ArrowRight size={13} /></span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ══════════════════════════════════════
           §2  MARQUEE
@@ -254,6 +301,131 @@ export default function Home() {
         </div>
       </div>
       <div className="rule" />
+
+      {/* ══════════════════════════════════════
+          §4  SERVICES ACCORDION
+      ══════════════════════════════════════ */}
+      <section className="s" style={{ position:'relative', zIndex:1 }}>
+        <div className="c">
+          <div className="reveal" style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', marginBottom:'48px', gap:'24px', flexWrap:'wrap' }}>
+            <div>
+              <div className="label" style={{ marginBottom:'16px' }}>What We Do</div>
+              <h2 className="h1" style={{ color:'var(--text)' }}>
+                Services that{' '}<br /><span className="t-grad">scale with you.</span>
+              </h2>
+            </div>
+            <Link to="/services" className="btn btn-line" style={{ flexShrink:0 }}>View all AI services</Link>
+          </div>
+
+          {/* ── ROLODEX BARREL ── */}
+          <div
+            className="reveal"
+            style={{ borderTop:'1px solid var(--border)', perspective:'900px', perspectiveOrigin:'50% 40%' }}
+            onMouseLeave={() => setActiveSvc(null)}
+          >
+            {SVCS.map(({ n, slug, title, tag, desc }, idx) => {
+              const dist    = activeSvc !== null ? idx - activeSvc : 0
+              const isActive = activeSvc === idx
+              const rotX     = activeSvc !== null ? dist * -11 : 0
+              const opacity  = activeSvc !== null ? Math.max(0.3, 1 - Math.abs(dist) * 0.18) : 1
+              const scale    = activeSvc !== null && !isActive ? Math.max(0.93, 1 - Math.abs(dist) * 0.022) : 1
+              return (
+                <Link
+                  to={`/services/${slug}`}
+                  key={n}
+                  onMouseEnter={() => setActiveSvc(idx)}
+                  className="home-svc-row"
+                  style={{
+                    display:'grid', gridTemplateColumns:'64px 1fr 44px', alignItems:'center',
+                    padding:'22px 0', textDecoration:'none', color:'inherit', cursor:'none',
+                    borderBottom:`1px solid ${isActive ? 'rgba(14,165,233,0.28)' : 'var(--border)'}`,
+                    position:'relative', overflow:'hidden',
+                    transform:`rotateX(${rotX}deg) scale(${scale})`,
+                    opacity,
+                    transformOrigin:'50% 50%',
+                    transition:'transform 0.42s cubic-bezier(0.16,1,0.3,1), opacity 0.32s ease, border-color 0.25s',
+                    background: isActive ? 'linear-gradient(90deg, rgba(14,165,233,0.06), transparent 70%)' : 'transparent',
+                  }}
+                >
+                  {/* left accent bar */}
+                  <div style={{ position:'absolute', left:0, top:0, bottom:0, width:'2px', background:'linear-gradient(to bottom,var(--mint),var(--violet))', borderRadius:'0 2px 2px 0', transform:`scaleY(${isActive ? 1 : 0})`, transformOrigin:'bottom', transition:'transform 0.38s var(--ease)' }} />
+                  {/* number */}
+                  <span style={{ fontSize:'0.65rem', fontWeight:700, fontFamily:'var(--mono)', letterSpacing:'0.15em', color: isActive ? 'var(--text-dim)' : 'var(--text-dimmer)', position:'relative', zIndex:1 }}>{n}</span>
+                  {/* body */}
+                  <div style={{ position:'relative', zIndex:1 }}>
+                    <div style={{ display:'flex', alignItems:'baseline', gap:'12px', flexWrap:'wrap' }}>
+                      <span style={{ fontSize:'clamp(1.3rem,3vw,2.5rem)', fontWeight:800, letterSpacing:'-0.025em', lineHeight:1, display:'inline-block', color: isActive ? 'var(--text)' : 'var(--text-dim)', transform: isActive ? 'translateX(10px)' : 'translateX(0)', transition:'color .3s, transform .35s var(--ease)' }}>{title}</span>
+                      <span style={{ fontSize:'0.62rem', fontFamily:'var(--mono)', letterSpacing:'0.12em', marginLeft:'14px', color: isActive ? 'rgba(14,165,233,0.85)' : 'transparent', transition:'color .3s' }}>[{tag}]</span>
+                    </div>
+                    <div style={{ fontSize:'0.78rem', color:'var(--text-dimmer)', lineHeight:1.65, maxHeight: isActive ? '56px' : 0, opacity: isActive ? 1 : 0, overflow:'hidden', marginTop: isActive ? '7px' : 0, transition:'max-height .4s var(--ease), opacity .3s, margin .3s' }}>{desc}</div>
+                  </div>
+                  {/* arrow */}
+                  <div style={{ width:'40px', height:'40px', border:`1px solid ${isActive ? 'var(--violet)' : 'var(--border)'}`, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', color: isActive ? '#fff' : 'var(--text-dim)', background: isActive ? 'var(--violet)' : 'transparent', flexShrink:0, marginLeft:'auto', position:'relative', zIndex:1, transition:'all .3s var(--ease)' }}>
+                    <ArrowRight size={14} />
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════
+          §5  PLATFORM + TERMINAL
+      ══════════════════════════════════════ */}
+      <section className="s" style={{ position:'relative', zIndex:1, background:'var(--bg-2)' }}>
+        {/* Top accent line */}
+        <div style={{ position:'absolute', top:0, left:0, right:0, height:'1px', background:'linear-gradient(90deg,transparent,var(--violet),transparent)', opacity:0.4 }} />
+
+        <div className="c">
+          <div className="grid-half">
+            <div className="reveal">
+              <div className="label" style={{ marginBottom:'20px' }}>AI Platform</div>
+              <h2 className="h1" style={{ color:'var(--text)', marginBottom:'24px' }}>
+                All your AI.{' '}<br /><span className="t-grad">One place.</span>
+              </h2>
+              <p className="lead" style={{ marginBottom:'36px' }}>
+                AI Bridge Operations is a platform of AI agents that carry out real operational work — research, documents, emails, follow-ups — inside rules you set, with human approvals where you want them and a complete audit trail of everything they do.
+              </p>
+              <div style={{ display:'flex', gap:'14px', flexWrap:'wrap' }}>
+                <Link to="/ai-platform" className="btn btn-line"><span>See the AI platform in action</span><ArrowRight size={14} /></Link>
+                <Link to="/training" className="btn btn-line"><span>See AI training</span></Link>
+              </div>
+            </div>
+
+            {/* Platform visual */}
+            <div className="reveal" style={{ display:'flex', flexDirection:'column', gap:'16px' }}>
+              <div style={{ position:'relative', borderRadius:'14px', overflow:'hidden', boxShadow:'0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px rgba(123,92,255,0.18)' }}>
+                <img src="/aibridgelaptop.webp" loading="lazy" alt="The AI Bridge Operations platform running on a laptop"
+                  style={{ width:'100%', height:'240px', objectFit:'cover', display:'block', filter:'brightness(0.8) saturate(0.9)' }} />
+                <div style={{ position:'absolute', inset:0, background:'linear-gradient(to top, rgba(7,10,18,0.9) 0%, rgba(7,10,18,0.2) 60%, transparent 100%)' }} />
+                <div style={{ position:'absolute', bottom:'18px', left:'20px', right:'20px', display:'flex', alignItems:'center', gap:'10px' }}>
+                  <div style={{ width:'8px', height:'8px', borderRadius:'50%', background:'#00FFA3', boxShadow:'0 0 8px rgba(0,255,163,0.7)', flexShrink:0 }} />
+                  <span style={{ fontSize:'0.7rem', fontFamily:'var(--mono)', color:'rgba(255,255,255,0.55)', letterSpacing:'0.08em' }}>Platform live · 500+ models available</span>
+                </div>
+              </div>
+              {/* Terminal */}
+              <div className="term">
+                <div className="term-bar">
+                  <div className="t-d r" /><div className="t-d y" /><div className="t-d g" />
+                  <span style={{ marginLeft:'12px', fontSize:'0.7rem', color:'var(--text-dimmer)', fontFamily:'var(--mono)' }}>
+                    aibridgesolutions.co.uk — platform
+                  </span>
+                </div>
+                <div className="term-body">
+                  {TERM.slice(0, termLine).map((line, i) => (
+                    <div key={i} className={`t-${line.type}`}>{line.text}</div>
+                  ))}
+                  {termLine < TERM.length && <span className="t-cur" />}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom accent line */}
+        <div style={{ position:'absolute', bottom:0, left:0, right:0, height:'1px', background:'linear-gradient(90deg,transparent,var(--violet),transparent)', opacity:0.4 }} />
+      </section>
 
       {/* ══════════════════════════════════════
           §3  MANIFESTO — animated
@@ -345,7 +517,7 @@ export default function Home() {
       ══════════════════════════════════════ */}
       <div className="img-strip">
         <div className="img-strip-left" style={{ position:'relative', overflow:'hidden' }}>
-          <img src="/visualairoom.webp" alt="" aria-hidden="true"
+          <img src="/visualairoom.webp" loading="lazy" alt="" aria-hidden="true"
             style={{ width:'100%', height:'100%', objectFit:'cover', filter:'brightness(0.65) saturate(0.7)' }} />
           <div style={{ position:'absolute', inset:0, background:'linear-gradient(to right, transparent 50%, var(--bg) 100%)' }} />
           <div style={{ position:'absolute', bottom:'28px', left:'32px' }}>
@@ -354,7 +526,7 @@ export default function Home() {
           </div>
         </div>
         <div className="img-strip-right" style={{ position:'relative', overflow:'hidden' }}>
-          <img src="/aibridgechip.webp" alt="" aria-hidden="true"
+          <img src="/aibridgechip.webp" loading="lazy" alt="" aria-hidden="true"
             style={{ width:'100%', height:'100%', objectFit:'cover', filter:'brightness(0.65) saturate(0.7)' }} />
           <div style={{ position:'absolute', inset:0, background:'linear-gradient(to left, transparent 50%, var(--bg) 100%)' }} />
           <div style={{ position:'absolute', bottom:'28px', right:'32px', textAlign:'right' }}>
@@ -365,151 +537,49 @@ export default function Home() {
       </div>
 
       {/* ══════════════════════════════════════
-          §4  SERVICES ACCORDION
+          §5b  POST-QUANTUM READINESS — a defined offer; the full guide has its own page
       ══════════════════════════════════════ */}
-      <section className="s" style={{ position:'relative', zIndex:1, paddingTop:0 }}>
-        <div className="c">
-          <div className="reveal" style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', marginBottom:'48px', gap:'24px', flexWrap:'wrap' }}>
-            <div>
-              <div className="label" style={{ marginBottom:'16px' }}>What We Do</div>
-              <h2 className="h1" style={{ color:'var(--text)' }}>
-                Services that<br /><span className="t-grad">scale with you.</span>
-              </h2>
-            </div>
-            <Link to="/services" className="btn btn-line" style={{ flexShrink:0 }}>View all</Link>
-          </div>
+      <section style={{ position:'relative', zIndex:1, overflow:'hidden', padding:'var(--section) 0', background:'linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 30%, var(--bg-2) 70%, var(--bg) 100%)', borderTop:'1px solid var(--border)' }}>
+        <ManifestoCanvas />
+        <div style={{ position:'absolute', top:'50%', right:'8%', transform:'translateY(-50%)', width:'640px', height:'520px', background:'radial-gradient(ellipse, rgba(14,165,233,0.13) 0%, rgba(123,92,255,0.05) 45%, transparent 70%)', pointerEvents:'none', zIndex:1 }} />
 
-          {/* ── ROLODEX BARREL ── */}
-          <div
-            className="reveal"
-            style={{ borderTop:'1px solid var(--border)', perspective:'900px', perspectiveOrigin:'50% 40%' }}
-            onMouseLeave={() => setActiveSvc(null)}
-          >
-            {SVCS.map(({ n, slug, title, tag, desc }, idx) => {
-              const dist    = activeSvc !== null ? idx - activeSvc : 0
-              const isActive = activeSvc === idx
-              const rotX     = activeSvc !== null ? dist * -11 : 0
-              const opacity  = activeSvc !== null ? Math.max(0.3, 1 - Math.abs(dist) * 0.18) : 1
-              const scale    = activeSvc !== null && !isActive ? Math.max(0.93, 1 - Math.abs(dist) * 0.022) : 1
-              return (
-                <Link
-                  to={`/services/${slug}`}
-                  key={n}
-                  onMouseEnter={() => setActiveSvc(idx)}
-                  className="home-svc-row"
-                  style={{
-                    display:'grid', gridTemplateColumns:'64px 1fr 44px', alignItems:'center',
-                    padding:'22px 0', textDecoration:'none', color:'inherit', cursor:'none',
-                    borderBottom:`1px solid ${isActive ? 'rgba(14,165,233,0.28)' : 'var(--border)'}`,
-                    position:'relative', overflow:'hidden',
-                    transform:`rotateX(${rotX}deg) scale(${scale})`,
-                    opacity,
-                    transformOrigin:'50% 50%',
-                    transition:'transform 0.42s cubic-bezier(0.16,1,0.3,1), opacity 0.32s ease, border-color 0.25s',
-                    background: isActive ? 'linear-gradient(90deg, rgba(14,165,233,0.06), transparent 70%)' : 'transparent',
-                  }}
-                >
-                  {/* left accent bar */}
-                  <div style={{ position:'absolute', left:0, top:0, bottom:0, width:'2px', background:'linear-gradient(to bottom,var(--mint),var(--violet))', borderRadius:'0 2px 2px 0', transform:`scaleY(${isActive ? 1 : 0})`, transformOrigin:'bottom', transition:'transform 0.38s var(--ease)' }} />
-                  {/* number */}
-                  <span style={{ fontSize:'0.65rem', fontWeight:700, fontFamily:'var(--mono)', letterSpacing:'0.15em', color: isActive ? 'var(--text-dim)' : 'var(--text-dimmer)', position:'relative', zIndex:1 }}>{n}</span>
-                  {/* body */}
-                  <div style={{ position:'relative', zIndex:1 }}>
-                    <div style={{ display:'flex', alignItems:'baseline', gap:'12px', flexWrap:'wrap' }}>
-                      <span style={{ fontSize:'clamp(1.3rem,3vw,2.5rem)', fontWeight:800, letterSpacing:'-0.025em', lineHeight:1, display:'inline-block', color: isActive ? 'var(--text)' : 'var(--text-dim)', transform: isActive ? 'translateX(10px)' : 'translateX(0)', transition:'color .3s, transform .35s var(--ease)' }}>{title}</span>
-                      <span style={{ fontSize:'0.62rem', fontFamily:'var(--mono)', letterSpacing:'0.12em', marginLeft:'14px', color: isActive ? 'rgba(14,165,233,0.85)' : 'transparent', transition:'color .3s' }}>[{tag}]</span>
-                    </div>
-                    <div style={{ fontSize:'0.78rem', color:'var(--text-dimmer)', lineHeight:1.65, maxHeight: isActive ? '56px' : 0, opacity: isActive ? 1 : 0, overflow:'hidden', marginTop: isActive ? '7px' : 0, transition:'max-height .4s var(--ease), opacity .3s, margin .3s' }}>{desc}</div>
-                  </div>
-                  {/* arrow */}
-                  <div style={{ width:'40px', height:'40px', border:`1px solid ${isActive ? 'var(--violet)' : 'var(--border)'}`, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', color: isActive ? '#fff' : 'var(--text-dim)', background: isActive ? 'var(--violet)' : 'transparent', flexShrink:0, marginLeft:'auto', position:'relative', zIndex:1, transition:'all .3s var(--ease)' }}>
-                    <ArrowRight size={14} />
-                  </div>
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════
-          §5  PLATFORM + TERMINAL
-      ══════════════════════════════════════ */}
-      <section className="s" style={{ position:'relative', zIndex:1, background:'var(--bg-2)' }}>
-        {/* Top accent line */}
-        <div style={{ position:'absolute', top:0, left:0, right:0, height:'1px', background:'linear-gradient(90deg,transparent,var(--violet),transparent)', opacity:0.4 }} />
-
-        <div className="c">
+        <div className="c" style={{ position:'relative', zIndex:3 }}>
           <div className="grid-half">
             <div className="reveal">
-              <div className="label" style={{ marginBottom:'20px' }}>AI Platform</div>
-              <h2 className="h1" style={{ color:'var(--text)', marginBottom:'24px' }}>
-                All your AI.<br /><span className="t-grad">One place.</span>
+              <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'26px' }}>
+                <div style={{ width:'28px', height:'1px', background:'#0EA5E9', boxShadow:'0 0 6px rgba(14,165,233,0.8)' }} />
+                <span style={{ fontSize:'0.56rem', fontFamily:'var(--mono)', letterSpacing:'0.32em', textTransform:'uppercase', color:'#7dd3fc' }}>Cybersecurity · Post-Quantum Era</span>
+              </div>
+              <h2 className="h1" style={{ color:'var(--text)', marginBottom:'22px', fontSize:'clamp(2.2rem,4.4vw,4rem)' }}>
+                Is your encryption{' '}<br /><span className="t-grad" style={{ whiteSpace:'nowrap' }}>quantum-ready?</span>
               </h2>
-              <p className="lead" style={{ marginBottom:'36px' }}>
-                AI Bridge Operations is a platform of AI agents that carry out real operational work — research, documents, emails, follow-ups — inside rules you set, with human approvals where you want them and a complete audit trail of everything they do.
+              <p style={{ fontSize:'clamp(1.05rem,1.6vw,1.3rem)', fontWeight:700, color:'var(--text)', marginBottom:'16px', letterSpacing:'-0.01em' }}>
+                Quantum-readiness check for UK businesses
               </p>
-              <div style={{ display:'flex', gap:'14px', flexWrap:'wrap' }}>
-                <Link to="/ai-platform" className="btn btn-fill"><span>Explore platform</span><ArrowRight size={16} /></Link>
-                <Link to="/training" className="btn btn-line"><span>AI Training</span></Link>
-              </div>
+              <p className="lead" style={{ marginBottom:'36px', maxWidth:'520px' }}>
+                The encryption protecting today's data will need replacing as quantum computing advances. We map which of your systems rely on vulnerable encryption and give you a plain-English plan aligned to the NCSC migration milestones.
+              </p>
+              <Link to="/post-quantum-security" className="btn btn-fill"><span>Read the post-quantum security guide</span><ArrowRight size={16} /></Link>
             </div>
 
-            {/* Platform visual */}
-            <div className="reveal" style={{ display:'flex', flexDirection:'column', gap:'16px' }}>
-              <div style={{ position:'relative', borderRadius:'14px', overflow:'hidden', boxShadow:'0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px rgba(123,92,255,0.18)' }}>
-                <img src="/aibridgelaptop.webp" alt="AI Bridge platform"
-                  style={{ width:'100%', height:'240px', objectFit:'cover', display:'block', filter:'brightness(0.8) saturate(0.9)' }} />
-                <div style={{ position:'absolute', inset:0, background:'linear-gradient(to top, rgba(7,10,18,0.9) 0%, rgba(7,10,18,0.2) 60%, transparent 100%)' }} />
-                <div style={{ position:'absolute', bottom:'18px', left:'20px', right:'20px', display:'flex', alignItems:'center', gap:'10px' }}>
-                  <div style={{ width:'8px', height:'8px', borderRadius:'50%', background:'#00FFA3', boxShadow:'0 0 8px rgba(0,255,163,0.7)', flexShrink:0 }} />
-                  <span style={{ fontSize:'0.7rem', fontFamily:'var(--mono)', color:'rgba(255,255,255,0.55)', letterSpacing:'0.08em' }}>Platform live · 500+ models available</span>
+            <div className="reveal pq-road" style={{ borderRadius:'18px', padding:'34px 34px 28px', background:'linear-gradient(135deg, rgba(14,165,233,0.10) 0%, rgba(8,12,26,0.45) 60%)', border:'1px solid rgba(14,165,233,0.28)', boxShadow:'0 28px 70px rgba(0,0,0,0.45), 0 0 60px rgba(14,165,233,0.10), inset 0 1px 0 rgba(255,255,255,0.08)', backdropFilter:'blur(14px)', WebkitBackdropFilter:'blur(14px)' }}>
+              <div style={{ fontSize:'0.56rem', fontFamily:'var(--mono)', letterSpacing:'0.24em', textTransform:'uppercase', color:'rgba(255,255,255,0.45)', marginBottom:'26px' }}>NCSC migration roadmap</div>
+              {PQC_MILESTONES.map(([year, text], i) => (
+                <div key={year} className="pq-stop">
+                  <div className="pq-rail" aria-hidden="true">
+                    <span className="pq-dot" style={{ animationDelay:`${i * 0.5}s` }} />
+                    {i < PQC_MILESTONES.length - 1 && <span className="pq-line" />}
+                  </div>
+                  <div style={{ paddingBottom: i < PQC_MILESTONES.length - 1 ? '30px' : 0 }}>
+                    <div className="t-grad" style={{ fontSize:'clamp(2.2rem,4vw,3.4rem)', fontWeight:900, letterSpacing:'-0.045em', lineHeight:0.9, marginBottom:'10px' }}>{year}</div>
+                    <p style={{ fontSize:'0.9rem', color:'var(--text-dim)', lineHeight:1.65, margin:0 }}>{text}</p>
+                  </div>
                 </div>
-              </div>
-              {/* Terminal */}
-              <div className="term">
-                <div className="term-bar">
-                  <div className="t-d r" /><div className="t-d y" /><div className="t-d g" />
-                  <span style={{ marginLeft:'12px', fontSize:'0.7rem', color:'var(--text-dimmer)', fontFamily:'var(--mono)' }}>
-                    aibridgesolutions.co.uk — platform
-                  </span>
-                </div>
-                <div className="term-body">
-                  {TERM.slice(0, termLine).map((line, i) => (
-                    <div key={i} className={`t-${line.type}`}>{line.text}</div>
-                  ))}
-                  {termLine < TERM.length && <span className="t-cur" />}
-                </div>
-              </div>
+              ))}
+              <p style={{ fontSize:'0.74rem', color:'var(--text-dimmer)', lineHeight:1.6, margin:'24px 0 0', borderLeft:'2px solid #0EA5E9', paddingLeft:'14px' }}>
+                NCSC planning milestones, not dates on which current encryption stops working.
+              </p>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom accent line */}
-        <div style={{ position:'absolute', bottom:0, left:0, right:0, height:'1px', background:'linear-gradient(90deg,transparent,var(--violet),transparent)', opacity:0.4 }} />
-      </section>
-
-      {/* ══════════════════════════════════════
-          §6  WHAT WE OFFER (no fake stats)
-      ══════════════════════════════════════ */}
-      <section className="s" style={{ position:'relative', zIndex:1 }}>
-        <div className="c">
-          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'0', borderTop:'1px solid var(--border)' }}>
-            {[
-              { v:'6',        l:'Core AI\nservice areas' },
-              { v:'Best-Fit', l:'We select the right AI\nfor every project' },
-              { v:'UK',       l:'Based, globally\ndelivered' },
-              { v:'24/7',     l:'Support &\nmonitoring' },
-            ].map(({ v, l }, i) => (
-              <div key={v} className="reveal" style={{
-                padding:'48px 36px',
-                borderRight: i % 2 === 0 ? '1px solid var(--border)' : 'none',
-                borderBottom:'1px solid var(--border)',
-              }}>
-                <div className="stat-v">{v}</div>
-                <div className="stat-l" style={{ whiteSpace:'pre-line' }}>{l}</div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -533,7 +603,7 @@ export default function Home() {
       <section style={{ position:'relative', overflow:'hidden', zIndex:1 }}>
         {/* Burns background image */}
         <div style={{ position:'absolute', inset:0 }}>
-          <img src="/hotboldaws.webp" alt="" style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'center 30%', opacity:0.75 }} />
+          <img src="/hotboldaws.webp" loading="lazy" alt="" aria-hidden="true" style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'center 30%', opacity:0.75 }} />
           <div style={{ position:'absolute', inset:0, background:'linear-gradient(105deg, rgba(7,10,18,0.82) 0%, rgba(7,10,18,0.35) 50%, rgba(7,10,18,0.70) 100%)' }} />
           <div style={{ position:'absolute', inset:0, background:'linear-gradient(180deg, rgba(7,10,18,0.5) 0%, transparent 15%, transparent 85%, rgba(7,10,18,0.7) 100%)' }} />
         </div>
@@ -545,11 +615,11 @@ export default function Home() {
             <div className="reveal">
               <div style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'5px 16px', borderRadius:'24px', background:'rgba(14,165,233,0.1)', border:'1px solid rgba(14,165,233,0.25)', marginBottom:'24px' }}>
                 <div style={{ width:'6px', height:'6px', borderRadius:'50%', background:'#0EA5E9', boxShadow:'0 0 8px rgba(14,165,233,0.9)' }} />
-                <span style={{ fontSize:'0.6rem', fontWeight:700, color:'#0EA5E9', letterSpacing:'0.18em', textTransform:'uppercase' }}>Enterprise Infrastructure</span>
+                <span style={{ fontSize:'0.6rem', fontWeight:700, color:'#0EA5E9', letterSpacing:'0.18em', textTransform:'uppercase' }}>Private Infrastructure</span>
               </div>
 
               <h2 className="h1" style={{ marginBottom:'20px' }}>
-                Private AI.<br />
+                Private AI.{' '}<br />
                 <span style={{ background:'linear-gradient(130deg,#0EA5E9,#38bdf8)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>Zero Compromise.</span>
               </h2>
 
@@ -574,7 +644,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <Link to="/contact" className="btn btn-fill" data-conversion="cta-discuss-infrastructure"><span>Discuss your infrastructure</span><ArrowRight size={16} /></Link>
+              <Link to="/contact" className="btn btn-line" data-conversion="cta-private-ai-hosting"><span>Ask about private AI hosting</span><ArrowRight size={14} /></Link>
             </div>
 
             {/* Right — provider cards */}
@@ -616,6 +686,31 @@ export default function Home() {
       </section>
 
       {/* ══════════════════════════════════════
+          §6  WHAT WE OFFER (no fake stats)
+      ══════════════════════════════════════ */}
+      <section className="s" style={{ position:'relative', zIndex:1 }}>
+        <div className="c">
+          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'0', borderTop:'1px solid var(--border)' }}>
+            {[
+              { v:'6',        l:'Core AI\nservice areas' },
+              { v:'Best-Fit', l:'We select the right AI\nfor every project' },
+              { v:'UK',       l:'Based, serving\nbusinesses UK-wide' },
+              { v:'24/7',     l:'Monitoring for managed\nsecurity clients' },
+            ].map(({ v, l }, i) => (
+              <div key={v} className="reveal" style={{
+                padding:'48px 36px',
+                borderRight: i % 2 === 0 ? '1px solid var(--border)' : 'none',
+                borderBottom:'1px solid var(--border)',
+              }}>
+                <div className="stat-v">{v}</div>
+                <div className="stat-l" style={{ whiteSpace:'pre-line' }}>{l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════
           §8  FINAL CTA — Dramatic full-bleed
       ══════════════════════════════════════ */}
       <section className="s" style={{ position:'relative', zIndex:1, overflow:'hidden' }}>
@@ -633,14 +728,15 @@ export default function Home() {
             fontSize:'clamp(2.5rem,9vw,8rem)', fontWeight:900, letterSpacing:'-0.05em',
             lineHeight:1.05, color:'var(--text)', marginBottom:'48px',
           }}>
-            Begin your<br />
-            <span className="t-outline">AI journey</span><br />
-            <span className="t-grad">today.</span>
+            Let's find{' '}<br />
+            <span className="t-outline">your first</span>{' '}<br />
+            <span className="t-grad">quick win.</span>
           </h2>
           <div className="reveal" style={{ display:'flex', gap:'14px', flexWrap:'wrap' }}>
-            <Link to="/contact" className="btn btn-fill" data-conversion="cta-talk-to-team"><span>Talk to our team</span><ArrowRight size={16} /></Link>
-            <a href="tel:+447359969266" className="btn btn-line"><span>+44 7359 969266</span></a>
+            <Link to="/contact" className="btn btn-fill" data-conversion="cta-consultation-home-final"><span>{PRIMARY_CTA}</span><ArrowRight size={16} /></Link>
+            <a href={PHONE_HREF} className="btn btn-line" data-conversion="click-phone"><span>{PHONE_LABEL}</span></a>
           </div>
+          <p className="reveal" style={{ fontSize:'0.85rem', color:'var(--text-dimmer)', marginTop:'18px' }}>{CTA_NOTE}</p>
         </div>
       </section>
     </>

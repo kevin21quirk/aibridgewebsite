@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PqcVideo from './PqcVideo'
+import { CTA_NOTE, PRIMARY_CTA } from '../data/site'
 import { ArrowRight, Lock, Unlock, Database, Laptop, Server, ExternalLink } from 'lucide-react'
 
 /* ── Lattice canvas — a quiet cryptographic mesh behind the section ── */
@@ -83,7 +84,7 @@ export default function PqcSection() {
   return (
     <section id="post-quantum-security" style={{ position:'relative', zIndex:1, overflow:'hidden', background:'linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 30%, var(--bg-2) 70%, var(--bg) 100%)', borderTop:'1px solid var(--border)', borderBottom:'1px solid var(--border)' }}>
       <style>{`
-        .pqc-wrap { position:relative; z-index:1; max-width:var(--max-w); margin:0 auto; padding:var(--section) var(--pad-x); }
+        .pqc-wrap { position:relative; z-index:1; max-width:var(--max-w); margin:0 auto; padding:calc(var(--section) + 40px) var(--pad-x) var(--section); }
         .pqc-h2 { font-size:clamp(1.9rem,4.4vw,3.6rem); font-weight:900; letter-spacing:-0.035em; line-height:1.02; color:var(--text); margin:0 0 18px; }
         .pqc-h3 { font-size:clamp(1.5rem,3.2vw,2.9rem); font-weight:800; letter-spacing:-0.03em; line-height:1.05; color:var(--text); margin:0 0 16px; }
         .pqc-kicker { display:flex; align-items:center; gap:12px; margin-bottom:26px; font-size:0.56rem; font-family:var(--mono); letter-spacing:0.32em; text-transform:uppercase; color:#7dd3fc; }
@@ -158,8 +159,8 @@ export default function PqcSection() {
 
         /* AI both ways */
         .pqc-ai { display:grid; grid-template-columns:1fr auto 1fr; gap:clamp(20px,3vw,48px); align-items:center; margin-top:34px; }
-        .pqc-ai-col h4 { font-size:0.62rem; font-family:var(--mono); letter-spacing:0.2em; text-transform:uppercase; margin:0 0 14px; color:#7dd3fc; }
-        .pqc-ai-col.r h4 { color:var(--text-dimmer); }
+        .pqc-ai-col h3 { font-size:0.62rem; font-family:var(--mono); letter-spacing:0.2em; text-transform:uppercase; margin:0 0 14px; color:#7dd3fc; }
+        .pqc-ai-col.r h3 { color:var(--text-dimmer); }
         .pqc-ai-col ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
         .pqc-ai-col li { position:relative; padding:12px 16px; font-size:0.9rem; line-height:1.45; color:var(--text); border-radius:10px; background:linear-gradient(90deg, rgba(14,165,233,0.03), rgba(14,165,233,0.14)); border-right:2px solid #0EA5E9; text-align:right; }
         .pqc-ai-col.r li { text-align:left; border-right:0; border-left:2px solid rgba(255,255,255,0.4); background:linear-gradient(90deg, rgba(255,255,255,0.09), rgba(255,255,255,0.015)); color:var(--text-dim); }
@@ -249,10 +250,10 @@ export default function PqcSection() {
 
         {/* ── 1 · INTRODUCTION ─────────────────────────── */}
         <div className="pqc-kicker reveal">Cybersecurity · Post-Quantum Era</div>
-        <h2 className="pqc-h2 reveal">
-          THE NEXT EVOLUTION OF<br />
-          <span className="t-grad">DIGITAL SECURITY</span>
-        </h2>
+        <h1 className="pqc-h2 reveal">
+          POST-QUANTUM SECURITY:{' '}<br />
+          <span className="t-grad">THE NEXT EVOLUTION OF DIGITAL SECURITY</span>
+        </h1>
         <p className="reveal" style={{ fontSize:'clamp(1.15rem,2vw,1.5rem)', fontWeight:700, color:'var(--text)', marginBottom:'18px', letterSpacing:'-0.01em' }}>
           Is your business ready for the post-quantum era?
         </p>
@@ -269,7 +270,7 @@ export default function PqcSection() {
         <div className="pqc-band pqc-split" style={{ alignItems:'start' }}>
           <div className="reveal">
             <div className="pqc-kicker">The problem</div>
-            <h3 className="pqc-h3">Why today's encryption <span className="t-grad">needs to evolve</span></h3>
+            <h2 className="pqc-h3">Why today's encryption <span className="t-grad">needs to evolve</span></h2>
             <p className="pqc-body">
               Much of today's public-key cryptography — the machinery behind secure websites, banking, digital
               signatures and secure key exchange — relies on mathematical problems that conventional computers
@@ -292,7 +293,7 @@ export default function PqcSection() {
 
           <div className="reveal">
             <div className="pqc-kicker">The risk that starts now</div>
-            <h3 className="pqc-h3" style={{ fontSize:'clamp(1.3rem,2.4vw,2.1rem)' }}>"Harvest now, decrypt later"</h3>
+            <h2 className="pqc-h3" style={{ fontSize:'clamp(1.3rem,2.4vw,2.1rem)' }}>"Harvest now, decrypt later"</h2>
             <p className="pqc-body">
               Attackers may collect encrypted information today and store it, in the hope that future technological
               advances will allow them to decrypt it.
@@ -318,7 +319,7 @@ export default function PqcSection() {
         {/* ── 3 · WHO IS RAISING THE CONCERN ───────────── */}
         <div className="pqc-band">
           <div className="pqc-kicker reveal">Not speculation — published policy</div>
-          <h3 className="pqc-h3 reveal">The organisations <span className="t-grad">setting the direction</span></h3>
+          <h2 className="pqc-h3 reveal">The organisations <span className="t-grad">setting the direction</span></h2>
           <p className="pqc-body reveal" style={{ maxWidth:'820px' }}>
             This is not a prediction from individual technology commentators. Government security agencies,
             standards bodies and the largest technology companies in the world are all formally preparing for
@@ -328,7 +329,7 @@ export default function PqcSection() {
           {/* NCSC roadmap */}
           <div className="reveal" style={{ marginTop:'46px' }}>
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'baseline', flexWrap:'wrap', gap:'10px' }}>
-              <h4 style={{ fontSize:'1.15rem', fontWeight:800, color:'var(--text)', margin:0 }}>UK National Cyber Security Centre (NCSC) — the migration roadmap</h4>
+              <h3 style={{ fontSize:'1.15rem', fontWeight:800, color:'var(--text)', margin:0 }}>UK National Cyber Security Centre (NCSC) — the migration roadmap</h3>
               <SourceLink href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">NCSC migration timelines</SourceLink>
             </div>
             <div className="pqc-road">
@@ -424,15 +425,15 @@ export default function PqcSection() {
         {/* ── 4 · AI IN CYBERSECURITY ──────────────────── */}
         <div className="pqc-band">
           <div className="pqc-kicker reveal">Two directions at once</div>
-          <h3 className="pqc-h3 reveal">AI is changing the security landscape — <span className="t-grad">both ways</span></h3>
+          <h2 className="pqc-h3 reveal">AI is changing the security landscape — <span className="t-grad">both ways</span></h2>
           <div className="pqc-ai reveal">
             <div className="pqc-ai-col">
-              <h4>In the hands of defenders</h4>
+              <h3>In the hands of defenders</h3>
               <ul>{DEFENDERS.map(t => <li key={t}>{t}</li>)}</ul>
             </div>
             <div className="pqc-orb" aria-hidden="true"><span>AI</span></div>
             <div className="pqc-ai-col r">
-              <h4>In the hands of attackers</h4>
+              <h3>In the hands of attackers</h3>
               <ul>{ATTACKERS.map(t => <li key={t}>{t}</li>)}</ul>
             </div>
           </div>
@@ -447,7 +448,7 @@ export default function PqcSection() {
         {/* ── 5 · WHAT PQC DOES ────────────────────────── */}
         <div className="pqc-band">
           <div className="pqc-kicker reveal">The response</div>
-          <h3 className="pqc-h3 reveal">POST-QUANTUM CRYPTOGRAPHY: <span className="t-grad">SECURITY DESIGNED FOR WHAT COMES NEXT</span></h3>
+          <h2 className="pqc-h3 reveal">POST-QUANTUM CRYPTOGRAPHY: <span className="t-grad">SECURITY DESIGNED FOR WHAT COMES NEXT</span></h2>
           <p className="pqc-body reveal" style={{ maxWidth:'820px' }}>
             Post-quantum cryptography uses mathematical algorithms designed to resist attacks from both conventional
             computers and sufficiently capable future quantum computers. It runs on today's hardware — no quantum
@@ -466,7 +467,7 @@ export default function PqcSection() {
             {PQC_PARTS.map(([t, d], i) => (
               <div key={t} className="pqc-rowi">
                 <span className="n">0{i + 1}</span>
-                <h4 className="t" style={{ margin:0 }}>{t}</h4>
+                <h3 className="t" style={{ margin:0 }}>{t}</h3>
                 <p className="d" style={{ margin:0 }}>{d}</p>
               </div>
             ))}
@@ -476,7 +477,7 @@ export default function PqcSection() {
         {/* ── 6 · AI BRIDGE APPROACH ───────────────────── */}
         <div className="pqc-band">
           <div className="pqc-kicker reveal">How we build</div>
-          <h3 className="pqc-h3 reveal">SECURITY ISN'T AN AFTERTHOUGHT.<br /><span className="t-grad">IT'S PART OF THE ENGINEERING.</span></h3>
+          <h2 className="pqc-h3 reveal">SECURITY ISN'T AN AFTERTHOUGHT.{' '}<br /><span className="t-grad">IT'S PART OF THE ENGINEERING.</span></h2>
           <p className="pqc-body reveal" style={{ maxWidth:'820px', marginBottom:'10px' }}>
             At AI Bridge Solutions, we believe security needs to be considered from the beginning of application
             and platform development. As technology evolves, so must the way businesses protect their information,
@@ -526,24 +527,30 @@ export default function PqcSection() {
 
         {/* ── 7 · CTA ──────────────────────────────────── */}
         <div className="pqc-cta reveal">
-          <h3 className="pqc-h3" style={{ fontSize:'clamp(1.7rem,4vw,3.4rem)', margin:'0 auto 20px', maxWidth:'980px' }}>
+          <h2 className="pqc-h3" style={{ fontSize:'clamp(1.7rem,4vw,3.4rem)', margin:'0 auto 20px', maxWidth:'980px' }}>
             IS YOUR BUSINESS PREPARED FOR THE NEXT <span className="t-grad">GENERATION OF DIGITAL SECURITY?</span>
-          </h3>
+          </h2>
           <p className="pqc-lead" style={{ margin:'0 auto 34px', maxWidth:'680px' }}>
             Whether you're developing a new application, automating business processes or reviewing the technology
             protecting your organisation — security needs to evolve alongside innovation. AI Bridge Solutions helps
             businesses design and build modern applications and automation solutions with security, scalability and
             future technology developments in mind.
           </p>
+          <p className="pqc-lead" style={{ margin:'0 auto 34px', maxWidth:'680px', color:'var(--text)' }}>
+            <strong>Quantum-readiness check for UK businesses:</strong> we map which of your systems rely on
+            RSA and ECC encryption and give you a plain-English, prioritised plan aligned to the NCSC 2028,
+            2031 and 2035 migration milestones.
+          </p>
           <div style={{ display:'flex', gap:'14px', justifyContent:'center', flexWrap:'wrap' }}>
-            <Link to="/contact" className="btn btn-fill">
-              <span>Discuss Your Project</span>
+            <Link to="/contact" className="btn btn-fill" data-conversion="cta-consultation-pqc">
+              <span>{PRIMARY_CTA}</span>
               <ArrowRight size={16} />
             </Link>
-            <Link to="/ai-platform" className="btn btn-line">
-              <span>Explore Our AI Platform</span>
+            <Link to="/services/cybersecurity" className="btn btn-line">
+              <span>See security options</span>
             </Link>
           </div>
+          <p className="pqc-small" style={{ marginTop:'16px' }}>{CTA_NOTE}</p>
         </div>
 
       </div>

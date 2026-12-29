@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { HOURS, HOURS_NOTE, PRIMARY_CTA } from '../data/site'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 
@@ -102,15 +103,15 @@ export default function About() {
         <div className="c" style={{ position: 'relative', zIndex: 1 }}>
           <div className="label" style={{ marginBottom: '32px' }}>About AI Bridge Solutions</div>
           <h1 className="disp" style={{ marginBottom: '36px' }}>
-            <span className="t-outline" style={{ display: 'block' }}>TRANSFORMING</span>
-            <span style={{ display: 'block', color: 'var(--text)' }}>TECHNOLOGY</span>
+            <span className="t-outline" style={{ display: 'block' }}>TRANSFORMING</span>{' '}
+            <span style={{ display: 'block', color: 'var(--text)' }}>TECHNOLOGY</span>{' '}
             <span className="t-grad" style={{ display: 'block' }}>INTO YOUR ADVANTAGE.</span>
           </h1>
           <p className="lead" style={{ maxWidth: '540px', marginBottom: '40px' }}>
             UK-based AI specialists empowering businesses to thrive in the age of intelligent technology — from strategy through to delivery and ongoing support.
           </p>
           <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-            <Link to="/contact" className="btn btn-fill"><span>Start the conversation</span><ArrowRight size={16} /></Link>
+            <Link to="/contact" data-conversion="cta-contact-about-1" className="btn btn-fill"><span>{PRIMARY_CTA}</span><ArrowRight size={16} /></Link>
             <Link to="/services" className="btn btn-line"><span>Our services</span></Link>
           </div>
         </div>
@@ -228,13 +229,13 @@ export default function About() {
               <p className="lead" style={{ marginBottom: '40px' }}>
                 Every engagement is led by senior AI practitioners with deep industry knowledge and a genuine commitment to long-term client success.
               </p>
-              <Link to="/contact" className="btn btn-fill"><span>Get in touch</span><ArrowRight size={16} /></Link>
+              <Link to="/contact" data-conversion="cta-contact-about-2" className="btn btn-fill"><span>{PRIMARY_CTA}</span><ArrowRight size={16} /></Link>
             </div>
             <div style={{ paddingLeft: '40px', borderLeft: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '32px' }}>
               {[
                 ['Phone', '+44 7359 969266'],
                 ['Email', 'support@aibridgesolutions.co.uk'],
-                ['Hours', 'Mon – Fri: 09:00 – 18:00\n24/7 Support available'],
+                ['Hours', `${HOURS}\n${HOURS_NOTE}`],
               ].map(([label, value]) => (
                 <div key={label}>
                   <div className="label" style={{ marginBottom: '8px', color: 'var(--violet)' }}>{label}</div>

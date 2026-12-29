@@ -1052,3 +1052,102 @@ body::after {
 @media (max-width: 680px) {
   .booking-form-grid { grid-template-columns: 1fr !important; }
 }
+
+.nav-cta { white-space: nowrap; }
+
+/* ── OUTCOME CARDS (home) ─────────────────────────── */
+.outcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.outcome-card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  padding: 34px 30px 30px; border-radius: 16px; min-height: 340px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: border-color .35s var(--ease), box-shadow .35s var(--ease);
+}
+.outcome-card::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, var(--oc), transparent 75%);
+  transform: scaleX(0.35); transform-origin: left; transition: transform .5s var(--ease);
+}
+.outcome-card:hover::after { transform: scaleX(1); }
+.outcome-card:hover { animation-play-state: paused; border-color: var(--oc) !important; }
+.outcome-ghost {
+  position: absolute; right: 18px; top: 6px; font-size: 6.5rem; font-weight: 900;
+  letter-spacing: -0.06em; line-height: 1; color: transparent; pointer-events: none; user-select: none;
+}
+.outcome-link { display: inline-flex; align-items: center; gap: 12px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; }
+.outcome-arrow {
+  width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+.outcome-card:hover .outcome-arrow { background: var(--oc); color: #05060D; transform: translateX(4px); }
+@media (max-width: 960px) {
+  .outcome-grid { grid-template-columns: 1fr; }
+  .outcome-card { min-height: 0; animation: none !important; }
+}
+
+/* ── POST-QUANTUM ROADMAP (home) ──────────────────── */
+.pq-stop { display: grid; grid-template-columns: 26px 1fr; gap: 18px; }
+.pq-rail { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 10px; }
+.pq-dot {
+  width: 11px; height: 11px; border-radius: 50%; background: #0EA5E9; flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(14,165,233,0.16), 0 0 16px rgba(14,165,233,0.9);
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+.pq-line { flex: 1; width: 1px; margin-top: 8px; background: linear-gradient(to bottom, rgba(14,165,233,0.7), rgba(14,165,233,0.08)); }
+
+/* ── FAQ (native details/summary) ─────────────────── */
+.faq { display: flex; flex-direction: column; gap: 10px; }
+.faq-item {
+  position: relative; overflow: hidden; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%);
+  border: 1px solid rgba(255,255,255,0.11);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.faq-item::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--faq);
+  transform: scaleY(0); transform-origin: bottom; transition: transform .38s var(--ease);
+}
+.faq-item:hover, .faq-item[open] { border-color: color-mix(in srgb, var(--faq) 45%, transparent); }
+.faq-item[open] { box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 18px 48px rgba(0,0,0,0.35); }
+.faq-item[open]::before { transform: scaleY(1); }
+.faq-item summary { display: grid; grid-template-columns: 34px 1fr 36px; align-items: center; gap: 14px; padding: 20px 22px; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:focus-visible { outline: 2px solid var(--faq); outline-offset: -2px; border-radius: 12px; }
+.faq-item h3 { font-size: clamp(0.98rem, 1.35vw, 1.12rem); font-weight: 700; color: #fff; margin: 0; line-height: 1.35; letter-spacing: -0.01em; }
+.faq-n { font-size: 0.62rem; font-weight: 700; font-family: var(--mono); letter-spacing: 0.15em; color: var(--faq); opacity: 0.85; }
+.faq-mark {
+  width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.75); font-size: 1.15rem; font-weight: 300; line-height: 1;
+  transition: transform .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease);
+}
+.faq-item[open] .faq-mark { transform: rotate(45deg); background: var(--faq); border-color: var(--faq); color: #05060D; }
+.faq-item p { font-size: 0.92rem; color: rgba(236,236,244,0.7); line-height: 1.8; margin: 0; padding: 0 70px 24px 70px; }
+.faq-feature { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; align-items: start; }
+@media (max-width: 900px) {
+  .faq-feature { grid-template-columns: 1fr; gap: 36px; }
+  .faq-item summary { grid-template-columns: 1fr 34px; padding: 18px; }
+  .faq-n { display: none; }
+  .faq-item p { padding: 0 18px 20px; }
+}
+
+/* ── SERVICE PAGE EXTRAS ──────────────────────────── */
+.svc-extras-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+.svc-related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.svc-related {
+  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 26px; border-radius: 10px;
+  transition: border-color .3s var(--ease), transform .35s var(--ease);
+}
+.svc-related:hover { border-color: var(--acc) !important; transform: translateY(-4px); }
+.svc-related-arrow {
+  position: absolute; right: 18px; bottom: 18px; width: 30px; height: 30px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.16); transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.svc-related:hover .svc-related-arrow { background: var(--acc); border-color: var(--acc); color: #05060D; }
+@media (max-width: 900px) {
+  .svc-extras-grid { grid-template-columns: 1fr; gap: 40px; }
+  .svc-related-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) { .svc-related-grid { grid-template-columns: 1fr; } }

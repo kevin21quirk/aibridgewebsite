@@ -137,7 +137,7 @@ export default function PqcVideo() {
             <Maximize size={16} />
           </button>
           <a className="pqv-btn pqv-dl" href={SRC} download="ai-bridge-post-quantum-security.mp4" aria-label="Download the video">
-            <Download size={15} /><span>Download</span>
+            <Download size={15} /><span>Download video</span>
           </a>
         </div>
 

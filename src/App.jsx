@@ -18,6 +18,8 @@ import CustomSoftware from './pages/services/CustomSoftware'
 import TechnologyConsulting from './pages/services/TechnologyConsulting'
 import Terms from './pages/Terms'
 import Privacy from './pages/Privacy'
+import PostQuantum from './pages/PostQuantum'
+import NotFound from './pages/NotFound'
 import CookieConsent from './components/CookieConsent'
 import ErrorBoundary from './components/ErrorBoundary'
 
@@ -94,6 +96,8 @@ export default function App() {
           <Route path="/services/technology-consulting" element={<TechnologyConsulting />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/post-quantum-security" element={<PostQuantum />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

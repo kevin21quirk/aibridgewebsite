@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import ServiceExtras from '../../components/ServiceExtras'
+import { PRIMARY_CTA } from '../../data/site'
 import { ArrowRight, ArrowLeft } from 'lucide-react'
 
 const ACCENT = '#8B5CF6'
@@ -48,8 +50,10 @@ export default function CustomSoftware() {
         </Link>
         <div style={{ position: 'relative', zIndex: 3, textAlign: 'center' }}>
           <p style={{ fontSize: '0.6rem', letterSpacing: '0.35em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: ACCENT, marginBottom: '20px', opacity: 0.9 }}>05 — AI Bridge Solutions</p>
-          <h1 style={{ fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, color: '#fff', marginBottom: '6px' }}>CUSTOM</h1>
-          <h1 style={{ fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, marginBottom: '36px', WebkitTextStroke: '1px rgba(139,92,246,0.6)', color: 'transparent' }}>SOFTWARE</h1>
+          <h1 style={{ margin: 0 }}>
+            <span style={{ display: 'block', fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, color: '#fff', marginBottom: '6px' }}>CUSTOM</span>{' '}
+            <span style={{ display: 'block', fontSize: 'clamp(2.8rem,6vw,5.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, marginBottom: '36px', WebkitTextStroke: '1px rgba(139,92,246,0.6)', color: 'transparent' }}>SOFTWARE</span>
+          </h1>
           <div style={{ width: '1px', height: '48px', background: 'rgba(139,92,246,0.35)', margin: '0 auto' }}/>
         </div>
       </section>
@@ -59,7 +63,7 @@ export default function CustomSoftware() {
         <div className="svc-pg-split" style={{ display: 'grid', gridTemplateColumns: '55% 45%', minHeight: '580px' }}>
           <div className="svc-pg-img" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
-              alt="Developer coding" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.65) saturate(0.75)' }}/>
+              loading="lazy" alt="Developer writing code for a custom software project" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.65) saturate(0.75)' }}/>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, transparent 55%, rgba(4,3,14,1) 100%)' }}/>
           </div>
           <div className="svc-pg-panel" style={{ ...silver, margin: '48px 48px 48px 0', borderRadius: '12px', padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', border: '1px solid rgba(139,92,246,0.15)' }}>
@@ -90,12 +94,14 @@ export default function CustomSoftware() {
           </div>
           <div className="svc-pg-cta-bar" style={{ ...silver, borderRadius: '10px', padding: '36px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', border: '1px solid rgba(139,92,246,0.18)' }}>
             <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', margin: 0 }}>Tell us what you need to build — free 45-minute scoping call.</p>
-            <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#fff', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
-              Start Your Project <ArrowRight size={13}/>
+            <Link to="/contact" data-conversion="cta-consultation-custom-software-bar" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '13px 26px', borderRadius: '4px', background: ACCENT, color: '#fff', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.04em', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
+              {PRIMARY_CTA} <ArrowRight size={13}/>
             </Link>
           </div>
         </div>
       </section>
+
+      <ServiceExtras slug="custom-software" accent={ACCENT} />
     </>
   )
 }

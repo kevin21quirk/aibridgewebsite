@@ -140,15 +140,15 @@ export default function Training() {
         <div className="c" style={{ position: 'relative', zIndex: 1 }}>
           <div className="label" style={{ marginBottom: '32px' }}>AI Training Academy</div>
           <h1 className="disp" style={{ marginBottom: '36px' }}>
-            <span className="t-outline" style={{ display: 'block' }}>UPSKILL YOUR</span>
-            <span style={{ display: 'block', color: 'var(--text)' }}>TEAM WITH</span>
+            <span className="t-outline" style={{ display: 'block' }}>UPSKILL YOUR</span>{' '}
+            <span style={{ display: 'block', color: 'var(--text)' }}>TEAM WITH</span>{' '}
             <span className="t-grad" style={{ display: 'block' }}>AI EXPERTISE.</span>
           </h1>
           <p className="lead" style={{ maxWidth: '540px', marginBottom: '40px' }}>
             From executive briefings to hands-on developer bootcamps, our AI training programmes equip every level of your organisation to thrive in the age of AI.
           </p>
           <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-            <Link to="/contact" className="btn btn-fill"><span>Enquire about training</span><ArrowRight size={16} /></Link>
+            <Link to="/contact" data-conversion="cta-contact-training-1" className="btn btn-fill"><span>Enquire about training</span><ArrowRight size={16} /></Link>
             <a href="#courses" className="btn btn-line"><span>Browse courses</span></a>
           </div>
         </div>
@@ -248,7 +248,7 @@ export default function Training() {
                 </div>
                 <div className="course-row-price" style={{ textAlign: 'right', flexShrink: 0 }}>
                   <div style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text)', marginBottom: '16px', letterSpacing: '-0.03em', whiteSpace: 'nowrap' }}>{price}</div>
-                  <Link to="/contact" className="btn btn-fill" style={{ fontSize: '0.78rem', padding: '10px 18px' }}>
+                  <Link to="/contact" data-conversion="cta-contact-training-2" className="btn btn-fill" style={{ fontSize: '0.78rem', padding: '10px 18px' }}>
                     <span>Enquire</span><ArrowRight size={13} />
                   </Link>
                 </div>
@@ -285,7 +285,7 @@ export default function Training() {
             <p className="lead" style={{ marginBottom: '40px' }}>
               Contact us to discuss group bookings, bespoke corporate programmes or individual course enrolment. We'll tailor a programme to your team.
             </p>
-            <Link to="/contact" className="btn btn-fill"><span>Book training now</span><ArrowRight size={16} /></Link>
+            <Link to="/contact" data-conversion="cta-contact-training-3" className="btn btn-fill"><span>Book training now</span><ArrowRight size={16} /></Link>
           </div>
         </div>
       </section>

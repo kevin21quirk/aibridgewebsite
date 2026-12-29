@@ -1,17 +1,19 @@
 import { useState, useEffect, useRef } from 'react'
 import emailjs from '@emailjs/browser'
+import { Link } from 'react-router-dom'
 import { Phone, Mail, Clock, Send, X } from 'lucide-react'
+import { SERVICES as CORE_SERVICES } from '../data/services'
+import { EMAIL, EMAIL_HREF, HOURS, HOURS_NOTE, PHONE_HREF, PHONE_LABEL } from '../data/site'
 
 const SERVICES = [
-  'Workflow Automation', 'Digital Marketing', 'Cybersecurity',
-  'Data Analytics', 'Custom Software', 'Technology Consulting',
-  'AI Platform', 'Training', 'Other',
+  ...CORE_SERVICES.map((s) => s.title),
+  'AI Platform', 'AI Training', 'Post-Quantum Readiness Check', 'Not sure yet',
 ]
 
 const INFO = [
-  { icon: Phone, label: 'Phone', href: 'tel:+447359969266', value: '+44 7359 969266' },
-  { icon: Mail,  label: 'Email', href: 'mailto:support@aibridgesolutions.co.uk', value: 'support@aibridgesolutions.co.uk' },
-  { icon: Clock, label: 'Hours', value: 'Mon – Fri: 09:00 – 18:00\n24/7 Support available' },
+  { icon: Phone, label: 'Phone', href: PHONE_HREF, value: PHONE_LABEL, conversion: 'click-phone' },
+  { icon: Mail,  label: 'Email', href: EMAIL_HREF, value: EMAIL, conversion: 'click-email' },
+  { icon: Clock, label: 'Hours', value: `${HOURS}\n${HOURS_NOTE}` },
 ]
 
 const WHY = [
@@ -107,6 +109,7 @@ export default function Contact() {
   const [focused, setFocused] = useState(null)
   const [chars, setChars] = useState(0)
   const btnRef = useRef(null)
+  const sentMarkerRef = useRef(null)
 
   const handleChange = (e) => {
     setForm(f => ({ ...f, [e.target.name]: e.target.value }))
@@ -137,6 +140,9 @@ export default function Contact() {
         emailjs.send(SERVICE, import.meta.env.VITE_EMAILJS_USER_TEMPLATE_ID,  templateParams, PUB_KEY)
       ])
       setShowModal(true)
+      // Recorded only after delivery is confirmed, so analytics never counts a failed send.
+      sentMarkerRef.current?.click()
+      window.gtag?.('event', 'generate_lead', { form: 'enquiry' })
     } catch (err) {
       console.error('EmailJS error:', err, JSON.stringify(err))
       setSendError(true)
@@ -182,9 +188,10 @@ export default function Contact() {
   return (
     <>
       {showModal && <ThankYouModal onClose={handleClose} />}
+      <span ref={sentMarkerRef} data-conversion="enquiry-sent" hidden />
 
       {/* ─── CINEMATIC HERO ─── */}
-      <section style={{ position: 'relative', minHeight: '52vh', display: 'flex', alignItems: 'center', overflow: 'hidden', background: '#000', paddingTop: '80px' }}>
+      <section style={{ position: 'relative', minHeight: '52vh', display: 'flex', alignItems: 'center', overflow: 'hidden', background: '#000', paddingTop: '140px' }}>
         <img src="/persontalkingtoai.webp" alt="" aria-hidden="true"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.55, filter: 'brightness(0.65) saturate(0.75)' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 60% 50%, transparent 22%, rgba(26,47,80,0.82) 78%)' }} />
@@ -192,11 +199,13 @@ export default function Contact() {
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 60%, var(--bg) 100%)' }} />
         <div className="c" style={{ position: 'relative', zIndex: 1 }}>
           <div style={{ fontSize: '0.58rem', letterSpacing: '0.3em', textTransform: 'uppercase', fontFamily: 'var(--mono)', color: 'var(--violet)', marginBottom: '20px', opacity: 0.85 }}>Get In Touch</div>
-          <h1 className="disp" style={{ marginBottom: 0 }}>
-            <span className="t-outline" style={{ display: 'block' }}>LET'S BUILD</span>
-            <span style={{ display: 'block', color: 'var(--text)' }}>YOUR FUTURE</span>
-            <span className="t-grad" style={{ display: 'block' }}>TOGETHER.</span>
+          <h1 className="disp" style={{ marginBottom: '28px', fontSize: 'clamp(2.2rem, 7vw, 7rem)' }}>
+            <span className="t-outline" style={{ display: 'block' }}>BOOK A FREE</span>{' '}
+            <span className="t-grad" style={{ display: 'block' }}>CONSULTATION.</span>
           </h1>
+          <p className="lead" style={{ maxWidth: '520px', marginBottom: '48px' }}>
+            Tell us what takes up your team's time. No obligation, and we'll tell you honestly if AI isn't the right fit.
+          </p>
         </div>
       </section>
 
@@ -209,12 +218,12 @@ export default function Contact() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
               {/* Image card */}
               <div style={{ position: 'relative', borderRadius: '14px', overflow: 'hidden', marginBottom: '24px', boxShadow: '0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(123,92,255,0.15)' }}>
-                <img src="/aibridgescreen.webp" alt="AI Bridge technology"
+                <img src="/aibridgescreen.webp" alt="AI Bridge Solutions software running on a screen"
                   style={{ width: '100%', height: '200px', objectFit: 'cover', display: 'block', filter: 'brightness(0.75) saturate(0.85)' }} />
                 <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(7,10,18,0.95) 0%, rgba(7,10,18,0.3) 60%, transparent 100%)' }} />
                 <div style={{ position: 'absolute', bottom: '20px', left: '20px', right: '20px' }}>
                   <p style={{ fontSize: '0.78rem', fontWeight: 700, color: '#fff', margin: 0, letterSpacing: '0.04em' }}>AI-Powered Solutions</p>
-                  <p style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.5)', margin: '4px 0 0', fontFamily: 'var(--mono)' }}>UK-based experts · Available 24/7</p>
+                  <p style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.5)', margin: '4px 0 0', fontFamily: 'var(--mono)' }}>UK-based team · Mon – Fri, 09:00 – 18:00</p>
                 </div>
               </div>
 
@@ -230,7 +239,7 @@ export default function Contact() {
               }}>
                 <div style={{ fontSize: '0.55rem', fontFamily: 'var(--mono)', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginBottom: '20px' }}>Contact Details</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                  {INFO.map(({ icon: Icon, label, href, value }) => (
+                  {INFO.map(({ icon: Icon, label, href, value, conversion }) => (
                     <div key={label} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
                       <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(123,92,255,0.12)', border: '1px solid rgba(123,92,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         <Icon size={13} style={{ color: 'var(--violet)' }} />
@@ -238,7 +247,7 @@ export default function Contact() {
                       <div>
                         <div style={{ fontSize: '0.55rem', fontFamily: 'var(--mono)', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', marginBottom: '4px' }}>{label}</div>
                         {href
-                          ? <a href={href} style={{ color: 'var(--text)', fontSize: '0.85rem', lineHeight: 1.5, textDecoration: 'none' }} onMouseEnter={e => e.currentTarget.style.color = 'var(--violet)'} onMouseLeave={e => e.currentTarget.style.color = 'var(--text)'}>{value}</a>
+                          ? <a href={href} data-conversion={conversion} style={{ color: 'var(--text)', fontSize: '0.85rem', lineHeight: 1.5, textDecoration: 'none' }} onMouseEnter={e => e.currentTarget.style.color = 'var(--violet)'} onMouseLeave={e => e.currentTarget.style.color = 'var(--text)'}>{value}</a>
                           : <p style={{ color: 'var(--text)', fontSize: '0.85rem', lineHeight: 1.65, whiteSpace: 'pre-line', margin: 0 }}>{value}</p>
                         }
                       </div>
@@ -280,38 +289,38 @@ export default function Contact() {
                     <span style={{ fontSize: '0.58rem', fontFamily: 'var(--mono)', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.8)' }}>Send Us a Message</span>
                   </div>
 
-                  <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                  <form id="enquiry" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                     <div className="form-row-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                       <div>
-                        <label style={lbl}>Full Name *</label>
-                        <input name="name" required value={form.name} onChange={handleChange}
+                        <label style={lbl} htmlFor="enq-name">Full Name *</label>
+                        <input id="enq-name" name="name" autoComplete="name" required value={form.name} onChange={handleChange}
                           onFocus={() => setFocused('name')} onBlur={() => setFocused(null)}
                           placeholder="John Smith" style={fld('name')} />
                       </div>
                       <div>
-                        <label style={lbl}>Email Address *</label>
-                        <input name="email" type="email" required value={form.email} onChange={handleChange}
+                        <label style={lbl} htmlFor="enq-email">Email Address *</label>
+                        <input id="enq-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={handleChange}
                           onFocus={() => setFocused('email')} onBlur={() => setFocused(null)}
                           placeholder="john@company.com" style={fld('email')} />
                       </div>
                     </div>
                     <div className="form-row-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                       <div>
-                        <label style={lbl}>Phone Number</label>
-                        <input name="phone" value={form.phone} onChange={handleChange}
+                        <label style={lbl} htmlFor="enq-phone">Phone Number (optional)</label>
+                        <input id="enq-phone" name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={handleChange}
                           onFocus={() => setFocused('phone')} onBlur={() => setFocused(null)}
                           placeholder="+44 7700 000000" style={fld('phone')} />
                       </div>
                       <div>
-                        <label style={lbl}>Company Name</label>
-                        <input name="company" value={form.company} onChange={handleChange}
+                        <label style={lbl} htmlFor="enq-company">Company Name (optional)</label>
+                        <input id="enq-company" name="company" autoComplete="organization" value={form.company} onChange={handleChange}
                           onFocus={() => setFocused('company')} onBlur={() => setFocused(null)}
                           placeholder="Your Company Ltd" style={fld('company')} />
                       </div>
                     </div>
                     <div>
-                      <label style={lbl}>Service of Interest</label>
-                      <select name="service" value={form.service} onChange={handleChange}
+                      <label style={lbl} htmlFor="enq-service">Service of Interest (optional)</label>
+                      <select id="enq-service" name="service" value={form.service} onChange={handleChange}
                         onFocus={() => setFocused('service')} onBlur={() => setFocused(null)}
                         style={{ ...fld('service'), color: form.service ? 'var(--text)' : 'rgba(255,255,255,0.25)' }}>
                         <option value="" style={{ background: '#0A0818' }}>Select a service...</option>
@@ -319,17 +328,23 @@ export default function Contact() {
                       </select>
                     </div>
                     <div>
-                      <label style={{ ...lbl, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <label htmlFor="enq-message" style={{ ...lbl, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span>Message *</span>
-                        <span style={{ opacity: chars > 0 ? 1 : 0, transition: 'opacity .3s', color: chars > 500 ? '#ff6b6b' : 'rgba(0,255,163,0.8)', fontSize: '0.58rem', fontFamily: 'var(--mono)' }}>
+                        <span aria-hidden="true" style={{ opacity: chars > 400 ? 1 : 0, transition: 'opacity .3s', color: chars > 500 ? '#ff6b6b' : 'rgba(0,255,163,0.8)', fontSize: '0.58rem', fontFamily: 'var(--mono)' }}>
                           {chars} chars
                         </span>
                       </label>
-                      <textarea name="message" required rows={5} value={form.message} onChange={handleChange}
+                      <textarea id="enq-message" name="message" required rows={5} value={form.message} onChange={handleChange}
                         onFocus={() => setFocused('message')} onBlur={() => setFocused(null)}
-                        placeholder="Tell us about your project or requirements..."
+                        placeholder="What takes up your team's time? What would you like to automate or improve?"
                         style={{ ...fld('message'), resize: 'vertical' }} />
                     </div>
+
+                    <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.6, margin: 0 }}>
+                      * Required. Free and without obligation. We typically respond within 24 business hours.
+                      See how we handle your details in our{' '}
+                      <Link to="/privacy" style={{ color: 'rgba(255,255,255,0.85)', textDecoration: 'underline' }}>privacy policy</Link>.
+                    </p>
 
                     {/* Submit */}
                     <button ref={btnRef} type="submit" disabled={loading}
@@ -338,19 +353,16 @@ export default function Contact() {
                       {!loading && <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%)', backgroundSize: '200% 100%', animation: 'shimmer 2.5s infinite' }} />}
                       {loading
                         ? <><div style={{ width: '16px', height: '16px', border: '2px solid rgba(255,255,255,0.2)', borderTop: '2px solid #fff', borderRadius: '50%', animation: 'spin .7s linear infinite' }} />Sending...</>
-                        : <><Send size={15} /><span>Send Message</span></>
+                        : <><Send size={15} /><span>Request my free consultation</span></>
                       }
                     </button>
                     {sendError && (
                       <div role="alert" style={{ padding: '14px 16px', borderRadius: '10px', border: '1px solid rgba(255,107,107,0.4)', background: 'rgba(255,107,107,0.08)', fontSize: '0.82rem', color: '#ffb4b4', lineHeight: 1.5 }}>
                         Your message could not be sent — nothing has been delivered. Your text is preserved above;
                         please try again, or email us directly at{' '}
-                        <a href="mailto:support@aibridgesolutions.co.uk" style={{ color: '#ff8f8f', fontWeight: 600 }}>support@aibridgesolutions.co.uk</a>.
+                        <a href={EMAIL_HREF} data-conversion="click-email" style={{ color: '#ff8f8f', fontWeight: 600 }}>{EMAIL}</a>.
                       </div>
                     )}
-                    <p style={{ textAlign: 'center', fontSize: '0.7rem', color: 'rgba(255,255,255,0.25)', fontFamily: 'var(--mono)', marginTop: '-4px' }}>
-                      We typically respond within 24 business hours
-                    </p>
                   </form>
                 </div>
               </div>

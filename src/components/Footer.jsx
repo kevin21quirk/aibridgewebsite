@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { EMAIL, EMAIL_HREF, PHONE_HREF, PHONE_LABEL, PRIMARY_CTA } from '../data/site'
 
 const SERVICES = [
   { label: 'Workflow Automation',   to: '/services/workflow-automation' },
@@ -7,7 +8,7 @@ const SERVICES = [
   { label: 'Data Analytics',        to: '/services/data-analytics' },
   { label: 'Custom Software',       to: '/services/custom-software' },
   { label: 'Technology Consulting', to: '/services/technology-consulting' },
-  { label: 'Cloud Services',        to: '/services' },
+  { label: 'Post-Quantum Security', to: '/post-quantum-security' },
   { label: 'AI Platform',           to: '/ai-platform' },
   { label: 'Training',              to: '/training' },
 ]
@@ -25,10 +26,10 @@ export default function Footer() {
       {/* CTA band */}
       <div className="cta-band">
         <div className="cta-band-title">
-          Ready to start<br />your AI journey?
+          Ready to take repetitive{' '}<br />work off your team?
         </div>
-        <Link to="/contact" className="cta-band-link">
-          Talk to us →
+        <Link to="/contact" className="cta-band-link" data-conversion="cta-consultation-footer">
+          {PRIMARY_CTA} →
         </Link>
       </div>
 
@@ -46,11 +47,11 @@ export default function Footer() {
               AI Bridge Solutions<span style={{ color: 'var(--violet)' }}>.</span>
             </div>
             <p className="footer-desc">
-              Pioneering AI technologies for business success. UK-based. Globally delivered.
+              Practical AI automation, consulting and training for UK small and medium businesses.
             </p>
             <div style={{ marginTop: '28px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <a href="tel:+447359969266" className="footer-link" style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem' }}>+44 7359 969266</a>
-              <a href="mailto:support@aibridgesolutions.co.uk" className="footer-link" style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem' }}>support@aibridgesolutions.co.uk</a>
+              <a href={PHONE_HREF} data-conversion="click-phone" className="footer-link" style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem' }}>{PHONE_LABEL}</a>
+              <a href={EMAIL_HREF} data-conversion="click-email" className="footer-link" style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem' }}>{EMAIL}</a>
               <span className="footer-link" style={{ cursor: 'default' }}>Burton Latimer, Northamptonshire, UK</span>
             </div>
           </div>
