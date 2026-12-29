@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Sphere3D from '../components/Sphere3D'
 import ErrorBoundary from '../components/ErrorBoundary'
+import PqcSection from '../components/PqcSection'
+import AutomationPipelineVisual from '../components/AutomationPipelineVisual'
 import { SERVICES } from '../data/services'
 import { CTA_NOTE, PHONE_HREF, PHONE_LABEL, PRIMARY_CTA } from '../data/site'
 
@@ -62,13 +64,6 @@ const OUTCOMES = [
   { n: '01', label: 'Automate', col: 'rgba(0,255,163',  dur: '7s',   del: '0s',   title: 'Automate repetitive admin', text: 'Invoices, data entry, onboarding and reporting handled by AI workflows, with human approval wherever a decision needs judgement.', to: '/services/workflow-automation', link: 'See how workflow automation works' },
   { n: '02', label: 'Protect',  col: 'rgba(14,165,233', dur: '8s',   del: '0.8s', title: 'Protect your data', text: 'Private AI deployments in UK/EU cloud regions and proportionate cybersecurity, so adopting AI never means losing control of your information.', to: '/services/cybersecurity', link: 'See security options' },
   { n: '03', label: 'Train',    col: 'rgba(123,92,255', dur: '6.5s', del: '0.4s', title: 'Train your team', text: 'Hands-on AI training that gets your people confidently using AI tools in their day-to-day work.', to: '/training', link: 'See AI training' },
-]
-
-/* ── NCSC post-quantum migration milestones (source: ncsc.gov.uk/guidance/pqc-migration-timelines) ── */
-const PQC_MILESTONES = [
-  ['2028', 'Complete cryptographic discovery and assessment, and produce an initial migration plan.'],
-  ['2031', 'Complete the highest-priority migration activities.'],
-  ['2035', 'Complete migration to post-quantum cryptography across systems, services and products.'],
 ]
 
 const MQ_WORDS = ['Workflow Automation','Digital Marketing','Cybersecurity','Data Analytics','Custom Software','Technology Consulting','Cloud Services','AI Platform','Training Academy']
@@ -371,6 +366,40 @@ export default function Home() {
       </section>
 
       {/* ══════════════════════════════════════
+          §4b  HOW AN AUTOMATION WORKS — isometric workflow animation
+      ══════════════════════════════════════ */}
+      <section style={{ position:'relative', zIndex:1, overflow:'hidden', padding:'var(--section) 0', background:'linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 45%, var(--bg-2) 60%, var(--bg) 100%)', borderTop:'1px solid var(--border)' }}>
+        {/* Ambient glows + scan line, matching the site's animated sections */}
+        <div style={{ position:'absolute', top:'30%', left:'12%', width:'700px', height:'480px', background:'radial-gradient(ellipse, rgba(0,255,163,0.06) 0%, rgba(14,165,233,0.04) 40%, transparent 70%)', pointerEvents:'none' }} />
+        <div style={{ position:'absolute', bottom:'8%', right:'-8%', width:'640px', height:'440px', background:'radial-gradient(ellipse, rgba(123,92,255,0.08) 0%, transparent 68%)', pointerEvents:'none' }} />
+        <div style={{ position:'absolute', top:'22%', left:0, width:'38%', height:'1px', background:'linear-gradient(90deg, transparent, rgba(0,255,163,0.7), rgba(14,165,233,0.4), transparent)', animation:'scanH 8s ease-in-out infinite 1.2s', pointerEvents:'none' }} />
+
+        <div className="c" style={{ position:'relative', zIndex:1 }}>
+          <div className="reveal" style={{ marginBottom:'20px' }}>
+            <div style={{ display:'flex', alignItems:'center', gap:'12px' }}>
+              <div style={{ width:'28px', height:'1px', background:'var(--mint)', boxShadow:'0 0 6px rgba(0,255,163,0.8)' }} />
+              <span style={{ fontSize:'0.56rem', fontFamily:'var(--mono)', letterSpacing:'0.32em', textTransform:'uppercase', color:'var(--mint)' }}>Workflow Automation</span>
+            </div>
+          </div>
+          <h2 className="h1 reveal" style={{ color:'var(--text)', marginBottom:'16px' }}>
+            Watch one job <span className="t-grad">do itself.</span>
+          </h2>
+          <p className="lead reveal" style={{ maxWidth:'680px', marginBottom:'36px' }}>
+            This is what AI automation actually looks like for a small business. A customer enquiry arrives; the AI reads it, researches it, decides what to do and drafts the response — then stops. Nothing is sent until a person approves it, and every step is recorded.
+          </p>
+          <div className="reveal">
+            <AutomationPipelineVisual downloadHref="/demos/how-an-automation-works.mp4" />
+          </div>
+          <div className="reveal" style={{ display:'flex', gap:'22px', flexWrap:'wrap', alignItems:'center', marginTop:'36px' }}>
+            <Link to="/services/workflow-automation" className="btn btn-fill" data-conversion="cta-pipeline-automation"><span>Explore workflow automation</span><ArrowRight size={16} /></Link>
+            <Link to="/ai-platform" style={{ fontSize:'0.85rem', fontWeight:600, color:'var(--text-dim)', display:'inline-flex', alignItems:'center', gap:'6px', borderBottom:'1px solid var(--border)', paddingBottom:'2px' }}>
+              See the platform behind it <ArrowRight size={13} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════
           §5  PLATFORM + TERMINAL
       ══════════════════════════════════════ */}
       <section className="s" style={{ position:'relative', zIndex:1, background:'var(--bg-2)' }}>
@@ -537,48 +566,33 @@ export default function Home() {
       </div>
 
       {/* ══════════════════════════════════════
-          §5b  POST-QUANTUM READINESS — a defined offer; the full guide has its own page
+          §5b  POST-QUANTUM SECURITY — the full animated section; the guide has its own page too
       ══════════════════════════════════════ */}
-      <section style={{ position:'relative', zIndex:1, overflow:'hidden', padding:'var(--section) 0', background:'linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 30%, var(--bg-2) 70%, var(--bg) 100%)', borderTop:'1px solid var(--border)' }}>
-        <ManifestoCanvas />
-        <div style={{ position:'absolute', top:'50%', right:'8%', transform:'translateY(-50%)', width:'640px', height:'520px', background:'radial-gradient(ellipse, rgba(14,165,233,0.13) 0%, rgba(123,92,255,0.05) 45%, transparent 70%)', pointerEvents:'none', zIndex:1 }} />
+      <ErrorBoundary><PqcSection /></ErrorBoundary>
 
-        <div className="c" style={{ position:'relative', zIndex:3 }}>
-          <div className="grid-half">
-            <div className="reveal">
-              <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'26px' }}>
-                <div style={{ width:'28px', height:'1px', background:'#0EA5E9', boxShadow:'0 0 6px rgba(14,165,233,0.8)' }} />
-                <span style={{ fontSize:'0.56rem', fontFamily:'var(--mono)', letterSpacing:'0.32em', textTransform:'uppercase', color:'#7dd3fc' }}>Cybersecurity · Post-Quantum Era</span>
+      {/* Quantum-readiness offer — conversion ribbon directly after the animated section */}
+      <section style={{ position:'relative', zIndex:1, overflow:'hidden', padding:'64px 0', background:'linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%)' }}>
+        <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%)', width:'820px', height:'320px', background:'radial-gradient(ellipse, rgba(14,165,233,0.12) 0%, rgba(123,92,255,0.05) 45%, transparent 70%)', pointerEvents:'none' }} />
+        <div style={{ position:'absolute', top:'50%', left:0, width:'38%', height:'1px', background:'linear-gradient(90deg, transparent, rgba(14,165,233,0.7), rgba(123,92,255,0.4), transparent)', animation:'scanH 7s ease-in-out infinite 2s', pointerEvents:'none' }} />
+        <div className="c" style={{ position:'relative', zIndex:1 }}>
+          <div className="reveal" style={{ borderRadius:'18px', padding:'40px 42px', background:'linear-gradient(135deg, rgba(14,165,233,0.10) 0%, rgba(8,12,26,0.45) 60%)', border:'1px solid rgba(14,165,233,0.28)', boxShadow:'0 28px 70px rgba(0,0,0,0.45), 0 0 60px rgba(14,165,233,0.10), inset 0 1px 0 rgba(255,255,255,0.08)', backdropFilter:'blur(14px)', WebkitBackdropFilter:'blur(14px)', display:'flex', alignItems:'center', justifyContent:'space-between', gap:'32px', flexWrap:'wrap' }}>
+            <div style={{ maxWidth:'560px' }}>
+              <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'14px' }}>
+                <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#0EA5E9', boxShadow:'0 0 10px rgba(14,165,233,0.9)', animation:'pulseGlow 2s ease-in-out infinite' }} />
+                <span style={{ fontSize:'0.6rem', fontWeight:700, fontFamily:'var(--mono)', letterSpacing:'0.22em', textTransform:'uppercase', color:'#7dd3fc' }}>Quantum-readiness check</span>
               </div>
-              <h2 className="h1" style={{ color:'var(--text)', marginBottom:'22px', fontSize:'clamp(2.2rem,4.4vw,4rem)' }}>
-                Is your encryption{' '}<br /><span className="t-grad" style={{ whiteSpace:'nowrap' }}>quantum-ready?</span>
-              </h2>
-              <p style={{ fontSize:'clamp(1.05rem,1.6vw,1.3rem)', fontWeight:700, color:'var(--text)', marginBottom:'16px', letterSpacing:'-0.01em' }}>
-                Quantum-readiness check for UK businesses
+              <h3 style={{ fontSize:'clamp(1.4rem,2.6vw,2.1rem)', fontWeight:800, letterSpacing:'-0.03em', lineHeight:1.1, color:'var(--text)', margin:'0 0 12px' }}>
+                Is your encryption <span className="t-grad">quantum-ready?</span>
+              </h3>
+              <p style={{ fontSize:'0.92rem', color:'var(--text-dim)', lineHeight:1.7, margin:0 }}>
+                We map which of your systems rely on vulnerable encryption and give you a plain-English plan aligned to the NCSC migration milestones — 2028 for discovery, 2031 for priority migration, 2035 for completion.
               </p>
-              <p className="lead" style={{ marginBottom:'36px', maxWidth:'520px' }}>
-                The encryption protecting today's data will need replacing as quantum computing advances. We map which of your systems rely on vulnerable encryption and give you a plain-English plan aligned to the NCSC migration milestones.
-              </p>
-              <Link to="/post-quantum-security" className="btn btn-fill"><span>Read the post-quantum security guide</span><ArrowRight size={16} /></Link>
             </div>
-
-            <div className="reveal pq-road" style={{ borderRadius:'18px', padding:'34px 34px 28px', background:'linear-gradient(135deg, rgba(14,165,233,0.10) 0%, rgba(8,12,26,0.45) 60%)', border:'1px solid rgba(14,165,233,0.28)', boxShadow:'0 28px 70px rgba(0,0,0,0.45), 0 0 60px rgba(14,165,233,0.10), inset 0 1px 0 rgba(255,255,255,0.08)', backdropFilter:'blur(14px)', WebkitBackdropFilter:'blur(14px)' }}>
-              <div style={{ fontSize:'0.56rem', fontFamily:'var(--mono)', letterSpacing:'0.24em', textTransform:'uppercase', color:'rgba(255,255,255,0.45)', marginBottom:'26px' }}>NCSC migration roadmap</div>
-              {PQC_MILESTONES.map(([year, text], i) => (
-                <div key={year} className="pq-stop">
-                  <div className="pq-rail" aria-hidden="true">
-                    <span className="pq-dot" style={{ animationDelay:`${i * 0.5}s` }} />
-                    {i < PQC_MILESTONES.length - 1 && <span className="pq-line" />}
-                  </div>
-                  <div style={{ paddingBottom: i < PQC_MILESTONES.length - 1 ? '30px' : 0 }}>
-                    <div className="t-grad" style={{ fontSize:'clamp(2.2rem,4vw,3.4rem)', fontWeight:900, letterSpacing:'-0.045em', lineHeight:0.9, marginBottom:'10px' }}>{year}</div>
-                    <p style={{ fontSize:'0.9rem', color:'var(--text-dim)', lineHeight:1.65, margin:0 }}>{text}</p>
-                  </div>
-                </div>
-              ))}
-              <p style={{ fontSize:'0.74rem', color:'var(--text-dimmer)', lineHeight:1.6, margin:'24px 0 0', borderLeft:'2px solid #0EA5E9', paddingLeft:'14px' }}>
-                NCSC planning milestones, not dates on which current encryption stops working.
-              </p>
+            <div style={{ display:'flex', flexDirection:'column', gap:'12px', flexShrink:0 }}>
+              <Link to="/contact" className="btn btn-fill" data-conversion="cta-quantum-check"><span>{PRIMARY_CTA}</span><ArrowRight size={16} /></Link>
+              <Link to="/post-quantum-security" style={{ fontSize:'0.82rem', fontWeight:600, color:'var(--text-dim)', display:'inline-flex', alignItems:'center', gap:'6px', justifyContent:'center' }}>
+                Read the full guide <ArrowRight size={13} />
+              </Link>
             </div>
           </div>
         </div>
